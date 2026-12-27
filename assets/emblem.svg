@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+ <defs><linearGradient id="g" x2=".55" y2="1"><stop stop-color="#e8f8ff"/><stop offset="1" stop-color="#96bceb"/></linearGradient><clipPath id="c"><circle cx="28" cy="28" r="25"/></clipPath></defs>
+ <g clip-path="url(#c)" fill="none" stroke="url(#g)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">
+ <circle cx="28" cy="28" r="24.7"/><circle cx="34" cy="16" r="4.3" stroke="none" fill="url(#g)"/>
+ <path d="M0 34 15 19 21 24 26 15 37 29 44 22 56 32M1 37l14-13 3 4 8-9 7 9M2 41l12-11m1 6c19-12 38-1 13 3C13 41 9 47 24 52M6 44c2-4 6-6 11-8 10-4 17-1 6 1-11 2-13 6-10 12M32 55c-25-12 15-9 22-21M41 54c-20-10 6-9 11-14M38 31l6-5 10 9"/>
+ </g></svg>
