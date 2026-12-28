@@ -32,8 +32,7 @@
     const preferred=matchMedia('(prefers-reduced-motion: reduce)')
     let renderer, reduced, session, raf=0, pointer
     let camera
-    let activated=false
-    reducedInput.checked=preferred.matches
+    let activated=reducedInput.checked!==preferred.matches
     reducedInput.addEventListener('change',()=>{activated=true})
     preferred.addEventListener('change',()=>{if(!activated)reducedInput.checked=preferred.matches})
     if(!finds.length) return {showEntrance:()=>entry.hidden=true,leave(){}}
@@ -436,9 +435,11 @@
       }
     })
     return {
-      showEntrance:()=>{entry.hidden=false},
+      start,showEntrance:()=>{entry.hidden=false},
       leave
     }
   }
   window.UpperExplore={attach}
 })()
+
+

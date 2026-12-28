@@ -1,7 +1,7 @@
 
 
 async function boot(){
- const files=['config','collections','counts','photos','museums','geo','river','register']
+ const files=['counts','museums','geo','river','register']
  if(location.protocol==='file:'){
   await new Promise((ok,err)=>{let s=document.createElement('script');s.src='data/local.js';s.onload=ok;s.onerror=()=>err(Error('请先运行启动.bat'));document.head.append(s)})
   return window.OFFLINE
@@ -10,6 +10,7 @@ async function boot(){
 }
 boot().then(DB=>{
 'use strict'
+// 精选资料仅在用户进入对话时加载。
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 const PROVINCES = ['青海', '四川', '甘肃', '宁夏', '内蒙古', '陕西', '山西', '河南', '山东'];
@@ -56,43 +57,6 @@ function chartMotion() {
   return { animation: !reducedMotion.matches, animationDuration: 580, animationDurationUpdate: 330, animationEasing: 'cubicOut' };
 }
 
-function scrollToRule(rule) {
-  const el = document.getElementById(rule);
-  if (!el) return;
-  $$('.rule-block.rule-flash').forEach((x) => x.classList.remove('rule-flash'));
-  el.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  el.classList.add('rule-flash');
-  setTimeout(() => el.classList.remove('rule-flash'), 2800);
-}
-
-function render() {
- state.rawTime='';state.shade='median'
- if(state.atlasMode==='river'&&!['median','avg','ratio'].includes(state.stat))state.stat='median'
- if(state.atlasMode==='province'&&!['sum','one','two','three','median'].includes(state.stat))state.stat='sum'
-
- disposeLabs()
- if(tree){tree.dispose();tree=null}
-  const oldView=document.body.dataset.view,previous=captureRanks()
-  if(pieChart){pieChart.dispose();pieChart=null}
-  document.body.dataset.view = state.section;
-  $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + state.section));
-  $$('#nav button').forEach((b) => {
-    const active = b.dataset.section === state.section;
-    b.classList.toggle('active', active);
-    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-  });
-  for(let node of $$('.desk'))if(node.id!=='view-'+state.section)node.innerHTML='';
-  renderChips();
-  if (state.section === 'home') syncHome();
-  if (state.section === 'map') renderMap();
-  if(state.section==='atlas')state.atlasMode?atlasGroups():renderAtlas();
-  if (state.section === 'timeline') state.deep?explore():state.timeMode?chronology():renderTimeline();
-  if (state.section === 'museum') renderMuseum();
-  if (state.section === 'about') renderAbout();
-  syncRiverFlow();trail();mountLab();bindBook()
-  reveal(oldView,previous);writeHash();
-}
-
 function renderChips() {
   const pc = $('#province-chips');
   if (pc) {
@@ -114,28 +78,6 @@ function renderChips() {
 
 function filteredMuseums() {
   return DATA.museums.filter((m) => (!state.segment||m.河段===state.segment)&&(!state.province || m['省区'] === state.province) && (!state.level || m['馆级'] === state.level));
-}
-
-const homeState = { slide: 0 };
-
-function syncHome() {
-  $('#pv-total').textContent = fmt(PROVINCES.length);
-  $('#mus-total').textContent = fmt(COVERAGE.museumsTotal);
-  $('#rec-total').textContent = fmt(COVERAGE.collectionsTotal);
-}
-
-function selectSlide(delta) {
-  const scenes = $$('.scene');
-  homeState.slide = (homeState.slide + delta + COVER_SLIDES.length) % COVER_SLIDES.length;
-  scenes.forEach((img, i) => img.classList.toggle('on', i === homeState.slide));
-  const s = COVER_SLIDES[homeState.slide];
-  const c = byCid.get(s.cid);
-  const m = c ? byMid.get(c['博物馆唯一编号']) : null;
-  $('#view-home').dataset.slide = s.cid.slice(2);
-  $('#cover-name').textContent = (c?.规范藏品名||NA);
-  $('#cover-museum').textContent = [c ? c['统一年代分组'] : s.era, m ? m['博物馆名称'] : ''].filter(Boolean).join(' · ');
-  $('#step').textContent = String(homeState.slide + 1).padStart(2, '0');
-  $$('#view-home [data-open-piece]').forEach((b) => { b.dataset.openPiece = s.cid; });
 }
 
 function startLights(home) {
@@ -225,11 +167,10 @@ function renderMap() {
   const list = filteredMuseums();
   $('#filter-count').innerHTML = `<strong>${list.length}</strong> 家馆`;
   renderMuseumList(list);
-  renderMapPopover();
+
   if (!mapReady) initMap();
   else updateMapOption(list);
 }
-
 function renderMuseumList(list) {
   const el = $('#museum-list');
   if (!list.length) { el.innerHTML = '<p class="empty">该筛选条件下没有博物馆，请更换省区或馆级。</p>'; return; }
@@ -248,32 +189,6 @@ function renderMuseumList(list) {
     button.addEventListener('focus', () => hl('highlight'));
     button.addEventListener('blur', () => hl('downplay'));
   });
-}
-
-function selectMapMuseum(mid) {
-  if (!byMid.has(mid)) return;
-  state.mapSel = state.mapSel === mid ? '' : mid;state.mid=state.mapSel;state.cat='';state.grade='';state.pending=false;
-  const scroll=$('#museum-list').scrollTop;renderMuseumList(filteredMuseums());$('#museum-list').scrollTop=scroll;
-  renderMapPopover();
-  updateMapOption(filteredMuseums());if(innerWidth<850&&state.mapSel)$('#map-popover').scrollIntoView({block:'center'});
-  trail();mountLab();writeHash();
-}
-
-function renderMapPopover() {
-  const pop = $('#map-popover');
-  if (!pop) return;
-  const m = state.mapSel ? filteredMuseums().find(m=>m[M]===state.mapSel) : null;
-  if (!m) { pop.hidden = true; return; }
-  
-  const colCount = (collsByMid.get(m['博物馆唯一编号']) || []).length;
-  pop.hidden = false;
-  $('#pop-body').innerHTML = `
-    <h3>${esc(m['博物馆名称'])}</h3>
-    <p class="pop-meta"><b>${esc(m['省区'])} · ${esc(m['馆级'])}</b> · ${esc(m['城市'])}</p>
-    <p class="pop-meta">馆址：${esc(m['馆址']||NA)}</p>
-<p class="pop-meta">${m.官网?extLink(m.官网,'官网')+' · ':''}收录藏品 ${colCount} 条</p>
-    <div class="pop-status">${museumBadges(m)}</div>
-    ${shortcuts(m[M],samples(m[M])).replace(/<button class="quiet" data-goto="map".*?<\/button>/,'').replace(/<button class="quiet" data-jump.*?<\/button>/,'').replace('data-goto="atlas">等级排名','data-goto="timeline">类别对照')}`;
 }
 
 let yellowRiverCoordinates = DB.river.coordinates;
@@ -309,7 +224,7 @@ function initMap() {
       if (p.componentType !== 'geo' && p.seriesId !== 'river-labels') return;
       const province = normProvince(p.name || '');
       if (PROVINCES.includes(province)) {
-        drill({province:state.province===province?'':province},'map',{mapSel:'',mid:''});
+        visit('atlas',2,{focus:province,level:state.level});
 
 
       }
@@ -395,7 +310,7 @@ function updateMapOption(list) {
             const m=byMid.get(p.data.mid);return '<b>'+esc(m[N])+'</b><br>'+[m.省区,m.河段,m.馆级+'馆'].join(' · ')+'<br>'+[T,...GRADES].map(g=>g+'　'+num(money(m,g),' 件（套）')).join('<br>')
           }
           return '<b>' + esc(p.data.name) + '</b> · ' + esc(p.data.level || '—') +
-            '<br/><span style="color:#bdd1ed">' + esc(p.data.addr || '') + '</span><br/><span style="color:#9fc6ff">点击查看并进入详情/比较</span>';
+            '<br/><span style="color:#bdd1ed">' + esc(p.data.addr || '') + '</span><br/><span style="color:#9fc6ff">点击查看单馆档案</span>';
         }
         const pv = normProvince(p.name || '');
         if(state.space==='shade'){
@@ -438,7 +353,6 @@ function updateMapOption(list) {
   }, true);
   shiftBubbles();
 }
-
 function tools(){
   const header = $('.topbar'), menu = $('#hamburger');
   function toggleMenu(open) { header.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); }
@@ -448,8 +362,8 @@ function tools(){
     if (e.key === 'Escape') { toggleMenu(false); return; }
     if (e.target.closest('dialog,input,select,textarea') || document.querySelector('dialog[open]')) return;
     if (e.key === '/' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $('#find').click(); }
-    if (state.section === 'home' && e.key === 'ArrowLeft') selectSlide(-1);
-    if (state.section === 'home' && e.key === 'ArrowRight') selectSlide(1);
+
+
   });
   const full = $('#full');
   if (!document.fullscreenEnabled) full.hidden = true;
@@ -461,18 +375,7 @@ function tools(){
     full.title = document.fullscreenElement ? '退出全屏' : '进入全屏';
     full.setAttribute('aria-pressed', String(!!document.fullscreenElement));
   });
-  // 封面
-  const home = $('#view-home');
-  $('.prev').onclick = () => selectSlide(-1);
-  $('.next').onclick = () => selectSlide(1);
-  let start = null;
-  home.addEventListener('touchstart', (e) => { start = e.touches[0]; }, { passive: true });
-  home.addEventListener('touchend', (e) => {
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) selectSlide(dx > 0 ? -1 : 1);
-    start = null;
-  }, { passive: true });
+  const home=$('#view-home');
   startLights(home);
   bindMusic();
   bindSearch();
@@ -486,11 +389,9 @@ function tools(){
   };
 }
 
-let pieChart=null
-
 const M='博物馆唯一编号',B='藏品唯一编号',N='博物馆名称',K='规范藏品名',C='类别(平台统一)',G='珍贵等级',NA='—',T='珍贵文物总数'
 const DATA=DB,mapOf=(xs,k)=>{let a=new Map;for(let x of xs){if(!/^[\w-]+$/.test(x[k]||'')||a.has(x[k]))throw Error('缺少或重复编号 '+x[k]);a.set(x[k],x)}return a}
-const byMid=mapOf(DB.museums,M),byCid=mapOf(DB.collections,B),pics=mapOf(DB.photos,B)
+const byMid=mapOf(DB.museums,M),byCid=new Map(),pics=new Map()
 
 const measures=[...GRADES,T]
 const snapshot=x=>String(x.统计年份??'未注明')
@@ -527,449 +428,14 @@ const origins=x=>[...new Set(measures.filter(g=>value(x,g)!==null).map(g=>record
 function provenance(x){
  return x.来源链接?`<p class="annual">2024 年 · ${extLink(x.来源链接,'查看该馆年报 ↗')}</p>`:`<p class="annual">${esc(x.备注||'当前范围暂无年报数据')}</p>`
 }
-
-
-
-
-for(const c of [...DB.collections,...DB.counts])if(!byMid.has(c[M]))throw Error('找不到关联馆 '+c[M])
-for(const id of pics.keys())if(!byCid.has(id))throw Error('找不到配图对应的藏品 '+id)
 function valid(c){return GRADES.includes(c[G])&&c.是否参与分级统计==='是'}
-const items=DB.collections,collsByMid=new Map(DB.museums.map(m=>[m[M],items.filter(c=>c[M]===m[M])]))
-const samples=mid=>collsByMid.get(mid)||[],name=id=>byMid.get(id)?.[N]||NA
-const COVERAGE={museumsTotal:byMid.size,collectionsTotal:items.length},COVER_SLIDES=DB.config.封面.map(cid=>({cid}))
 const located=m=>Number.isFinite(m.经度)&&Number.isFinite(m.纬度)&&m.坐标使用!=='隔离旧点位'
 function reason(x){return GRADES.every(g=>value(x,g)!==null)&&value(x,T)>0&&GRADES.reduce((n,g)=>n+value(x,g),0)===value(x,T)?'':GRADES.some(g=>value(x,g)==null)?'分级数量不完整，不计算比例。':!value(x,T)?'年报列为 0，无法计算等级占比。':'分级合计与总数不符，不计算比例。'}
-
-
-
-
-
-
-
-
-const state={space:'',shade:'median',atlasMode:'',stat:'median',timeMode:'line',heatScale:'count',butter:'basic',rawTime:'',section:'home',relatedView:'',axis:'',steps:'',pin:'',era:'',deep:'',segment:'',mapZoom:'',mapCenter:'',scope:'all',sortBy:'cats',province:'',level:'',mapSel:'',mid:'',grade:'',cat:'',atlasGrade:T,second:'',pending:false,rule:''}
-const initial={...state},selectors=['#museum-list','.xpRows','.xpResults','.ledger','.richrows']
-history.scrollRestoration='manual'
-const positions=()=>Object.fromEntries(selectors.map(q=>[q,$(q)?.scrollTop||0]))
-function writeHash(){
- history.replaceState({s:{...state},pos:positions(),y:window.scrollY,depth:history.state?.depth||0},'', '#'+new URLSearchParams(Object.entries(state).filter(([k,v])=>v||k==='timeMode')))
-}
-function go(section,changes={},returnPiece=''){
- if(section!=='map')upperExplore?.leave()
- writeHash()
- if(returnPiece)history.replaceState({...history.state,returnPiece},'')
- history.pushState({depth:(history.state?.depth||0)+1},'')
- Object.assign(state,{section,rule:''},changes);render();window.scrollTo(0,0)
- if(state.rule)scrollToRule(state.rule)
-}
-function clearChoice(){Object.assign(state,{mapSel:'',mid:'',grade:'',cat:'',second:'',pending:false})}
-const riverParts=['上游','中游','下游'],dims=['segment','province','level','cat','grade','era','pin'],era=c=>period(c)
-const distinct=a=>Array.from(new Set(a.filter(Boolean)))
-const partOf=p=>DB.museums.find(m=>m.省区===p)?.河段||''
-const keys=()=>distinct(state.steps.split(',').concat(dims)).filter(k=>dims.includes(k)&&state[k])
-let tree
-function clean(){return Object.fromEntries(dims.map(k=>[k,'']))}
-function drill(change={},to=state.section,patch={}){
- let next={...state,axis:'',...change},order=keys()
- for(let k of Object.keys(change))if(!order.includes(k))order.push(k)
- if('province'in change&&change.province){
- next.segment=partOf(change.province)
- order=order.filter(k=>k!=='segment');order.splice(order.indexOf('province'),0,'segment')
- }
- if('segment'in change&&next.province&&partOf(next.province)!==next.segment)next.province=''
- if(['segment','level','province'].some(k=>k in change)){
- next.mapZoom='';next.mapCenter=''
- for(let k of ['pin','mid','mapSel']){
- let m=byMid.get(next[k]);if(m&&(next.segment&&m.河段!==next.segment||next.province&&m.省区!==next.province||next.level&&m.馆级!==next.level))next[k]=''
- }}
- if(next.section==='map'&&('province'in change||'segment'in change)){next.mapSel='';next.mid=''};if(next.pin)next.mid=next.pin
- go(to,{...next,section:to,rule:'',steps:order.filter(k=>next[k]).join(','),...patch})
-}
-const axes={cat:'类别',grade:'等级',era:'年代',pin:'博物馆',segment:'河段',province:'省区',level:'馆级'}
-const axisKeys=Object.keys(axes)
-const labelFor=(k,v)=>k==='pin'?name(v):k==='level'?v+'馆':v
-const field=(c,k)=>({cat:c[C],grade:valid(c)?c[G]:null,pin:c[M],era:era(c),segment:byMid.get(c[M])?.河段,province:byMid.get(c[M])?.省区,level:byMid.get(c[M])?.馆级复核==='已核实'?byMid.get(c[M])?.馆级:null})[k]
-const matchRows=ks=>items.filter(c=>ks.every(k=>field(c,k)===state[k]))
-const relatedTitles={same:'同馆藏品',age:'同代同类',type:'全流域同类'}
-function pathBar(order,deep=false,extra=''){
- let parts=order.map((k,i)=>({label:labelFor(k,state[k]),n:deep?matchRows(order.slice(0,i+1)).length:null,key:k}))
- if(extra)parts.push({label:name(extra),n:null})
- const root=deep?'全部藏品':'全流域'
- const end=parts.length
- const dest=extra?'parent':Math.max(end-1,0)
- const crumb=(label,i,n,k)=>{
- let t=`${esc(label)}${n!=null?`<small>${n}</small>`:''}`
- return `<span class="stop ${i===end?'here':''}">${i===end?`<strong aria-current="step">${t}</strong>`:`<button data-up="${i}" title="回到${esc(label)}">${t}</button>`}${k&&deep?`<button data-drop="${k}" title="只移除${esc(label)}" aria-label="移除${esc(label)}">×</button>`:''}</span>`
- }
- return `<nav class="route" aria-label="浏览路径"><div class="stops">${crumb(root,0,deep?items.length:null)}${parts.map((v,i)=>crumb(v.label,i+1,v.n,v.key)).join('')}</div>
- ${end?`<button class="roll" data-up="${dest}" title="退回${end>1?esc(parts[end-2].label):root}">↰ 返回上一级</button>`:''}</nav>`
-}
-function trail(){
- const s=state.section,active=panel(s)
- if(s==='home'||s==='about')return
- if(s==='map'){
-  const slot=$('#riverChoice')
-  slot.innerHTML=['',...riverParts].map(v=>`<button class="chip ${state.segment===v?'active':''}" data-step="segment" data-v="${v}">${v||'全部'}</button>`).join('')
-  upperExplore?.showEntrance()
-  const mapPath=$('#mapRoute'),order=keys().filter(k=>k==='segment'||k==='province')
-  mapPath.innerHTML=pathBar(order,false,state.mapSel)
-  if(state.mapSel)$('#pop-body')?.insertAdjacentHTML('beforeend','<button class="link-btn" data-deep>探索本馆藏品 ↗</button>')
-  return
- }
- const title=$('.heading',active)
- if(!title)return
- if(s==='timeline'){
-  title.insertAdjacentHTML('afterend',`<div class="wayModes"><button ${state.deep?'data-pair':'aria-current="page"'}>两馆对照</button><button ${state.deep?'aria-current="page"':'data-deep'}>藏品下钻</button><button data-reset class="global">恢复全局</button></div>`)
-  if(state.deep||state.timeMode)return
- }
- const toolbar=$('.toolbar',active)
- if(!toolbar)return
- let order=keys().filter(k=>k!=='pin')
- if(state.segment||s==='atlas')toolbar.insertAdjacentHTML('afterbegin',sel('segment','河段',riverParts,state.segment,'全部河段'))
- 
- if(order.length)toolbar.insertAdjacentHTML('afterend',pathBar(order))
-}
-function explore(){
- const order=keys(),rows=matchRows(order),n=rows.length
- const relatedTitle=Object.hasOwn(relatedTitles,state.relatedView)?relatedTitles[state.relatedView]:''
- const visibleAxes=relatedTitle?['cat','grade']:axisKeys
- const k=visibleAxes.includes(state.axis)?state.axis:visibleAxes.find(key=>!state[key])||visibleAxes[0]
- const pool=state[k]?matchRows(order.filter(z=>z!==k)):rows
- const total=f=>distinct(rows.map(c=>field(c,f))).length
- const counts=new Map()
- for(const c of pool){
- let v=field(c,k);if(v)counts.set(v,(counts.get(v)||0)+1)
- }
- let groups=[...counts].map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value)
- const ages='石器时代 新石器时代 马家窑文化半山类型 齐家文化 夏 商 周 西周 春秋 战国 秦 秦汉 汉 西汉新莽 东汉 三国 魏晋南北朝 大夏 南北朝 北魏 北周 隋 唐 五代 宋 北宋 西夏 金 元 明 清 民国 近现代 年代不详'.split(' ')
- const seq={era:periods(),grade:GRADES,segment:riverParts,level:LEVELS,province:PROVINCES}[k]
- if(seq)groups.sort((a,b)=>(seq.indexOf(a.name)<0?100:seq.indexOf(a.name))-(seq.indexOf(b.name)<0?100:seq.indexOf(b.name)))
- if(k==='segment')groups=riverParts.map(name=>({name,value:counts.get(name)||0}))
- const max=Math.max(1,...groups.map(g=>g.value))
- const dots=groups.map(({name:v,value:q})=>{
-  const selected=v===state[k]
-  return `<button class="dotRow" data-step="${k}" data-v="${esc(v)}" aria-pressed="${selected}">
-   <span class="dotName">${esc(labelFor(k,v))}</span>
-   <span class="dotTrack"><span class="dotValue" style="--dot-position:${100*q/max}%"><i aria-hidden="true"></i>${q} 条</span></span>
-  </button>`
- }).join('')
- const bars=groups.map(({name:v,value:q})=>`<button class="rangeLine ${v===state[k]?'lit':''}" data-step="${k}" data-v="${esc(v)}" ${!q?'disabled':''}><span>${esc(labelFor(k,v))}</span><i><b style="width:${q/max*100}%"></b></i><strong>${q}</strong></button>`).join('')
- const chart=!relatedTitle&&k==='cat'&&groups.length>1
- const caption={cat:'类别构成',grade:'文物等级',era:'年代分布',pin:'收藏馆',segment:'河段对照',province:'省区分布',level:'博物馆等级'}[k]
- const hint=state[k]?`已选${esc(labelFor(k,state[k]))}，点其他项可替换。`:k==='level'?'仅列馆级已核实的样本。':k==='segment'?'按收藏馆所在河段分组，点击河段筛选。':`点选${axes[k]}缩小范围，也可以先选其他条件。`
- panel('timeline').innerHTML=head('三',relatedTitle||'文化脉络',relatedTitle?'点击类别或等级，查看对应藏品。':'从任意维度开始，逐步找到感兴趣的藏品。','rich')+
- pathBar(order,true)+`<div class="explorer ${relatedTitle?'relatedExplorer':''}">
- <article class="lens">
- <div class="axisTabs">${visibleAxes.map(t=>`<button data-axis="${t}" aria-pressed="${k===t}" class="${state[t]?'used':''}">${axes[t]}</button>`).join('')}</div>
- <div class="lensTitle"><h2>${caption}</h2><small>收录藏品 · 条</small></div>
- <p>${relatedTitle&&k==='grade'?'图中显示已标明等级的藏品。':hint}</p>
- ${chart?`<div id="xptree"></div><label class="findType">按名称选择 <select data-pick="cat"><option value="">全部类别</option>${groups.map(g=>`<option value="${esc(g.name)}" ${g.name===state.cat?'selected':''}>${esc(g.name)} · ${g.value} 条</option>`).join('')}</select></label>`:groups.length?`<div class="xpRows ${relatedTitle?'dotChart':k==='pin'?'byMuseum':''}">${relatedTitle?dots:bars}</div>`:empty('这个范围暂无可选项，请返回上一级或换个维度。')}
- </article>
- <article class="matches" id="artlist"><div class="lensTitle"><h2>匹配藏品 <b id="xpnum" aria-live="polite">${n}</b></h2>${state.pin?'<button class="quiet" data-xmuseum>单馆详情 ↗</button>':`<small>${total('cat')} 类　·　${total('pin')} 家馆</small>`}</div>
- <p>点击藏品，查看故事并与文物对话。</p>
- ${n?`<div class="xpResults">${[...rows].sort((a,b)=>pics.has(b[B])-pics.has(a[B])).map(c=>`<button class="relic" data-open-piece="${c[B]}"><span class="thumb">${pics.has(c[B])?photo(c):`<em>${esc(c[C])}</em>`}</span><span><strong>${esc(c[K])}</strong><small>${esc(era(c))} · ${valid(c)?esc(c[G])+' · ':''}${esc(name(c[M]))}</small></span><i>↗</i></button>`).join('')}</div>`:empty('当前条件下暂无收录藏品，可点击上方路径返回。')}
- </article></div>`
- if(chart){
- tree=echarts.init($('#xptree'))
- tree.setOption({animationDuration:420,tooltip:{formatter:p=>esc(p.name)+' · '+p.value+' 条'},color:['#23667e','#375d94','#786044','#346e6c','#514e85','#326287','#475a78'],series:[{type:'treemap',width:'100%',height:'100%',roam:false,nodeClick:false,breadcrumb:{show:false},label:{formatter:p=>p.name+'\n'+p.value+' 条',lineHeight:21,fontSize:13,color:'#fff'},itemStyle:{gapWidth:4,borderColor:'#102344',borderRadius:6},emphasis:{itemStyle:{borderColor:'#fddc9c'}},data:groups}]})
- tree.on('click',p=>{if(counts.has(p.name))drill({cat:p.name})})
- }
-}
-addEventListener('resize',()=>tree?.resize())
-function openRelated(c,relatedView){
- const filters=relatedView==='same'?{pin:c[M]}:relatedView==='age'?{cat:c[C],era:era(c)}:{cat:c[C]}
- $('#talk')?.close()
- go('timeline',{...initial,section:'timeline',scope:state.scope,deep:'1',relatedView,...filters,axis:relatedView==='same'?'cat':'grade',steps:Object.keys(filters).join(',')},c[B])
-}
-
-document.addEventListener('change',e=>{
- const k=e.target.dataset.pick
- if(k)drill({[k]:e.target.value})
-},true)
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return
- const d=b.dataset
- if('reset'in d){e.stopImmediatePropagation();let target=state.section;go(target,{...initial,section:target,space:state.space,shade:state.shade,atlasMode:state.atlasMode,stat:state.stat,scope:state.scope});return}
- if(d.axis&&axisKeys.includes(d.axis)){state.axis=d.axis;refresh({...positions(),'.xpRows':0});return}
-
- if('step'in d){
-  if(state[d.step]===d.v&&d.v)return
-  return drill({[d.step]:d.v},state.section,state.relatedView?{axis:d.step}:{})
- }
- if('drop'in d)return drill({[d.drop]:''},state.section,{axis:d.drop})
- if('up'in d){
- if(d.up==='parent'){
- if(state.section==='map')return go('map',{mapSel:'',mid:''})
- if(history.state?.depth)return history.back()
- return go('map',{mapSel:'',mid:''})
- }
- const order=state.section==='map'?keys().filter(k=>k==='segment'||k==='province'):keys()
- const drop=order.slice(+d.up)
- return drill(Object.fromEntries(drop.map(k=>[k,''])),state.section,{axis:drop[0]||'',...(state.section==='map'?{mapSel:'',mid:''}:{})})
- }
- if('deep'in d)return drill({pin:state.section==='museum'?state.mid:state.section==='map'?state.mapSel:state.section==='atlas'?state.mid:'',grade:state.section==='atlas'&&state.atlasGrade!==T?state.atlasGrade:state.grade},'timeline',{deep:'1',relatedView:''})
- if('pair'in d)return drill({pin:'',cat:'',grade:'',era:''},'timeline',{deep:'',relatedView:'',second:state.second})
- if('xmuseum'in d)return go('museum',{mid:state.pin,pin:'',deep:'',pending:false})
- 
- if(Object.hasOwn(relatedTitles,d.related)){
-  const c=byCid.get($('#talk').dataset.cid)
-  if(c)return openRelated(c,d.related)
- }
-},true)
-
-function openMuseum(mid,extra={}){go('museum',{mid,deep:'',era:'',pin:'',grade:'',cat:'',pending:false,...extra})}
-function refresh(pos=positions()){
- render()
- for(let q of selectors)if($(q))$(q).scrollTop=pos[q]||0
- writeHash()
-}
-window.addEventListener('popstate',e=>{
- $$('dialog[open]').forEach(d=>d.close())
- if(!e.state?.s&&location.hash){location.reload();return}
- Object.assign(state,initial,e.state?.s||{})
- refresh(e.state?.pos||{});window.scrollTo(0,e.state?.y||0)
- if(e.state?.returnPiece)talk(e.state.returnPiece)
-})
-const panel=id=>$('#view-'+id),tag=(s,cl='')=>`<span class="badge ${cl}">${esc(s)}</span>`
-function museumBadges(m){
- return tag(samples(m[M]).length+' 条藏品')
-}
-function rule(id){return `<button class="quiet" data-rule="${id}">数据来源 ↗</button>`}
-function head(i,title,info,link){
- return `<div class="heading"><div><small>第 ${i} 章</small><h1>${title}</h1><p>${info}</p></div><div class="actions"><button data-back class="quiet">← 返回</button>${link?rule(link):''}</div></div>`
-}
-function sel(key,label,arr,val=state[key],blank=''){
- let opt=(v,n)=>`<option value="${esc(v)}" ${val===v?'selected':''}>${esc(n)}</option>`
- return `<label>${label}<select data-key="${key}">${blank?opt('',blank):''}${arr.map(a=>Array.isArray(a)?opt(...a):opt(a,a)).join('')}</select></label>`
-}
-function filters(more=''){
- return `<div class="toolbar">${sel('province','省区',PROVINCES,state.province,'全部省区')}${sel('level','馆级',LEVELS,state.level,'全部馆级')}${more}<button class="quiet" data-reset>清空筛选</button></div>`
-}
-const tabs=(key,opts,v)=>`<div class="tabs">${opts.map(([k,n])=>`<button class="${v===k?'on':''}" data-field="${key}" data-val="${esc(k)}" aria-pressed="${v===k}">${esc(n)}</button>`).join('')}</div>`
-const empty=t=>`<div class="absent">${t||NA}</div>`
-function source(x){return `<div class="credit">${extLink(x.来源链接,x.来源标题||x.数据来源||'原始出处')} ${x.来源编号?.length?esc(x.来源编号.join('、')):''} ${x.查阅日期?' · 查阅于 '+esc(x.查阅日期):''}</div>`}
-function flag(x,g){
- let t=record(x,g)[g===T?'总数状态':g+'数量状态']
- if(t==='待核实')return '<small class="minor">待核实</small>';return value(x,g)===null&&t?'<small class="minor">'+esc(t==='已核实'?'依据不全':t)+'</small>':''
-}
-function gradeButtons(x,active){
- return `<div class="gradegrid">${GRADES.filter(g=>value(x,g)!==null).map(g=>`<button class="${active===g?'on':''}" data-slice="${g}" style="--accent:${GRADE_COLORS[g]}"><span>${g}</span><strong>${part(x,g)}</strong>${reason(x)?'':pct(value(x,g),value(x,T))}</button>`).join('')}</div>`
-}
 function photo(c){
  let p=pics.get(c[B])
  return p&&/^photos\/[\w\u4e00-\u9fff.-]+$/.test(p.路径)?`<img loading="lazy" src="${esc(p.路径)}" alt="${esc(c[K])}">`:`<div class="noimg"><b>${esc(c[C]||'馆藏')}</b></div>`
 }
 document.addEventListener('error',e=>{if(e.target.matches?.('.art img,.portrait img'))e.target.outerHTML='<div class="noimg"></div>'},true)
-function cards(arr){
- if(!arr.length)return empty('—。该条件下尚未收录对应的藏品明细。')
- return `<div class="cards">${[...arr].sort((a,b)=>pics.has(b[B])-pics.has(a[B])).map(c=>`<button class="art" data-open-piece="${c[B]}"><div class="pic">${photo(c)}${valid(c)?tag(c[G]):''}</div><div class="caption"><strong>${esc(c[K])}</strong><p>${esc(era(c)||NA)} · ${esc(c[C]||NA)}</p><span>与文物对话 ↗</span></div></button>`).join('')}</div>`
-}
-const choose=(a,mid)=>a.find(m=>m[M]===mid)||a[0],options=a=>a.map(m=>[m[M],m[N]])
-function listHeader(n,sub,actions=''){return `<div class="split"><div><h2>${esc(n)}</h2><p>${sub}</p></div>${actions}</div>`}
-function focusList(){$('#artlist')?.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'})}
-function slice(g){
- if(state.section==='museum'){state.atlasGrade=g;state.grade=g;state.pending=false;state.cat='';state.era=''}
- else {state.atlasGrade=g;state.era='';state.cat=''}
- refresh();focusList()
-}
-
-let tour=0
-function pauseTour(){
- clearInterval(tour);tour=0
- let b=$('[data-tour]')
- if(b){b.textContent='▷ 排名轮播';b.setAttribute('aria-pressed','false')}
-}
-function playTour(){
- if(tour){pauseTour();return}
- if(reducedMotion.matches)return
- const tick=()=>{
-  if(document.hidden||state.section!=='atlas'||$('dialog[open]'))return pauseTour()
-  const k=measures[(measures.indexOf(state.atlasGrade)+1)%measures.length]
-  const first=filteredMuseums().filter(m=>value(data(m[M]),k)!==null).sort((a,b)=>value(data(b[M]),k)-value(data(a[M]),k))[0]
-  state.mid=first?.[M]||state.mid;state.atlasGrade=k;state.grade='';state.cat=''
-  refresh({})
- }
- tour=setInterval(tick,4600)
- tick()
-}
-document.addEventListener('click',e=>{if(tour&&!e.target.closest('[data-tour]'))pauseTour()},true)
-document.addEventListener('change',pauseTour,true)
-window.addEventListener('popstate',pauseTour)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tour)pauseTour()})
-function library(mid,grade){
- const list=DB.register[mid]||[],selected=GRADES.includes(grade)
- const available=GRADES.filter(g=>list.some(t=>t[8]===g))
- const active=selected?grade:available[0]
- const main=list.filter(t=>!t[9]).length
- if(!list.length)return selected?'<p>本馆暂没有可查阅的分级名录。</p>':''
- return `<details class="catalog" ${selected?'open':''} data-book="${mid}"><summary>分级文物名录　${fmt(main)} 条${list.length>main?' · 另附补充线索':''}</summary><p>名录按公开资料逐条收录，年份与年报可能不同。精选藏品可与名录重合，数量不相加。</p>
- <div class="uChoices bookTabs">${GRADES.filter(g=>available.includes(g)||g===active).map(g=>`<button data-bookgrade="${g}" aria-pressed="${active===g}">${g} · ${list.some(t=>t[8]===g&&!t[9])?fmt(list.filter(t=>t[8]===g&&!t[9]).length)+' 条':available.includes(g)?'仅有线索':'暂无名录'}</button>`).join('')}</div>
- <div class="toolbar"><input type="search" aria-label="查找名录" placeholder="输入文物名、年代或编号"><span aria-live="polite"></span></div>
- <label class="clues" hidden><input type="checkbox"> 查看补充线索 <small></small></label>
- <div class="bookRows"></div><div class="actions"><button class="quiet" data-turn="-1">上一页</button><button class="quiet" data-turn="1">下一页</button></div></details>`
-}
-function bindBook(){
- const box=$('.desk.active [data-book]');if(!box)return
- const field=$('input[type=search]',box),all=DB.register[box.dataset.book],extra=$('.clues',box),toggle=$('input',extra)
- let grade=$('[data-bookgrade][aria-pressed=true]',box).dataset.bookgrade
- toggle.onchange=()=>{page=0;show()}
- $$('[data-bookgrade]',box).forEach(b=>b.onclick=()=>{grade=b.dataset.bookgrade;toggle.checked=false;field.value='';page=0;show()})
- let page=0
- function show(){
- $$('[data-bookgrade]',box).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bookgrade===grade)))
- const list=all.filter(t=>t[8]===grade),supp=list.filter(t=>t[9]).length
- extra.hidden=!supp||supp===list.length;toggle.disabled=!!supp&&supp===list.length;if(toggle.disabled)toggle.checked=true
- $('small',extra).textContent='（'+supp+' 条，类别或跨表重复待确认，不计入名录条数）'
- const q=field.value.trim(),matches=list.filter(t=>!!t[9]===toggle.checked&&(!q||t.slice(0,4).join(' ').includes(q)))
- const pages=Math.max(1,Math.ceil(matches.length/12))
- page=Math.max(0,Math.min(page,pages-1))
- $('.toolbar span',box).textContent=(toggle.checked?'补充线索 · 不计入统计　':'')+matches.length+' 条 · '+(page+1)+' / '+pages+' 页'
- $('.bookRows',box).innerHTML=matches.slice(page*12,page*12+12).map(([title,cat,time,loc,org,url,old,kind])=>`<div><strong>${toggle.checked?"[线索] ":""}${esc(title)}</strong><small>${esc([time,cat,loc,old?'原登记单位 '+old:''].filter(Boolean).join(' · '))}</small>${extLink(url,(org||kind)+' ↗')}</div>`).join('')||(q?'<p>没有匹配的名称或编号，请换个关键词。</p>':'<p>本馆暂未收录该级别的逐件名录，可切换等级查看。</p>')
- $$('[data-turn]',box).forEach((b,i)=>b.disabled=i?page===pages-1:!page)
- }
- field.oninput=()=>{page=0;show()}
- $$('[data-turn]',box).forEach(b=>b.onclick=()=>{page+=Number(b.dataset.turn);show();box.scrollIntoView({block:'start'})})
- show()
-}
-function highlights(mid,g){
- const arr=samples(mid),specific=g&&g!==T
- const match=specific?arr.filter(c=>valid(c)&&c[G]===g):arr
- const fallback=specific&&!match.length
- const pool=fallback?arr:match
- const shown=pool.filter(c=>(!state.cat||state.cat===c[C])&&(!state.era||state.era===era(c)))
- return library(mid,g)+`<h3>${specific&&!fallback?esc(g)+' · ':''}本馆精选</h3>${fallback?'<p>精选藏品中暂无明确标为'+esc(g)+'的记录。以下展示本馆其他精选，不限等级。</p>':''}<div class="toolbar">${sel('cat','类别',distinct(pool.map(c=>c[C])),state.cat,'全部类别')}${sel('era','年代',distinct(pool.map(era)),state.era,'全部年代')}<span>${shown.length} 条</span><button class="quiet" data-allpieces>清除条件</button><button class="quiet" data-follow="${mid}">按年代看本馆 →</button></div>${shown.length?cards(shown):empty('当前条件下没有精选藏品，请清除条件或查看名录。')}`
-}
-
-function renderAtlas(){
-
- const list=filteredMuseums(),grade=state.atlasGrade
- const score=z=>value(data(z[M]),grade)
- const covered=list.filter(z=>score(z)!==null).sort((a,b)=>score(b)-score(a))
- const rank=z=>1+covered.findIndex(t=>score(t)===score(z))
- const m=list.find(z=>z[M]===state.mid)||covered[0]||list[0],mid=state.mid=m?.[M]||'',x=data(mid),why=reason(x)
- const max=Math.max(...covered.map(z=>value(data(z[M]),grade)),1)
- const renderRow=z=>{
-  const id=z[M],y=data(id),v=value(y,grade)
-  const muted=state.level&&z.馆级复核!=='已核实'?tag('馆级待核','warm'):''
-  const label=`<span>${esc(z[N])}${muted}</span>`
-  if(v===null)return ''
-  return `<button data-select="${id}" class="barrow ${mid===id?'on':''}" aria-pressed="${mid===id}">${rankBadge(rank(z))}${label}<i><b style="width:${v/max*100}%"></b></i><strong>${part(y,grade)}${flag(y,grade)}</strong></button>`
- }
- const rows=covered.map(renderRow).join('')
- const rest=list.filter(z=>!covered.includes(z)).map(renderRow).join('')
- const selected=samples(mid)
- panel('atlas').innerHTML=head('二','文化版图','2024 年报 · 点击馆名看等级构成，点击等级查文物名录。','quantity')+
- filters(tabs('atlasGrade',measures.map(g=>[g,g]),grade))+
- (!m?empty('—，请调整省区或馆级。'):`<div class="twos"><article>
- ${listHeader(grade+' · 数量排名',`已选 ${list.length} 家 · ${covered.length} 家有数值 · ${list.length-covered.length} 家暂缺`,`<button data-tour class="quiet" aria-pressed="${!!tour}">${tour?'Ⅱ 暂停轮播':'▷ 排名轮播'}</button>`)}
- <div class="hints">点击馆名，查看这家馆的等级分布和藏品。</div>
- <div class="ledger" style="--metric:${GRADE_COLORS[grade]||'#eebc75'}">
- ${rows||empty('可切换其他等级查看。')}
-
- </div></article>
- <article>${listHeader('各等级占多少',rank(m)?'当前范围 · '+grade+'第 '+rank(m)+' 名':'本馆不在当前排名中',rule('pie-rule'))}
- ${sel('mid','博物馆',options(list),mid)}
- <div class="ringwrap">${why?`<div class="notice">${why}<br>珍贵文物总数　${part(x,T)}${flag(x,T)}</div>`:`<div id="pie" aria-label="等级占比饼图"></div>`}</div>
- ${gradeButtons(x,grade)}${shortcuts(mid,selected)}
- ${provenance(x)}
- </article></div><article id="artlist">${listHeader(name(mid),'馆藏选读',`<div class="actions"><button class="quiet" data-chart>↑ 返回图表</button><button class="primary" data-detail="grade">查看单馆详情 →</button></div>`)}${highlights(mid,grade)}</article>`)
-
- if($('#pie')){
-  pieChart=echarts.init($('#pie'))
-  pieChart.setOption({animation:!reducedMotion.matches,animationDuration:350,color:GRADES.map(g=>GRADE_COLORS[g]),title:{text:fmt(value(x,T)),subtext:'珍贵文物 / '+record(x,T).统计单位,top:'35%',left:'center',textStyle:{color:'#f5f8ff',fontSize:24},subtextStyle:{color:'#bad2eb'}},tooltip:{trigger:'item',renderMode:'richText',formatter:'{b}  {c}  ({d}%)'},series:[{type:'pie',radius:['60%','85%'],label:{show:false},itemStyle:{borderColor:'#0d1e3e',borderWidth:3,borderRadius:4},data:GRADES.map(g=>({name:g,value:value(x,g),itemStyle:{opacity:g===grade?1:.73}}))}]})
-  pieChart.on('click',p=>slice(p.name))
- }
-}
-function cats(mid){
- let f=new Map
- for(let c of samples(mid))f.set(c[C],1+(f.get(c[C])||0))
- return [...f].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'))
-}
-function renderTimeline(){
- const directory=filteredMuseums(),list=directory.filter(m=>!state.level||m.馆级复核==='已核实'),validList=list.filter(m=>samples(m[M]).length),m=choose(list,state.mid),mid=state.mid=m?.[M]||''
- const active=cats(mid),all=samples(mid),cmp=validList.filter(x=>x!==m)
-
-
-
-
- if(!cmp.some(x=>x[M]===state.second))state.second=''
- if(!active.some(a=>a[0]===state.cat))state.cat=''
- const left=active.map(x=>x[0]),right=cats(state.second).map(x=>x[0])
- const dif=(n,l)=>`<h3>${esc(n)}</h3>${l.length?l.map(v=>`<button class="badge" data-compare="${esc(v)}" data-owner="${left.includes(v)?mid:state.second}">${esc(v)} ↘</button>`).join(''):'<p>无对应类别</p>'}`
- const cardsHere=all.filter(x=>!state.cat||x[C]===state.cat)
- panel('timeline').innerHTML=head('三','文化脉络','选两家馆，先看收藏规模，再从共同类别中挑一件文物了解。','rich')+filters()+(directory.length>list.length?'<div class="notice">当前筛选中有 '+(directory.length-list.length)+' 家馆的馆级待核实，暂不纳入馆级对照。切换全部馆级可查看这些馆的收录藏品。</div>':'')+
- (!m?empty('—，请调整筛选。'):`<div class="twos"><article>
- <h2>从哪里开始？</h2><p>选择本馆与对照馆，点击共同类别，查看可以对读的文物。精选记录只用于查找文物。</p><div class="actions">${[mid,state.second].filter(Boolean).map(id=>`<button class="quiet" data-follow="${id}">${esc(name(id))} · 时间轴 →</button>`).join('')}</div></article>
-
-
- <article>${listHeader('两馆对照','选定两家博物馆，查看共同类别和各自收录的类别。')}
- ${sel('mid','本馆',options(list),mid)}${shortcuts(mid,cardsHere)}
- ${all.length?`<h3>代表类别</h3><div>${active.filter((x,i)=>i<3||x[1]===active[2][1]).map(([c,n])=>`<button class="badge" data-field="cat" data-val="${esc(c)}">${esc(c)}　${n} 条</button>`).join('')}</div>
- ${sel('second','对照馆',options(cmp),state.second,'请选择另一家有样本的馆')}
- ${state.second?dif('共同类别',left.filter(c=>right.includes(c)))+dif('仅'+name(mid),left.filter(c=>!right.includes(c)))+dif('仅'+name(state.second),right.filter(c=>!left.includes(c)))+`<button class="quiet" data-swap>交换两馆</button>`:empty(cmp.length?'选定对照馆后，这里会列出两馆的共同类别和差异。':'请放宽筛选范围，当前只有一家馆有藏品记录。')}`:empty('—。该馆尚无合格样本。')}</article></div>
- <article id="artlist">${listHeader(name(mid),all.length?`${all.length} 条收录藏品 · ${active.length} 类`:NA,`<button class="primary" data-detail="cat">查看单馆详情 →</button>`)}
- ${tabs('cat',[['','全部类别'],...active.map(([k,n])=>[k,k+' '+n])],state.cat)}${cards(cardsHere)}</article>`)
-}
-function renderMuseum(){
- const list=filteredMuseums(),m=choose(list,state.mid),id=state.mid=m?.[M]||'',x=data(id),arr=samples(id),cat=cats(id);state.pending=false
- const pending=DB.collections.filter(z=>z[M]===id&&!valid(z))
- let rows=state.pending?pending:arr.filter(c=>!state.grade||valid(c)&&state.grade===c[G]);if(state.era)rows=rows.filter(c=>era(c)===state.era)
- let choices=[...new Set(rows.map(c=>c[C]).filter(Boolean))]
-  if(!arr.some(c=>c[C]===state.cat)&&!state.era)state.cat=''
- if(state.cat)rows=rows.filter(z=>z[C]===state.cat)
- const note=()=>''
- panel('museum').innerHTML=head('四','单馆详情','通过档案认识博物馆，点击藏品开始对话。','sample')+filters(sel('mid','博物馆',options(list),id))+
- (!m?empty('—，请调整筛选。'):`<div class="twos"><article class="profile">${tag(m.省区+' · '+(m.城市||NA))} ${tag(m.馆级?m.馆级+'博物馆':NA)} ${note('馆级')}
- <h2>${esc(m[N])} ${note('馆名')}</h2>
- <p>${esc(m.简介||(arr.length?'本馆已收录的珍贵文物样本有'+arr.slice(0,3).map(c=>c[K]).join('、')+'。':'馆藏简介—。'))}</p>
- <p>馆址　${esc(m.馆址)}</p>${m.官网?'<p>'+extLink(m.官网,'博物馆官网 ↗')+'</p>':''}
- <p>${m.全馆藏品总量?'2024 年全馆藏品 '+fmt(+m.全馆藏品总量)+' 件（套）　':''}平台精选 ${arr.length} 条</p>
- <div class="actions"><button class="primary" data-goto="atlas">比较珍贵文物 →</button><button class="quiet" data-goto="timeline">类别对照 →</button></div></article>
- <article>${listHeader('珍贵文物总数','2024 年报 · 各等级数量与比例',rule('sample'))}<div class="total">${part(x,T)}</div>${gradeButtons(x,state.grade)}
- ${provenance(x)}
- <p>${reason(x)?(value(x,T)===0?'总数为 0，不计算占比。':''):'一级文物占 '+pct(value(x,GRADES[0]),value(x,T))}</p>
-</article></div>
- <article id="artlist">${listHeader('馆藏选读','点击精选藏品，查看年代和故事。',rule('sample'))}${highlights(id,state.grade)}</article>`)
-
-
-}
-
-
-function renderAbout(){
- const block=(id,t,body)=>`<article class="rule-block" id="${id}"><h2>${esc(t)}</h2>${body}</article>`
- const source=(url,t)=>hostOf(url)?extLink(url,t)+(DB.config.链接提示[url]?' · '+esc(DB.config.链接提示[url]):''):'—'
- const selected=DB.museums.find(z=>z[M]===state.mid)||DB.museums[0]
- const missing=m=>{
- let r=data(m[M]),a=samples(m[M])
- return [...GRADES.filter(g=>value(r,g)===null).map(g=>g+'数量'),...['官网','馆址来源','全馆藏品总量','2023年参观人次','2024年参观人次','2025年参观人次'].filter(k=>!m[k]),...[[G,'等级'],['故事','故事'],['来源链接','介绍链接']].map(([k,t])=>{let n=a.filter(c=>!c[k]).length;return n?n+' 条缺'+t:''}).filter(Boolean)].join('、')||'—'
- }
- const linkrow=c=>`<tr id="ref-${c[B]}" class="rule-block"><td>${esc(c[K])}</td><td>${esc(c[G]||'—')}${c.等级链接?'<br>'+extLink(c.等级链接,'定级依据 ↗')+' · '+esc(c.等级依据):''}</td><td>${source(c.来源链接,c.来源类型||'原文')}</td><td>${esc(c.访问日期)}</td><td>${source(pics.get(c[B])?.来源,'图片出处')}</td></tr>`
- panel('about').innerHTML=head('五','数据来源','馆藏数字取自分级表，藏品故事取自精选明细，一级名录另列出处。')+
- block('quantity','图上的数字怎么算',`<p>馆藏数量来自全国博物馆年度报告信息系统 2024 年报，单位为件（套）。总数取年报的珍贵文物数，三级合计只用于校验。单馆统计范围有变化或缺少独立年报时，不计入比较。年报明确填零的馆保留零值。</p><p id="pie-rule">各等级数量除以珍贵文物总数得到占比。三级数量齐全、合计相符且总数大于零才计算比例。</p><p id="rich">每个藏品编号计一条，类别按平台统一名称去重。${items.length} 条收录记录中，${items.filter(valid).length} 条有明确等级。只在按等级筛选时排除没有等级的记录。若该等级没有精选记录，另列本馆不限等级的精选供浏览。样本不代表全馆数量。</p><p id="geo">河段仅比较有对应数据的馆。省区排名和设色要求该项在筛选范围内齐全。中位数取排序中间值，偶数取中间两项均值。地图按档案中的坐标、河段和省区定位。档案表没有单独的查询日期。底图来自 DataV，黄河线来自 ${source(DB.river.url,DB.river.source)}。</p>`)+
- block('sample','查看各馆出处',`${sel('mid','博物馆',options(DB.museums),selected[M])}
- <p>${esc(selected[N])}　${source(selected.官网,'官网')}　馆址来源　${esc(selected.馆址来源||'—')}</p>
- <p>2024 年分级数量　${source(data(selected[M]).来源链接,'查看出处')}　${data(selected[M]).来源链接?'查询日期　'+esc(data(selected[M]).访问日期):esc(data(selected[M]).备注)}</p><p>缺项　${esc(missing(selected))}</p>
- <div class="tablebox"><table><thead><tr><th>藏品</th><th>等级</th><th>介绍出处</th><th>查询日期</th><th>图片</th></tr></thead><tbody>${samples(selected[M]).map(linkrow).join('')}</tbody></table></div>`)+
- block('coverage','各馆缺项与分级来源',`<p>点馆名查看藏品出处。“—”表示此项没有记录。官网栏也包含没有独立官网的馆。</p><div class="tablebox"><table><thead><tr><th>博物馆</th><th>缺少的内容</th><th>分级出处</th><th>查询日期</th></tr></thead><tbody>${DB.museums.map(m=>`<tr><td><button class="quiet" data-refmid="${m[M]}">${esc(m[N])}</button></td><td>${esc(missing(m))}</td><td>${source(data(m[M]).来源链接,'查看原文')}</td><td>${data(m[M]).来源链接?esc(data(m[M]).访问日期):esc(data(m[M]).备注)}</td></tr>`).join('')}</tbody></table></div>`)
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const dialogues=new Map()
 function talk(cid){
  const c=byCid.get(cid)
@@ -1039,8 +505,9 @@ function talk(cid){
   }
   return ['这个问题在我的现有资料里没有明确答案。可以换个问法，或问问我的年代、等级和收藏地。',pieceLink]
  }
+ const back=d.querySelector('.upper-dialog-exit')
  d.dataset.cid=cid
- d.innerHTML=`<header><h2>与文物对话</h2><div class="chat-tools"><button type="button" class="erase">清空对话</button><button class="end" aria-label="关闭对话">×</button></div></header>
+ d.innerHTML=`<header><h2>与文物对话</h2><div class="chat-tools"><button class="switchChat" data-switch="all">换件文物</button><button type="button" class="erase">清空对话</button><button class="end" aria-label="关闭对话">×</button></div></header>
  <div class="conversation">
  <aside class="portrait">${p?`<button class="enlarge" aria-label="放大实物图">${photo(c)}<span>⤢</span></button>`:photo(c)}
  <div class="caption-info">${verified?tag(c[G]):''} ${tag(c[C]||NA)}<h2 id="talk-title">${esc(title)}</h2><p>${esc(c.馆方标注的年代||c.统一年代分组)}</p><button class="quiet" data-refmid="${c[M]}" data-cid="${cid}">数据来源 ↗</button>
@@ -1049,9 +516,10 @@ function talk(cid){
  <div class="answers"><div class="chatmode"><i></i>馆藏档案问答 <small>离线 · 依据现有资料</small></div>
 
  <div class="log" aria-label="对话记录" role="log" aria-live="polite"></div>
+ <div class="xpLinks"><button data-switch="same">同馆藏品</button><button data-switch="age">同代同类</button><button data-switch="type">全流域同类</button></div>
  <div class="prompts"></div>
  <form class="composer"><input maxlength="200" autocomplete="off" placeholder="问问我，想了解什么？" aria-label="输入问题"><button type="submit">发送 ↑</button></form></div></div>`
- $('.prompts',d).insertAdjacentHTML('beforebegin', `<div class="xpLinks" title="仅保留所选条件，解除其余筛选"><button data-related="same">同馆藏品</button><button data-related="age" ${!c[C]||era(c)==='年代不详'?'disabled':''}>同代同类</button><button data-related="type" ${!c[C]?'disabled':''}>全流域同类</button></div>`)
+ if(back&&$('#upper-world').open)$('.chat-tools',d).prepend(back)
  const log=$('.log',d),input=$('.composer input',d),suggest=$('.prompts',d)
  function bubble(msg){
   let row=document.createElement('div')
@@ -1072,7 +540,7 @@ function talk(cid){
   log.replaceChildren()
   if(!chat.messages.length)add('你好，我是'+title+'。'+story,false,pieceLink)
   else chat.messages.forEach(bubble)
-  prompts();log.scrollTop=0
+  prompts();log.scrollTop=chat.messages.length>1?log.scrollHeight:0
  }
  let timer
  function ask(q){
@@ -1096,12 +564,6 @@ function talk(cid){
  d.dataset.pending=verified?'no':'yes';if(!d.open)d.showModal()
  start();d.scrollTop=0
  if(innerWidth>700)input.focus({preventScroll:true})
-}
-
-const rankBadge=n=>`<em class="place p${n}" aria-label="第${n}名">${String(n).padStart(2,'0')}</em>`
-function shortcuts(mid,arr){
- const fave=arr.find(c=>pics.has(c[B]))||arr[0]
- return `<div class="cross">${fave?`<button class="featured" data-open-piece="${fave[B]}">${pics.has(fave[B])?photo(fave):'<span>✧</span>'}<span>${esc(fave[K])}<small>与文物对话 ↗</small></span></button>`:'<small>查看本馆资料</small>'}<button class="quiet" data-goto="map">地图定位</button><button class="quiet" data-goto="${state.section==='atlas'?'timeline':'atlas'}">${state.section==='atlas'?'类别对照':'等级排名'} →</button><button class="quiet" data-jump>馆藏选读 ↓</button></div>`
 }
 function riverSky(){
  const canvas=document.createElement('canvas')
@@ -1185,7 +647,7 @@ function riverSky(){
   if(raf)ctx.clearRect(0,0,W,H)
   if(!reducedMotion.matches)draw(0)
  }
- btn.onclick=()=>{reducedMotion.override=!reducedMotion.matches;reset();reducedMotion.dispatchEvent(new Event('change'));syncRiverFlow();if(state.section==='map')updateMapOption(filteredMuseums());if(pieChart)pieChart.setOption({animation:!reducedMotion.matches})}
+ btn.onclick=()=>{reducedMotion.override=!reducedMotion.matches;reset();reducedMotion.dispatchEvent(new Event('change'));syncRiverFlow();if(state.section==='map')updateMapOption(filteredMuseums());for(const node of $$('.pan>div'))echarts.getInstanceByDom(node)?.setOption({animation:!reducedMotion.matches})}
  addEventListener('pointermove',e=>{
   u=e.clientX/W;v=e.clientY/H
   if(reducedMotion.matches)return
@@ -1200,153 +662,8 @@ function riverSky(){
  document.addEventListener('visibilitychange',reset)
  resize();reset()
 }
-function captureRanks(){
- return new Map($$('.desk.active .barrow').map(el=>[el.dataset.select,[el.offsetTop,el.querySelector('b')?.style.width]]))
-}
-function reveal(oldView,previous){
- const root=$('.view.active')
- if(!root)return
- if(reducedMotion.matches)return
- const animate=(el,frames,duration=460,delay=0)=>el?.animate(frames,{duration,delay,easing:'cubic-bezier(.18,.75,.2,1)',fill:'backwards'})
- if(oldView!==state.section){
-  animate(root,[{opacity:.32,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}])
- }
- $$('.barrow',root).forEach((row,i)=>{
-  const old=previous.get(row.dataset.select)
-  const delta=old?old[0]-row.offsetTop:0
-  if(!old||Math.abs(delta)>1)animate(row,[{opacity:old?.72:0,transform:`translateY(${Math.min(230,Math.max(-230,delta||14))}px)`},{opacity:1,transform:'none'}],540,Math.min(i,10)*20)
-  $$('i b',row).forEach((bar,j)=>{
-   const last=bar.style.width
-   if(!old||old[1]!==last||delta)animate(bar,[{width:!j&&old?.[1]||'0%'},{width:last}],680,Math.min(i,10)*23)
-  })
- })
- $$('.art',root).slice(0,14).forEach((el,i)=>animate(el,[{opacity:0,transform:'translateY(22px) scale(.96)'},{opacity:1,transform:'none'}],470,i*42))
- animate($('.twos article:nth-child(2)',root),[{opacity:.45,transform:'translateX(12px)'},{opacity:1,transform:'none'}],400)
- $$('.metrics strong',root).forEach(e=>{
-   const end=Number(e.textContent),start=performance.now()
-   if(!Number.isFinite(end))return
-   const count=t=>{let f=Math.min(1,Math.max(0,(t-start)/760));e.textContent=Math.round(end*(1-(1-f)**3));if(f<1&&e.isConnected)requestAnimationFrame(count)}
-   requestAnimationFrame(count)
- })
-}
-
-function bindSearch(){
- let d=$('#finder'),q=$('#keywords')
- function find(){
-  let t=q.value.trim().toLowerCase()
-  const match=(...s)=>s.join(' ').toLowerCase().includes(t)
-  let a=DB.museums.filter(m=>match(m[N],m.省区,m.城市,m[M]))
-  let b=DB.collections.filter(c=>match(c[K],c[C],c[B],name(c[M]),c.统一年代分组,c[G]))
-  $('.find-status').textContent=`全站 · ${a.length} 家馆，${b.length} 条藏品记录`
-  $('.results').innerHTML=a.map(m=>`<button class="disclose" data-museum="${m[M]}">${esc(m[N])}<small>${esc(m.省区)} ↗</small></button>`).join('')+b.map(c=>`<button class="disclose" data-open-piece="${c[B]}"><span>${esc(c[K])}<small>${esc(name(c[M]))}</small></span>${valid(c)?tag(c[G]):''}</button>`).join('')||empty()
-  $('.results').scrollTop=0
- }
- $('#find').onclick=()=>{q.value='';find();d.showModal();q.focus()}
- $('#close-find').onclick=()=>d.close()
- q.oninput=find
-}
-function chooseField(k,v){
- if(k==='pin'||(k==='cat'&&state.section==='timeline'&&state.timeMode&&!state.deep))return drill({[k]:v})
- if(k==='segment'||k==='level'||k==='province')return drill({[k]:v},state.section,{mid:'',pending:false,mapSel:''})
- if(k==='mid')Object.assign(state,{era:'',cat:'',grade:'',pending:false,mapSel:v})
- if(k==='atlasGrade'||k==='scope'){state.era='';state.grade='';state.cat=''}
- if(k==='pending'){v=v==='yes';state.era='';state.grade='';state.cat=''}
- if(k==='grade'){state.cat='';if(v)state.atlasGrade=v}
- state[k]=v;refresh()
- if(k==='mid'||k==='province'||k==='level'){
-  const row=$('.desk.active .barrow.on,.desk.active .disclose.on')
-  if(row&&row.parentElement.scrollHeight>row.parentElement.clientHeight)row.parentElement.scrollTop=row.offsetTop-row.parentElement.clientHeight/2
-  writeHash()
- }
-}
-document.addEventListener('change',e=>{if(e.target.dataset.key)chooseField(e.target.dataset.key,e.target.value)})
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return
- const d=b.dataset,s=d.section||d.goto
- if(d.follow)return drill({pin:d.follow,grade:''},'timeline',{timeMode:'line',deep:'',relatedView:''})
-
- if('allpieces'in d){if(state.section==='atlas')state.atlasGrade=T;Object.assign(state,{grade:'',cat:'',era:''});refresh();focusList();return}
- if(d.refmid){$('#talk')?.close();go('about',{mid:d.refmid,rule:d.cid?'ref-'+d.cid:'sample'});return}
-
- if(s){
-  if(s===state.section&&!(s==='timeline'&&state.deep)){window.scrollTo(0,0);return}
-   return go(s,{atlasMode:'',timeMode:s==='timeline'&&d.goto?'':'line',deep:'',relatedView:'',axis:'',steps:'',pin:'',era:'',cat:'',grade:'',pending:false,mapSel:s==='map'&&state.section==='museum'?state.mid:''})
- }
- if('back'in d)return history.state?.depth?history.back():go('map')
- if(d.rule)return go('about',{rule:d.rule,deep:'',pin:''})
- 
- if('tour'in d){playTour();return}
- if(d.select){
-  const frozen=positions()
-  const again=state.mid===d.select
-  chooseField('mid',d.select);for(let q of ['.ledger','.richrows'])if($(q))$(q).scrollTop=frozen[q];writeHash()
-  if(again)focusList()
-  else if(innerWidth<951) $('.view.active .twos article:nth-child(2)').scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'})
-  return
- }
- if(d.compare){if(state.mid!==d.owner){state.second=state.mid;state.mid=d.owner};chooseField('cat',d.compare);focusList();return}
- if('jump'in d){focusList();return}
- if(d.field){chooseField(d.field,d.val);if(d.field==='sortBy'&&$('.richrows')){$('.richrows').scrollTop=0;writeHash()}if(d.field==='atlasGrade'&&$('.ledger')){$('.ledger').scrollTop=0;writeHash()}if(d.field==='cat')focusList();return}
- if('chart'in d){$('.desk.active .twos').scrollIntoView({block:'start'});return}
- if(d.slice)return slice(d.slice)
- if(d.detail){openMuseum(state.mid,d.detail==='grade'?{cat:state.cat,era:state.era,pending:state.scope==='all'&&!samples(state.mid).some(c=>state.atlasGrade===T||c[G]===state.atlasGrade),grade:state.atlasGrade===T?'':state.atlasGrade}:{cat:state.cat});focusList();return}
- if('swap'in d){let other=state.second;state.second=state.mid;chooseField('mid',other);return}
- if(d.pie||d.museum){
-  let id=d.pie||d.museum
-  let extra=filteredMuseums().some(m=>m[M]===id)?{}:{segment:'',level:'',province:''}
-  let pending=$('#talk[open]')?.dataset.pending==='yes'
-  $$('dialog[open]').forEach(o=>o.close())
-  if(d.pie)go('atlas',{atlasMode:'',...extra,mid:id,deep:'',pin:'',cat:'',era:'',grade:''})
-  else openMuseum(id,{...extra,pending})
-  return
- }
- if(d.openPiece)talk(d.openPiece)
-})
-$('#reset-filter').dataset.reset=''
-$('#pop-close').onclick=()=>selectMapMuseum(state.mapSel)
-$('#pop-detail').onclick=()=>openMuseum(state.mapSel)
-$('#to-atlas').onclick=$('#pop-atlas').onclick=()=>go('atlas',{atlasMode:'',mid:state.mapSel||state.mid})
-addEventListener('resize',()=>pieChart?.resize())
-const upperPiece=byCid.get('B0047')
-const upperPhoto=pics.get('B0047')
-const upperExplore=window.UpperExplore?.attach({
- piece:upperPiece&&{name:upperPiece[K],museum:name(upperPiece[M]),era:era(upperPiece)},
- photograph:upperPhoto&&{path:upperPhoto.路径,url:upperPhoto.来源},
- // These two local photos currently contain the same unavailable-image notice.
- finds:items.filter(c=>pics.has(c[B])&&c.故事&&!['B0065','B0066'].includes(c[B]))
-  .map(c=>({id:c[B],name:c[K],photo:pics.get(c[B]).路径,segment:byMid.get(c[M])?.河段})),
- openDialogue(id){talk(id);return $('#talk')},
- mapSnapshot(){
-  const host=$('#map'),layers=$$('canvas',host)
-  if(!layers.length||!host.clientWidth||!host.clientHeight)return null
-  const snapshot=document.createElement('canvas')
-  snapshot.width=host.clientWidth;snapshot.height=host.clientHeight
-  const context=snapshot.getContext('2d')
-  context.fillStyle='#08142b'
-  context.fillRect(0,0,snapshot.width,snapshot.height)
-  for(const layer of layers){
-   if(layer.width&&layer.height)context.drawImage(layer,0,0,snapshot.width,snapshot.height)
-  }
-  return snapshot
- }
-})
-// Analysis views: one lifecycle, shared museum and collection indexes.
-const labCharts=new Map(), inkBlue='#83baff', amber='#ffd08a', mint='#68d5c8', pale='#c4d9f7'
-let csvView=[],oldLegend='',compareCSV=[]
-const eraOrder='史前 新石器时代 夏 商 周 秦 汉 三国 晋 南北朝 隋 唐 五代 辽 宋 西夏 金 元 明 清 近现代'.split(' ')
-function period(c){
- let g=c.统一年代分组
- if(state.rawTime!=='yes'){
- if(g==='夏'&&/西夏/.test([c[K],c[N],c.故事,c.背后的故事].join('')))return '西夏'
- if(g==='周'&&/北周|周天和/.test(c.馆方标注的年代))return '南北朝'
- }
- return g||'年代不详'
-}
-const periods=()=>distinct(items.map(era)).sort((a,b)=>(eraOrder.indexOf(a)<0?99:eraOrder.indexOf(a))-(eraOrder.indexOf(b)<0?99:eraOrder.indexOf(b)))
-const categories=distinct(items.map(x=>x[C])).sort((a,b)=>items.filter(x=>x[C]===b).length-items.filter(x=>x[C]===a).length)
-const countBy=(a,f)=>{const o=new Map;for(let x of a){let v=f(x);if(v)o.set(v,(o.get(v)||0)+1)}return [...o].sort((a,b)=>b[1]-a[1])}
 const money=(m,g=T)=>value(data(m[M]),g)
-const belongs=(ms)=>ms.flatMap(m=>samples(m[M]))
+
 const num=(n,u='')=>n==null?'暂无数据':fmt(Math.round(n*100)/100)+u
 const ranges={sum:'珍贵文物总数',avg:'馆均珍贵文物数量',median:'珍贵文物中位数',one:'一级文物数量',two:'二级文物数量',three:'三级文物数量',muse:'入选博物馆数量',sample:'收录藏品条数',group:'分级并列',stack:'分级堆叠',ratio:'等级结构占比'}
 const unit=k=>({muse:'家',sample:'条',ratio:'%'})[k]||'件（套）'
@@ -1359,38 +676,9 @@ function aggregate(ms,k){
  let n=vals.length,t=vals.reduce((a,b)=>a+b,0),v=n?t:null
  if(k==='avg'&&n)v=t/n
  if(k==='median'&&n)v=(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2
- if(k==='muse'||k==='sample'){n=ms.length;v=k==='muse'?n:belongs(ms).length}
+ 
  if(splitMetric(k)){n=ok.length;v=n?(k==='ratio'?100*grades[0]/totals:totals):null}
  return {v,n,lost:ms.length-n,grades,totals,size:ms.length}
-}
-function choices(k,opts,cur=state[k]){
- return '<div class="uChoices">'+opts.map(([v,t])=>`<button data-u="${k}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('')+'</div>'
-}
-const btn=(k,t,v='')=>`<button class="uBtn" data-u="${k}" data-v="${esc(v)}">${esc(t)}</button>`
-const plot=(id,h=355,min=0)=>`<div class="uOverflow"><div id="${id}" class="uChart" style="height:${h}px;min-width:${min}px"></div></div>`
-const exportBar=(id='',csv=true)=>`<div class="uActions">${id?btn('png','图表 PNG',id):''}${csv?btn('csv','导出 CSV'):''}${btn('link','复制分析链接')}</div>`
-const block=(title,body,sub='')=>`<article class="uBlock"><h2>${title}</h2><p>${sub}</p>${body}</article>`
-function chart(id,option,click){
- const el=$('#'+id);if(!el)return
- let instance=echarts.init(el)
- labCharts.set(id,instance)
- instance.setOption({color:[inkBlue,mint,amber],...chartMotion(),textStyle:{color:pale},aria:{enabled:true},
- tooltip:{confine:true,backgroundColor:'#091e3b',borderColor:'#396493',textStyle:{color:'#f0f6ff'}},...option})
- if(click)instance.on('click',click)
- const ro=new ResizeObserver(()=>{if(!instance.isDisposed()&&el.clientWidth)instance.resize()})
- ro.observe(el);instance.ro=ro
-}
-function disposeLabs(){for(const x of labCharts.values()){x.ro.disconnect();x.dispose()}labCharts.clear();csvView=[];compareCSV=[]}
-const ax={axisLine:{lineStyle:{color:'#42638d'}},axisLabel:{color:pale,interval:0},axisTick:{show:false},splitLine:{show:false}}
-const scaleAxis={...ax,type:'value',splitLine:{lineStyle:{color:'#8bbaff21',type:'dashed'}}}
-function tip(formatter,trigger='item'){return {formatter,trigger,confine:true,backgroundColor:'#091e3b',borderColor:'#486d9a',textStyle:{color:'#edf6ff'}}}
-function scopeTools(){
- return `<div class="toolbar uFilters">${sel('segment','河段',riverParts,state.segment,'全部河段')}${sel('province','省区',PROVINCES.filter(p=>!state.segment||partOf(p)===state.segment),state.province,'全部省区')}${sel('level','馆级',LEVELS,state.level,'全部馆级')}${sel('pin','博物馆',options(filteredMuseums()),state.pin,'全部馆') }${btn('resetScope','清空筛选')}</div>`
-}
-const grab=ks=>matchRows(keys().filter(k=>ks.includes(k)))
-const breakdown=(label,rows,k)=>`<section class="uList"><h3>${label} · 条</h3>${countBy(rows,x=>field(x,k)).map(([v,n])=>`<button data-u="${k}" data-v="${esc(v)}" style="--pct:${n/rows.length*100}%" title="${esc(labelFor(k,v))} · ${n} 条，${pct(n,rows.length)}"><span>${esc(labelFor(k,v))}</span><b>${n}</b></button>`).join('')||'暂无数据'}</section>`
-function metrics(rows,parent){
- return `<div class="uMetrics">${[['筛选结果',rows.length+' 条'],['占上一级',parent==null?'—':pct(rows.length,parent)],['占全部样本',pct(rows.length,items.length)],['博物馆',distinct(rows.map(c=>c[M])).length+' 家'],['省区',distinct(rows.map(c=>c.省区)).length+' 个'],['类别',distinct(rows.map(c=>c[C])).length+' 类']].map(([l,v])=>`<div>${l}<strong>${v}</strong></div>`).join('')}</div>`
 }
 function mapScale(list,regions,points){
  let mode=state.space,k=state.shade
@@ -1407,7 +695,7 @@ function mapScale(list,regions,points){
  }).sort((a,b)=>b.symbolSize-a.symbolSize)
  const key=$('.map-key');oldLegend ||= key.innerHTML
  key.innerHTML=mode==='shade'?`${num(lo)} <i class="uRamp"></i> ${num(hi,unit(k))} · 灰色为资料不全或未选入`:mode==='bubble'?`● 面积 ∝ 珍贵文物数　○ 0　◆ 暂无数据`:oldLegend
- $('.map-note').textContent=mode==='bubble'?'相邻气泡错位避让，细线指向馆址。点击查看馆档。':mode==='shade'?'仅统计平台入选馆 · 悬停看有效馆数，点省区筛选':'点选标记查看博物馆。'
+ $('.map-note').textContent=mode==='bubble'?'相邻气泡错位避让，细线指向馆址。点击查看馆档。':mode==='shade'?'仅统计平台入选馆 · 悬停看有效馆数，点省区查看馆际排名':'点选标记查看博物馆。'
  return {agg,bubbles}
 }
 let shiftFrame
@@ -1432,239 +720,475 @@ function shiftBubbles(){
  mapChart.setOption({series:[{id:'museum-points',data:moved},{id:'leaders',type:'lines',coordinateSystem:'geo',silent:true,zlevel:2,z:4,lineStyle:{color:'#ffe4ad',opacity:.64},data:leaders}]})
  })
 }
-function atlasGroups(){
- const river=state.atlasMode==='river',k=state.stat,ms=filteredMuseums()
- const keys=river?['median','avg','ratio']:['sum','one','two','three','median']
- const groups=(river?riverParts:PROVINCES).map(p=>{
- const list=ms.filter(m=>(river?m.河段:m.省区)===p)
- return {p,list,...aggregate(list,k)}
- }).filter(x=>x.size)
- const ok=groups.filter(x=>x.n&&(river||!x.lost)),rest=groups.filter(x=>!ok.includes(x))
- if(!river)ok.sort((a,b)=>b.v-a.v)
- const ratio=k==='ratio',label=ratio?'等级构成':ranges[k],mark=k==='avg'?'平均值':'中位数'
- const note=river?(ratio?'仅汇总三个等级齐全、合计等于正数总量的馆。各等级件数之和除以这些馆的珍贵文物总数。':'每个蓝点代表一家馆，点击可看馆藏。金色菱形标出'+mark+'。'+(k==='avg'?'用有效总数之和除以有效馆数。':'按数量排序取中间位置，偶数取中间两项平均。')):'仅比较当前筛选中该项数据齐全的省区。缺项的省区可单独查看，不纳入排序。'
- const chip=x=>btn('region',x.p+' · '+x.n+' / '+x.size+' 家'+(x.lost?'（缺 '+x.lost+' 家）':''),x.p)
- const active=ok.reduce((n,x)=>n+x.n,0)
- const summary=!river&&ok.length?"按所选指标从高到低排列，点击条形查看各馆。":ok.length?ok.map(x=>x.p+' '+(ratio?'一级占 '+num(x.v,'%'):num(x.v,' 件（套）'))).join('　·　'):'当前范围没有可比较的馆，请放宽筛选。'
- panel('atlas').innerHTML=head('二','文化版图','2024 年报 · 仅统计入选馆。点击地区查看馆名和数量。','quantity')+filters(sel('stat','比较方式',keys.map(v=>[v,ranges[v]]),k))+
- block((river?'沿河三段':'沿黄省区')+' · '+label+(ratio?'（%）':'（件套）'),`<div class="uBrief">${summary}</div><p>入选 ${ms.length} 家 · 参与比较 ${active} 家 · 缺项或不适用 ${groups.reduce((s,x)=>s+x.lost,0)} 家${rest.some(x=>x.n)?" · 同省资料不齐另列 "+rest.reduce((s,x)=>s+x.n,0)+" 家":""}</p>`+(ok.length?plot('aggPlot',river?365:Math.max(245,ok.length*50+94),river?560:415):'')+'<div class="uActions">'+ok.map(chip).join('')+'</div>'+(rest.length?'<p>资料不足，单独查看</p><div class="uActions">'+rest.map(chip).join('')+'</div>':''),note)
- csvView=groups.map(x=>({年度:2024,范围:x.p,指标:ratio?'一级占比':label,数值:ok.includes(x)?x.v:null,单位:ratio?'%':'件（套）',有效馆:x.n,缺失或不适用:x.lost,参与比较:ok.includes(x)?'是':'否',...(ratio?Object.fromEntries(GRADES.map((g,i)=>[g,x.grades[i]])):{} )}))
- if(!ok.length)return
- const category={...ax,type:'category',data:ok.map(x=>x.p),inverse:true}
- const option={grid:{left:76,right:88,top:50,bottom:42},legend:{textStyle:{color:pale},selectedMode:false},xAxis:{...scaleAxis,min:0,max:ratio?100:undefined,axisLabel:{color:pale,hideOverlap:true}},yAxis:category}
- if(river&&!ratio){
- const dots=ok.flatMap((x,i)=>x.list.filter(m=>money(m)!=null).sort((a,b)=>money(a)-money(b)).map((m,j)=>({value:[money(m),i],mid:m[M],symbolOffset:[0,((j%5)-2)*9]})))
- chart('aggPlot',{...option,tooltip:tip(p=>esc(p.data.mid?name(p.data.mid):ok[p.value[1]].p+' '+mark)+'<br>'+num(p.value[0],' 件（套）')),series:[{type:'scatter',name:'入选馆',symbolSize:11,data:dots,itemStyle:{color:inkBlue,opacity:.87}},{type:'scatter',name:mark,symbol:'diamond',symbolSize:19,data:ok.map((x,i)=>[x.v,i]),itemStyle:{color:amber,opacity:1},label:{show:true,position:'top',distance:17,color:amber,formatter:p=>num(p.value[0])}}]},p=>p.data.mid?openMuseum(p.data.mid):act('region',ok[p.value[1]].p))
+
+
+// 统一名录索引。保留每条的原文、来源和登记单位。
+const museums=DB.museums,parts=['上游','中游','下游'],partOf=p=>museums.find(m=>m.省区===p)?.河段||''
+const name=id=>byMid.get(id)?.[N]||NA, tag=v=>`<span class="badge">${esc(v)}</span>`,samples=id=>[...byCid.values()].filter(c=>c[M]===id)
+const museumBadges=m=>tag('珍贵文物 '+num(money(m),' 件（套）'))
+const distinct=a=>[...new Set(a.filter(Boolean))],sum=a=>a.reduce((x,y)=>x+y,0)
+const eras='史前 新石器时代 青铜时代 夏 商 周 春秋 战国 秦 汉 三国 晋 南北朝 隋 唐 五代 辽 宋 西夏 金 元 明 清 近现代 跨期 其他 待核'.split(' ')
+function normalizeEra(v){
+ const s=(v||'').split(/[（(]/)[0].trim()
+ if(/^(商周|秦汉|春秋战国|魏晋|东晋十六国)$/.test(s))return '跨期'
+ if(/^(旧石器时代|新近纪|新生代)$/.test(s))return '史前'
+ if(/^(春秋|战国)时代$/.test(s))return s.slice(0,2)
+ if(/^(西周|东周)$/.test(s))return '周'
+ if(/^(东汉|西汉)$/.test(s))return '汉'
+ if(/^三国/.test(s))return '三国'
+ if(/^(东晋|西晋|十六国|东晋十六国成汉)$/.test(s))return '晋'
+ if(/^(南朝|北朝|北魏|北齐|东魏|西魏|北周)/.test(s))return '南北朝'
+ if(/^五代/.test(s))return '五代'
+ if(/^(北宋|南宋)$/.test(s))return '宋'
+ if(/^(民国|中华|公元20)/.test(s))return '近现代'
+ return eras.includes(s)?s:'待核'
+}
+const records=[]
+for(const m of museums)for(const r of DB.register[m[M]]||[]){
+ if(r[9])continue
+ records.push({i:records.length,title:r[0],cat:r[1]||'未标类别',era:normalizeEra(r[2]),raw:r[2],pos:r[3],org:r[4],url:r[5],original:r[6],source:r[7],grade:r[8],mid:m[M],segment:m.河段,province:m.省区,level:m.馆级})
+}
+const filed=records.filter(r=>r.source==='省级备案名录'&&r.grade===GRADES[0])
+const axes={segment:'河段',province:'省区',level:'馆级',mid:'博物馆',grade:'文物等级',era:'年代',cat:'类别'}
+const dims=Object.keys(axes), label=(k,v)=>k==='mid'?name(v):v
+const pool=(a,except=[])=>a.filter(r=>dims.every(k=>except.includes(k)||!state[k]||state[k]===r[k]))
+const count=(a,k)=>{let o=new Map;for(let r of a)o.set(r[k],(o.get(r[k])||0)+1);return o}
+const group=(a,k)=>[...count(a,k)].sort((x,y)=>y[1]-x[1])
+const byEra=a=>eras.filter(e=>a.some(r=>r.era===e))
+// 页面、分析范围、指标和选中的馆共同组成可分享的链接。
+const initial={section:'home',step:'1',segment:'',province:'',level:'',mid:'',grade:'',era:'',cat:'',metric:'sum',stat:'median',axis:'cat',q:'',page:'',space:'',shade:'median',mapZoom:'',mapCenter:'',mapSel:'',left:'',right:'',pair:'',focus:'',filedOnly:'',full:'',scope:''}
+let state={...initial},oldLegend='',jobs=[],live=[],actions=[]
+const S=()=>state.section,depth=()=>Number(state.step),annual=()=>S()==='atlas'
+function remember(){
+ const pans=Object.fromEntries($$('.pan>div').map(x=>[x.id,x.parentNode.scrollLeft]))
+ history.replaceState({...history.state,y:scrollY,pans},'')
+}
+function writeHash(){
+ const params=new URLSearchParams(Object.entries(state).filter(([k,v])=>v&&v!==initial[k]))
+ history.replaceState({...history.state,y:scrollY},'',location.pathname+location.search+'#'+params)
+}
+function visit(section,step=1,v={},focus=''){
+ remember()
+ const next={...initial,section,step:String(step),...v}
+ const p=new URLSearchParams(Object.entries(next).filter(([k,v])=>v&&v!==initial[k]))
+ if(location.hash.slice(1)!==p.toString())history.pushState({y:0,back:true},'','#'+p)
+ route(focus)
+}
+function change(v,focus=''){visit(S(),depth(),{...state,page:'',...v},focus)}
+const area=()=>({segment:state.segment,province:state.province,level:state.level})
+function museum(mid,grade=''){const m=byMid.get(mid);if(m)visit('museum',1,{mid,grade,province:m.省区,segment:m.河段},grade?'ledger':'')}
+function selectMapMuseum(mid){museum(mid)}
+function drill(ch){change({...ch,mapCenter:'',mapZoom:''})}
+function entry(k){visit(k)}
+function route(focus=''){
+ let p=new URLSearchParams(location.hash.slice(1))
+ state={...initial}
+ for(const k of Object.keys(initial))if(p.has(k))state[k]=p.get(k)
+ if(!Object.hasOwn(SECTION_NAMES,S()))state.section='home'
+ if(!['1','2','3','4'].includes(state.step))state.step='1'
+ if(!dims.includes(state.axis))state.axis='cat'
+ if(!byMid.has(state.mid))state.mid=''
+ if(!LEVELS.includes(state.level))state.level=''
+ if(!eras.includes(state.era))state.era=''
+ if(!GRADES.includes(state.grade))state.grade=''
+ if(state.cat&&!records.some(r=>r.cat===state.cat))state.cat=''
+ if(S()==='museum'&&state.mid){let m=byMid.get(state.mid);state.province=m.省区;state.segment=m.河段}
+ if(S()==='timeline')state.grade=''
+ if(S()==='atlas'&&depth()===2&&['share','stock'].includes(state.metric))state.metric='sum'
+ if(!PROVINCES.includes(state.province))state.province=''
+ if(!parts.includes(state.segment))state.segment=''
+ if(!['median','avg','ratio'].includes(state.stat))state.stat='median'
+ if(!['one','two','three','sum','median','ratio','stock','share','stack'].includes(state.metric))state.metric='sum'
+ state.shade='median'
+ const y=history.state?.y||0
+ render()
+ const el=typeof focus==='string'&&focus?document.getElementById(focus):null
+ if(el)el.scrollIntoView({block:'start'});else {
+ scrollTo(0,y)
+ for(const node of $$('.pan>div'))node.parentNode.scrollLeft=history.state?.pans?.[node.id]||0
+ }
+ if(S()==='timeline'&&depth()===3&&state.cat&&$('#fig15'))$('#fig15').parentNode.scrollLeft=0
+}
+history.scrollRestoration='manual'
+window.addEventListener('pagehide',remember)
+window.addEventListener('hashchange',()=>route())
+function action(fn){return actions.push(fn)-1}
+const button=(t,f,on=false)=>`<button class="op ${on?'on':''}" data-op="${action(f)}">${esc(t)}</button>`
+function select(t,entries,v,fn){return `<label class="field">${t}<select data-select="${action(fn)}">${entries.map(z=>{let [k,n]=Array.isArray(z)?z:[z,z];return `<option value="${esc(k)}" ${v===k?'selected':''}>${esc(n)}</option>`}).join('')}</select></label>`}
+const row=(...a)=>'<div class="flow">'+a.join('')+'</div>'
+const opts=ms=>ms.map(m=>[m[M],m[N]])
+const note=t=>`<div class="notice">${t}</div>`
+const title=(t,s)=>`<div class="lead"><h1>${t}</h1><p>${s}</p></div>`
+function downloadCSV(name,rows){
+ if(!rows.length)return
+ let quote=x=>'"'+String(x??'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"'
+ let csv=[Object.keys(rows[0]),...rows.map(x=>Object.values(x))].map(a=>a.map(quote).join(',')).join('\r\n')
+ let url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));save(url,name+'.csv');setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function save(url,n){let a=document.createElement('a');a.href=url;a.download=n;a.click()}
+function exportsFor(id,t,rows){
+ const csv=()=>downloadCSV(t,rows)
+ const png=()=>{
+  const chart=id===1?mapChart:echarts.getInstanceByDom($('#fig'+id))
+  if(!chart)return
+  const img=new Image()
+  img.onload=()=>{
+   const canvas=document.createElement('canvas')
+   canvas.width=img.width;canvas.height=img.height+150
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='#101e33';ctx.fillRect(0,0,canvas.width,canvas.height)
+   ctx.drawImage(img,0,135)
+   ctx.fillStyle='#f8e5bb';ctx.font='bold 36px sans-serif'
+   ctx.fillText('河出图   /   '+t,38,57,canvas.width-76)
+   ctx.font='25px sans-serif';ctx.fillStyle='#b2d6e6'
+   const scope=dims.filter(k=>state[k]).map(k=>label(k,state[k]))
+   const source=id>=10&&id<=18||id===21?(annual()?'正式名录':'一级备案名录'):id===19?'年报与名录':'2024 年报'
+   ctx.fillText([source,...scope,id===5||id===6?metricName[state.metric]:id===2?state.stat==='ratio'?'一级占比':ranges[state.stat]:''].filter(Boolean).join('  ·  '),38,106,canvas.width-76)
+   save(canvas.toDataURL(),t+'.png')
+  }
+  img.src=chart.getDataURL({pixelRatio:2,backgroundColor:'#101e33'})
+ }
+ return row(button('CSV',csv),button('PNG',png))
+}
+const palette=['#7ecfc8','#f1c581','#84adf0','#cba7ee','#f28e87','#94c491','#d7a875','#7db7cc','#d894b5','#a6b6c5']
+const pct2=x=>x==null?'—':x.toFixed(2)+'%'
+const amount=x=>x==null?'—':fmt(x)
+const line={lineStyle:{color:'#263e56'}},ax={axisLabel:{color:'#c5d5e6'},axisLine:{lineStyle:{color:'#4d637b'}},axisTick:{show:false},splitLine:{show:false}}
+const category=(data,extra={})=>({...ax,type:'category',data,triggerEvent:true,...extra})
+const numberAxis=(extra={})=>({...ax,type:'value',splitLine:line,...extra})
+const bar=(data,more={})=>({type:'bar',data,barMaxWidth:29,itemStyle:{borderRadius:3},...more})
+const grid={left:24,right:42,top:35,bottom:24,containLabel:true}
+function fig(i,t,s,opt,click,rows,h=318,min=490,controls=''){
+ if(opt)jobs.push(()=>{const el=$('#fig'+i),c=echarts.init(el)
+ c.setOption({color:palette,animation:!reducedMotion.matches,animationDuration:320,textStyle:{color:'#cbdcee'},grid,tooltip:{confine:true,backgroundColor:'#0f1f34',borderColor:'#47617b',textStyle:{color:'#ebf4ff'}},...opt})
+ c.on('click',click);let ro=new ResizeObserver(()=>c.resize());ro.observe(el);live.push(()=>{ro.disconnect();c.dispose()})})
+ return `<article class="sheet" id="card${i}"><div class="cap"><h2><small>${String(i).padStart(2,'0')}</small>${t}</h2>${opt?exportsFor(i,t,rows):''}</div><p>${s}</p>${controls}${opt?`<div class="pan"><div id="fig${i}" style="height:${h}px;min-width:${min}px"></div></div>`:note('此范围暂无可比记录，请调整上方条件。')}</article>`
+}
+function barRank(i,t,s,a,fn,controls='',percent=false,mark=null){
+ let rows=a.map(x=>({对象:x.n,数值:x.v,单位:percent?'%':x.u||'件（套）',有效馆:x.valid||''}))
+ const opt=a.length?{grid:{...grid,right:100},xAxis:numberAxis(),yAxis:category(a.map(x=>x.n),{inverse:true,axisLabel:{interval:0,color:'#d8e6f4'}}),series:[bar(a.map(x=>({value:x.v,itemStyle:{color:x.highlight?'#f3c47f':'#72c4c3'}})),{label:{show:true,position:'right',color:'#e5effb',formatter:p=>percent?pct2(p.value):num(p.value)},markLine:mark==null?undefined:{silent:true,symbol:'none',data:[{xAxis:mark}],label:{formatter:'中位数 '+num(mark)}}})]}:null
+ return fig(i,t,s,opt,p=>{const x=a.find(x=>x.n===(p.name||p.value));if(x)fn(x)},rows,Math.max(205,36*a.length+65),530,controls)
+}
+function matrix(i,t,s,X,Y,cells,fn,controls='',pc=true){
+ let rows=cells.map(([x,y,v,n])=>({行:Y[y],列:X[x],条数:n,...(pc?{行内占比百分数:v}:{})}))
+ let high=Math.max(1,...cells.map(c=>c[2]))
+ const opt=cells.length?{grid:{...grid,bottom:66,top:14},tooltip:{confine:true,formatter:p=>{let [x,y,v,n]=p.value;return esc(Y[y]+' · '+X[x])+'<br>'+n+' 条'+(pc?' · '+pct2(v):'')}},xAxis:category(X,{axisLabel:{rotate:38,interval:0,color:'#c9dded'}}),yAxis:category(Y,{inverse:true,axisLabel:{interval:0,color:'#c9dded'}}),visualMap:{min:0,max:high,dimension:2,orient:'horizontal',left:'center',bottom:4,text:[pc?'高占比':'多','0'],textStyle:{color:'#dae8f2'},inRange:{color:['#192f48','#266782','#56b9af','#f4cf87']}},series:[{type:'heatmap',data:cells,itemStyle:{borderWidth:2,borderColor:'#0f1e32'},label:{show:true,formatter:p=>p.value[3]||'',color:'#fff',textBorderWidth:2,textBorderColor:'#16384e'}}]}:null
+ return fig(i,t,s,opt,fn,rows,Math.max(248,Y.length*36+172),Math.max(540,180+X.length*52),controls)
+}
+
+
+// 文化版图：年报数量与结构。
+const gradeKeys=['one','two','three'],metricName={sum:'珍贵文物总数',one:'一级数量',two:'二级数量',three:'三级数量',ratio:'一级占比',median:'中位数',stock:'全馆藏品',share:'珍贵占比',stack:'等级构成'}
+const gradeMetric=()=>GRADES[gradeKeys.indexOf(state.metric)]||''
+const ratio=m=>reason(data(m[M]))?null:money(m,GRADES[0])/money(m)*100
+const share=m=>m.全馆藏品总量>0&&money(m)!=null?money(m)/m.全馆藏品总量*100:null
+const metric=m=>state.metric==='ratio'?ratio(m):state.metric==='share'?share(m):state.metric==='stock'?m.全馆藏品总量:money(m,gradeMetric()||T)
+const metricMenu=(keys,i)=>row(...keys.map(k=>button(metricName[k],()=>change({metric:k},'card'+i),state.metric===k)))
+function spaceRiver(){
+ const groups=parts.map(p=>filteredMuseums().filter(m=>m.河段===p))
+ const open=(segment,metric='sum')=>visit('atlas',2,{segment,metric,level:state.level})
+ const isRatio=state.stat==='ratio',unitLabel=isRatio?'%':' 件（套）'
+ const totalRows=groups.map((g,i)=>{let a=aggregate(g,'sum');return {河段:parts[i],珍贵文物总数:a.v,数量有效馆数:a.n,比例有效馆数:aggregate(g,'ratio').n,入选馆数:g.length}})
+ const summary=fig(20,'三段河的珍贵文物总数','2024 年报 · 件（套）。标签为有同期数量的馆数，含明确报零的馆。点条形看省区总量。',{grid:{...grid,right:160},xAxis:numberAxis(),yAxis:category(parts,{inverse:true}),series:[bar(totalRows.map(x=>x.珍贵文物总数),{label:{show:true,position:'right',formatter:p=>num(p.value)+' · '+totalRows[p.dataIndex].数量有效馆数+' 家',color:'#f8db9e'}})]},p=>open(p.name||p.value),totalRows,218,490)
+ const fieldValue=m=>isRatio?ratio(m):money(m)
+ const points=groups.flatMap((g,i)=>g.filter(m=>fieldValue(m)!=null).map(m=>({name:m[N],value:[fieldValue(m),i],mid:m[M]})))
+ const marks=groups.map((g,i)=>[aggregate(g,state.stat).v,i]).filter(x=>x[0]!=null)
+ const base={xAxis:numberAxis(),yAxis:category(parts,{inverse:true}),tooltip:{confine:true,formatter:p=>esc(p.data.name||(isRatio?'河段一级占比':ranges[state.stat]))+' · '+num(p.value[0],unitLabel)}}
+ let html=summary+fig(2,'三段河的馆藏分布',isRatio?'每点为单馆一级占比，菱形为同批有效馆一级总数 ÷ 珍贵总数。点击菱形看省区占比。':'每点为一馆的珍贵文物数量，金色菱形为组内统计值。点河段名比较省区，点圆查看馆档。',{...base,series:[{type:'scatter',symbolSize:13,data:points},{type:'scatter',data:marks,symbol:'diamond',symbolSize:21,label:{show:true,position:'top',formatter:p=>isRatio?pct2(p.value[0]):num(p.value[0]),color:'#ffdc9c'}}]},p=>p.data?.mid?museum(p.data.mid):open(p.componentType==='yAxis'?p.value:parts[p.value[1]],isRatio&&p.componentType==='series'?'ratio':'sum'),points.map(x=>({河段:parts[x.value[1]],馆名:x.name,单馆数值:x.value[0],单位:unitLabel,统计指标:isRatio?'一级占比':ranges[state.stat],统计值:aggregate(groups[x.value[1]],state.stat).v})),265,480,row(...['median','avg','ratio'].map(k=>button(k==='ratio'?'一级占比':ranges[k],()=>change({stat:k},'card2'),state.stat===k)),...parts.map(p=>button(p,()=>open(p)))))
+ const totals=groups.map(g=>aggregate(g,'ratio'))
+ html+=fig(3,'珍贵文物等级构成','各级数量合计 ÷ 有效馆珍贵文物总数。点击色块，带入河段与等级。',{grid:{...grid,top:52},legend:{textStyle:{color:'#ccddea'}},xAxis:numberAxis({max:100,axisLabel:{formatter:'{value}%'}}),yAxis:category(parts,{inverse:true}),tooltip:{formatter:p=>p.name+' · '+p.seriesName+' '+pct2(p.value)},series:GRADES.map((g,j)=>bar(totals.map(x=>x.totals?100*x.grades[j]/x.totals:null),{stack:'levels',name:g}))},p=>open(p.name||p.value,p.componentType==='series'?gradeKeys[p.seriesIndex]:'sum'),totals.map((x,i)=>({河段:parts[i],有效馆:x.n,一级:x.grades[0],二级:x.grades[1],三级:x.grades[2],合计:x.totals})),219)
+ const vals=groups.map(g=>g.filter(m=>share(m)!=null).sort((a,b)=>share(a)-share(b)))
+ const boxes=vals.map(a=>[0,.25,.5,.75,1].map(f=>{let j=(a.length-1)*f;return a.length?share(a[Math.floor(j)])+(share(a[Math.ceil(j)])-share(a[Math.floor(j)]))*(j%1):null}))
+ for(const b of boxes){let span=1.5*(b[3]-b[1]),xs=vals[boxes.indexOf(b)].map(share);if(xs.length){b[0]=xs.find(v=>v>=b[1]-span);b[4]=xs.reverse().find(v=>v<=b[3]+span)}}
+ const dots=vals.flatMap((a,i)=>a.map(m=>({name:m[N],mid:m[M],value:[i,share(m)]})))
+ return html+fig(4,'珍贵文物占全馆藏品的比例','每馆先算珍贵数 ÷ 全馆总量。箱体为中间 50%，须线止于 1.5 倍四分位距内的最远点。点箱体看该段馆际排名。',{xAxis:category(parts.map((p,i)=>p+' · '+vals[i].length+' 馆')),yAxis:numberAxis({axisLabel:{formatter:'{value}%'}}),tooltip:{confine:true,formatter:p=>p.data.mid?p.name+' '+pct2(p.value[1]):p.name+'<br>中位数 '+pct2(boxes[p.dataIndex][2])},series:[{type:'boxplot',data:boxes,itemStyle:{color:'#326880',borderColor:palette[0]}},{type:'scatter',data:dots,symbolSize:9}]},p=>p.data?.mid?museum(p.data.mid):visit('atlas',3,{segment:p.componentType==='xAxis'?p.value.split(' ')[0]:parts[p.dataIndex],metric:'share',level:state.level}),dots.map(d=>({博物馆:d.name,河段:parts[d.value[0]],珍贵占比百分数:d.value[1]})))
+}
+function provincePage(){
+ let ps=PROVINCES.filter(p=>!state.segment||partOf(p)===state.segment),k=state.metric
+ const rows=ps.map(n=>{let ms=filteredMuseums().filter(m=>m.省区===n),a=aggregate(ms,k);return {n,v:a.v,valid:a.n+'/'+a.size,highlight:n===state.focus,stats:a,ok:a.n&&ms.every(m=>money(m)!=null)}})
+ const go=(x,metric=k)=>visit('atlas',3,{...area(),segment:partOf(x.n),province:x.n,metric,focus:x.n},metric==='ratio'?'card7':'card6')
+ const missing=rows.filter(x=>!x.ok),good=rows.filter(x=>x.ok).sort((x,y)=>y.v-x.v)
+ const controls=metricMenu(['sum',...gradeKeys,'median','ratio','stack'],5)
+ const extra=row(...rows.map(x=>button(x.n+' '+x.valid+' 家'+(x.ok?'':' · 另列'),()=>go(x),x.highlight)))+(missing.length?note('缺项或不适用，未参与排序：'+missing.map(x=>x.n).join('、')):'')
+ if(k==='stack')return fig(5,'各省珍贵文物等级构成','每省合计 100%，分母为等级有效馆的珍贵文物总数。点色块看该省各馆对应等级。',good.length?{grid:{...grid,top:45},legend:{textStyle:{color:'#cde1ed'}},xAxis:numberAxis({max:100,axisLabel:{formatter:'{value}%'}}),yAxis:category(good.map(x=>x.n),{inverse:true}),tooltip:{formatter:p=>p.name+' · '+p.seriesName+' '+pct2(p.value)},series:GRADES.map((g,j)=>bar(good.map(x=>100*x.stats.grades[j]/x.stats.totals),{stack:'g',name:g}))}:null,p=>go(good.find(x=>x.n===(p.name||p.value)),gradeKeys[p.seriesIndex]||'stack'),good.map(x=>({省区:x.n,一级:x.stats.grades[0],二级:x.stats.grades[1],三级:x.stats.grades[2],有效馆:x.valid})),Math.max(240,good.length*46+90),500,controls)+extra
+ return barRank(5,'省区馆藏比较','仅比较当前范围资料齐全的省区。一级占比按数量汇总后相除，零分母馆不参与。点击省名查看各馆。',good,x=>go(x),controls,k==='ratio')+extra
+}
+function corr(a){
+ if(a.length<3)return '样本不足'
+ const mean=k=>sum(a.map(x=>x.value[k]))/a.length,dx=mean(0),dy=mean(1)
+ let xx=0,yy=0,xy=0
+ for(let {value:[x,y]} of a){x-=dx;y-=dy;xx+=x*x;yy+=y*y;xy+=x*y}
+ return xx*yy?(xy/Math.sqrt(xx*yy)).toFixed(2):'—'
+}
+function spaceMuseums(){
+ const ms=filteredMuseums(),good=ms.filter(m=>metric(m)!=null),k=state.metric
+ const entries=good.map(m=>({n:m[N],v:metric(m),m,highlight:m[M]===state.left||m[M]===state.right})).sort((a,b)=>b.v-a.v)
+ let h=barRank(6,'入选馆排名',`2024 年报 · ${entries.length} / ${ms.length} 家有数据。点馆名打开单馆档案。${k==='median'?'虚线为珍贵文物中位数。':''}`,entries,x=>museum(x.m[M],gradeMetric()),metricMenu(['stock','sum',...gradeKeys,'ratio','share'],6),['ratio','share'].includes(k),k==='median'?aggregate(ms,'median').v:null)
+ const lost=ms.filter(m=>!good.includes(m))
+ if(lost.length)h+=row('缺项或不适用',...lost.map(m=>button(m[N],()=>museum(m[M]))))
+ const a=(state.focus&&k==='ratio'?museums.filter(m=>!state.level||m.馆级===state.level):ms).filter(m=>ratio(m)!=null&&m.全馆藏品总量>0)
+ const dots=a.map(m=>({name:m[N],mid:m[M],value:[m.全馆藏品总量,ratio(m)],itemStyle:{color:palette[parts.indexOf(m.河段)],opacity:state.focus&&k==='ratio'&&m.省区!==state.focus ? .17 : .93}}))
+ let left=ms.find(m=>m[M]===state.left)||ms[0],right=ms.find(m=>m[M]===state.right&&m!==left)||ms.find(m=>m!==left)
+ const choosePair=(key,id)=>change({left:left[M],right:right[M],[key]:id},'card8')
+ h+=fig(7,'馆藏规模与一级占比',`横轴为全馆藏品数量（对数），纵轴为一级占珍贵文物比例。${a.length} 家可比。${state.focus&&k==='ratio'?'突出显示'+state.province+'，其余馆作参照。':''}青色上游，金色中游，蓝色下游。`,dots.length?{title:{text:'Pearson r = '+corr(dots)+'  ·  原始规模',right:26,top:0,textStyle:{fontSize:13,color:'#f5cf91'}},xAxis:{...numberAxis(),type:'log'},yAxis:numberAxis({axisLabel:{formatter:'{value}%'}}),tooltip:{confine:true,formatter:p=>{let m=byMid.get(p.data.mid);return m[N]+'<br>全馆 '+fmt(p.value[0])+' 件（套）<br>一级 '+money(m,GRADES[0])+' / '+money(m)+' · '+pct2(p.value[1])}},series:[{type:'scatter',data:dots,symbolSize:15}] }:null,p=>{if(state.pair==='pick'){if(!state.left)change({left:p.data.mid},'card7');else if(state.left!==p.data.mid)change({right:p.data.mid,pair:''},'card8')}else museum(p.data.mid)},dots.map(x=>({馆名:x.name,全馆总量:x.value[0],一级占比百分数:x.value[1]})),330,510,row(button(state.pair==='pick'?'取消点选':'点选两馆对照',()=>change({pair:state.pair==='pick'?'':'pick',left:'',right:'',...(state.focus&&k==='ratio'?{province:'',segment:'',focus:'',level:''}:{})},'card7'),!!state.pair&&state.pair==='pick'),state.pair==='pick'?(state.left?'已选 '+name(state.left)+'，请点另一馆':'请点第一个馆'):'点散点查看馆档'))
+ if(!right)return h+note('当前范围不足两馆，放宽筛选后可对照。')
+ let pc=state.pair==='pct',gs=pc?GRADES:[T,...GRADES]
+ const get=(m,g)=>pc?(ratio(m)==null?null:100*money(m,g)/money(m)):money(m,g)
+ return h+fig(8,'两馆对照','同一尺度，左右对开。点击等级条查看正式名录。'+([left,right].some(m=>get(m,gs[0])==null)?' 部分馆缺项或不适用。':''),{grid:{...grid,top:58},legend:{textStyle:{color:'#bfd5e9'}},xAxis:numberAxis({min:r=>-Math.max(1,r.max,-r.min),max:r=>Math.max(1,r.max,-r.min),axisLabel:{formatter:x=>Math.abs(x)+(pc?'%':'')}}),yAxis:category(gs,{inverse:true}),tooltip:{formatter:p=>p.seriesName+' · '+p.name+' '+(pc?pct2(Math.abs(p.value)):num(Math.abs(p.value)))},series:[left,right].map((m,i)=>bar(gs.map(g=>get(m,g)==null?null:get(m,g)*(i?1:-1)),{name:m[N],stack:'pair'}))},p=>{if(p.data!=null)museum([left,right][p.seriesIndex][M],p.name===T?'':p.name)},gs.map(g=>({指标:g,单位:pc?'%':'件（套）',[left[N]]:get(left,g),[right[N]]:get(right,g)})),290,540,row(select('左馆',opts(ms.filter(m=>m!==right)),left[M],v=>choosePair('left',v)),select('右馆',opts(ms.filter(m=>m!==left)),right[M],v=>choosePair('right',v)),button('数量',()=>change({pair:''},'card8'),!pc),button('比例',()=>change({pair:'pct'},'card8'),pc)))
+}
+
+
+const catalog=(v={},target='ledger')=>visit(annual()||S()==='museum'?'atlas':'timeline',4,{...area(),mid:state.mid,era:state.era,cat:state.cat,grade:state.grade,...v},target)
+function heat(i,t,s,a,key,ys,fn,pc=true,controls=''){
+ let xs=key==='era'?distinct(a.map(r=>r.cat)).sort():byEra(a),cells=[]
+ ys.forEach((y,j)=>{let b=a.filter(r=>r[key]===y),map=count(b,key==='era'?'cat':'era')
+ if(b.length)xs.forEach((x,k)=>{let n=map.get(x)||0;cells.push([k,j,pc?n*100/b.length:n,n])})})
+ return matrix(i,t,s,xs,ys,cells,p=>{if(p.componentType==='yAxis')fn(p.value,'');else if(p.componentType==='series')fn(ys[p.value[1]],xs[p.value[0]])},controls,pc)
+}
+// 文化脉络：备案名录；各馆类别比较另设最低样本要求。
+function timeRiver(){
+ const a=pool(filed)
+ return heat(10,'河段与年代','颜色为河段内占比，格内为备案条数。点行名比较各省，点格同时选中年代。灰色空行无资料。',a,'segment',parts,(segment,era)=>visit('timeline',2,{segment,era}),true,row(...parts.map(x=>button(x+' · '+a.filter(r=>r.segment===x).length+' 条',()=>visit('timeline',2,{segment:x})))))
+}
+const eligibleIds=new Set(group(filed.filter(r=>r.cat!=='未标类别'),'mid').filter(x=>x[1]>=20).map(x=>x[0]))
+const comparable=filed.filter(r=>eligibleIds.has(r.mid)&&r.cat!=='未标类别')
+function categoryProvince(){
+ const a=comparable.filter(r=>!state.segment||r.segment===state.segment)
+ const ps=PROVINCES.filter(p=>!state.segment||partOf(p)===state.segment)
+ const ys=ps.filter(y=>a.some(r=>r.province===y)),xs=group(a,'cat').map(x=>x[0])
+ const sets=ys.map(y=>a.filter(r=>r.province===y)),counts=sets.map(b=>count(b,'cat'))
+ const enter=(province,cat='')=>visit('timeline',3,{province,segment:partOf(province),cat},'card15')
+ const option={grid:{...grid,top:60},legend:{type:'scroll',textStyle:{color:'#cddfee'},pageTextStyle:{color:'#ffd587'},pageIconColor:palette[0]},xAxis:numberAxis({max:100,axisLabel:{formatter:'{value}%'}}),yAxis:category(ys,{inverse:true}),tooltip:{confine:true,formatter:p=>p.name+' · '+p.seriesName+'<br>'+counts[p.dataIndex].get(p.seriesName)+' 条 · '+pct2(p.value)},series:xs.map((k,j)=>bar(ys.map((_,i)=>100*(counts[i].get(k)||0)/sets[i].length),{name:k,stack:'cat',itemStyle:{opacity:!state.cat||k===state.cat?1:.16,color:'hsl('+((j*137+166)%360)+',48%,'+(56+(j%3)*6)+'%)'}}))}
+ return fig(21,'各省备案类别构成','全年代 · 各馆至少 20 条有效一级备案记录。全范围 '+eligibleIds.size+' 家、'+fmt(comparable.length)+' 条。反映已收录内容，不代表总体类别结构。点色块查看该类覆盖的馆。'+(state.era?' 切入类别比较后清除年代，返回可恢复。':'')+(ps.length!==ys.length?' 未达门槛：'+ps.filter(y=>!ys.includes(y)).join('、'):''),ys.length?option:null,p=>p.componentType==='series'?enter(p.name,p.seriesName):p.componentType==='yAxis'&&enter(p.value),sets.flatMap((b,i)=>xs.map(k=>({省区:ys[i],类别:k,记录数:counts[i].get(k)||0,有效记录:b.length}))),Math.max(225,ys.length*50+102),565,row(select('突出类别',[['','全部'],...xs],state.cat,cat=>change({cat},'card21')),...ys.map((y,i)=>button(y+' · '+sets[i].length+' 条',()=>enter(y,state.cat)))))
+}
+function timeProvince(){
+ let a=pool(filed,['era']),ys=PROVINCES.filter(p=>!state.segment||partOf(p)===state.segment),xs=byEra(a)
+ let sets=ys.map(y=>a.filter(r=>r.province===y)),maps=sets.map(a=>count(a,'era'))
+ const enter=(province,era)=>visit('timeline',3,{segment:partOf(province),province,era})
+ const options={grid:{...grid,top:65,right:30},legend:{type:'scroll',textStyle:{color:'#bfd8ee'},pageTextStyle:{color:'#ffcf91'},pageIconColor:palette[0]},xAxis:numberAxis({max:100,axisLabel:{formatter:'{value}%'}}),yAxis:category(ys,{inverse:true}),tooltip:{confine:true,formatter:p=>p.name+' · '+p.seriesName+'<br>'+maps[p.dataIndex].get(p.seriesName)+' 条 · '+pct2(p.value)},series:xs.map(e=>bar(maps.map((m,i)=>100*(m.get(e)||0)/sets[i].length),{name:e,stack:'era',itemStyle:{opacity:!state.era||e===state.era?1:.23}}))}
+ return fig(11,'各省备案年代构成','每省合计 100%。点年代色块查看相应馆，点省名沿用当前年代。按钮内为符合条件的馆数和条数。',xs.length?options:null,p=>p.componentType==='series'?enter(p.name,p.seriesName):p.componentType==='yAxis'&&enter(p.value,state.era),sets.flatMap((b,i)=>xs.map(e=>({省区:ys[i],年代:e,条数:maps[i].get(e)||0,省内合计:b.length}))),Math.max(205,ys.length*49+110),550,row(select('突出年代',[['','所有年代'],...xs],state.era,era=>change({era})),...ys.map((y,i)=>{let b=sets[i].filter(r=>!state.era||r.era===state.era);return button(y+' '+distinct(b.map(r=>r.mid)).length+' 馆 · '+b.length+' 条',()=>enter(y,state.era))})))
+}
+function timemuse(){
+ const all=pool(filed,['mid','era','cat']), visible=all.filter(r=>(!state.era||r.era===state.era)&&(!state.cat||r.cat===state.cat&&eligibleIds.has(r.mid)))
+ const ms=filteredMuseums().filter(m=>visible.some(r=>r.mid===m[M]))
+ const mid=ms.find(m=>m[M]===state.mid)?.[M]||ms[0]?.[M]
+ const a=all.filter(r=>r.mid===mid),es=byEra(a),map=count(a,'era')
+ let out=fig(12,'单馆年代分布',mid?name(mid)+' · '+a.length+' 条。金色标注所选年代。点击柱形查看年代与类别。':'当前范围没有相应备案记录。',a.length?{grid:{...grid,bottom:40},xAxis:category(es,{axisLabel:{interval:0,rotate:34,color:'#cedbea'}}),yAxis:numberAxis(),series:[bar(es.map(x=>({value:map.get(x),itemStyle:{color:state.era===x?palette[1]:palette[0]}})))]}:null,p=>catalog({mid,era:p.name||p.value},'card17'),es.map(x=>({馆名:name(mid),年代:x,条数:map.get(x)})),300,Math.max(530,es.length*49),row(select('博物馆',opts(ms),mid,v=>change({mid:v})),mid?button('单馆档案',()=>museum(mid)):'',mid?button('查看名录',()=>catalog({mid})):'',...ms.map(m=>button(m[N]+' '+visible.filter(r=>r.mid===m[M]).length,()=>change({mid:m[M]}),mid===m[M]))))
+ if(state.era)return out+note('图 13–15 使用全年代样本。'+button('清除年代，比较类别',()=>change({era:'',mid},'card13')))
+ const ranks=ms.map(m=>{
+  let a=all.filter(r=>r.mid===m[M]&&r.cat!=='未标类别'),n=a.length,g=group(a,'cat')
+  if(n<20)return null
+  const score=sum(g.map(([,k])=>{let miss=1;for(let j=0;j<20;j++)miss*=Math.max(0,n-k-j)/(n-j);return 1-miss}))
+  return {m,n:m[N],total:n,g,score,top:g[0][0],share:g[0][1]/n*100,highlight:m[M]===state.mid}
+ }).filter(Boolean)
+ const rank=(k,u)=>ranks.map(x=>({...x,v:x[k],u})).sort((a,b)=>b.v-a.v)
+ const pick=x=>change({mid:x.m[M]},'card15')
+ out+=barRank(13,'类别丰富度',`${ranks.length} 家达到 20 条。每馆不放回抽取 20 条，计算预期覆盖类别数。点馆定位下方热力图。`,rank('score','类'),pick)
+ out+=barRank(14,'第一大类别集中度','占比越高，名录越集中于单一类别。点击查看该类别的记录。',rank('share','%').map(x=>({...x,n:x.n+' · '+x.top})),x=>catalog({mid:x.m[M],cat:x.top}), '',true)
+ const ys=ranks.sort((x,y)=>Number(y.highlight)-Number(x.highlight)),xs=distinct(ys.flatMap(x=>x.g.map(g=>g[0]))).sort((a,b)=>Number(b===state.cat)-Number(a===state.cat)),cells=[]
+ ys.forEach((y,i)=>{let m=new Map(y.g);xs.forEach((x,j)=>cells.push([j,i,(m.get(x)||0)*100/y.total,m.get(x)||0]))})
+ return out+matrix(15,'各馆一级文物类别','格内为条数，颜色为馆内占比。已选馆排在首行。点格查看该类的年代分布。',xs,ys.map(y=>y.n),cells,p=>{if(p.componentType==='series')catalog({mid:ys[p.value[1]].m[M],cat:xs[p.value[0]]},'card16')},(state.cat?note('仅列收录“'+esc(state.cat)+'”的馆，该类别置于首列。各行仍按本馆全部有效类别计算。'):'')+(state.mid?note('当前馆 · '+esc(name(state.mid))):''))
+}
+// 正式名录、单件档案与单馆查询。
+function showRecord(r){
+ const d=$('#filecard')
+ d.innerHTML=`<div class="cap"><small>正式名录　/　${esc(r.grade)}</small><button class="op" onclick="this.closest('dialog').close()">关闭 ×</button></div><h2>${esc(r.title)}</h2><p>${esc(name(r.mid))}　·　${esc(r.cat)}</p><p>登记年代　${esc(r.raw||'未填')}　 ·　分组　${r.era}</p><p>登记单位　${esc(r.original||name(r.mid))}</p><p>${esc(r.source)}　${esc(r.org)}<br>${esc(r.pos)}</p>${extLink(r.url,'查阅原始出处 ↗')}`
+ d.showModal();return d
+}
+function ledger(a){
+ const q=state.q.trim().toLowerCase(),b=a.filter(r=>!q||[r.title,r.pos,r.org,r.raw,r.cat,name(r.mid)].join(' ').toLowerCase().includes(q)),pages=Math.ceil(b.length/16),page=Math.max(0,Math.min(pages-1,parseInt(state.page)||0))
+ const paging=row(button('上一页',()=>page>0&&change({page:String(page-1)},'ledger')),`${pages?page+1:0} / ${pages}`,button('下一页',()=>page+1<pages&&change({page:String(page+1)},'ledger')),button('导出结果 CSV',()=>downloadCSV('文物名录',b.map(r=>({博物馆:name(r.mid),名称:r.title,等级:r.grade,年代原文:r.raw,分组:r.era,类别:r.cat,出处:r.url,定位:r.pos})))))
+ return `<article id="ledger" class="sheet"><div class="cap"><h2>名录明细 · ${fmt(b.length)} 条</h2>${paging}</div><form id="lookup" class="flow"><input name="q" placeholder="名称、馆名、编号或年代" value="${esc(state.q)}"><button class="op">搜索</button>${state.q?button('清空关键词',()=>change({q:''},'ledger')):''}</form>${b.slice(page*16,page*16+16).map(r=>recordBtn(r)).join('')||note('未收录符合条件的记录。名录覆盖有限，不能据此判断馆内无此类文物。')}</article>`
+}
+const recordBtn=r=>`<button class="entryRow" data-record="${r.i}"><b>${esc(r.title)}</b><span>${esc(name(r.mid))}　·　${esc(r.grade)}　·　${esc(r.cat)}　·　${esc(r.raw||'年代待核')}　↗</span></button>`
+function refine(k,v){
+ let o={[k]:v,focus:''}
+ if(k==='segment')Object.assign(o,{province:'',mid:'',left:'',right:'',...(depth()===4?{}:{cat:'',era:''})})
+ if(k==='province')Object.assign(o,{segment:v?partOf(v):state.segment,mid:'',left:'',right:''})
+ if(k==='level')o.mid=''
+ if(k==='mid'&&v)Object.assign(o,{segment:byMid.get(v).河段,province:byMid.get(v).省区})
+ change(o,'queries')
+}
+function filters(base,ks){
+ return row(...ks.map(k=>{
+ let ignore=[k,...({segment:['province','mid'],province:['mid'],level:['mid']}[k]||[])]
+ let opts=distinct([state[k],...pool(base,ignore).map(r=>r[k])])
+ if(k==='era')opts=eras.filter(e=>opts.includes(e))
+ return select(axes[k],[['','全部'],...opts.map(x=>[x,label(k,x)])],state[k],v=>refine(k,v))
+ }),button('清空条件',()=>visit(S(),depth())))
+}
+function readPage(){
+ const file=S()==='timeline',base=file?filed:records,a=pool(base)
+ const ks=dims.filter(k=>!file||k!=='grade')
+ let out=`<div id="queries" class="sheet">${row(button('一级备案',()=>visit('timeline',4,{...area(),mid:state.mid,cat:state.cat,era:state.era}),file),button('全部正式名录',()=>visit('atlas',4,{...area(),mid:state.mid,cat:state.cat,era:state.era}),!file))}${filters(base,ks)}</div>`
+ if(file){
+ let b=pool(base,['era']),es=byEra(b),stats=es.map(e=>b.filter(r=>r.era===e))
+ out+=fig(16,'备案文物时间轴','按年代分组展示条数，横向距离不表示时长。再次点选同一年代取消限制。',b.length?{xAxis:category(es,{axisLabel:{interval:0,rotate:32,color:'#c5d4e5'}}),yAxis:numberAxis(),tooltip:{formatter:p=>es[p.dataIndex]+' · '+stats[p.dataIndex].length+' 条 · '+distinct(stats[p.dataIndex].map(r=>r.mid)).length+' 馆'},series:[{type:'line',smooth:false,areaStyle:{opacity:.13},symbolSize:13,data:stats.map((v,i)=>({value:v.length,itemStyle:{color:es[i]===state.era?palette[1]:palette[0]}}))}]}:null,p=>change({era:(p.name||p.value)===state.era?'':p.name||p.value},'card17'),stats.map((v,i)=>({年代:es[i],条数:v.length,馆数:distinct(v.map(r=>r.mid)).length})),270,Math.max(460,es.length*54))
+ out+=heat(17,'年代与类别','格内为当前范围的备案条数。点击交叉格查看记录。',a,'era',byEra(a),(era,cat)=>change({era,cat},'ledger'),false)
+ }
+ const axis=ks.includes(state.axis)?state.axis:'cat',groups=group(a,axis)
+ out+=fig(18,'多维名录筛选','矩形面积表示记录数。选择分组后点击矩形继续细分。一级备案中仅选河段时，点类别进入省区构成。'+(file?' 一级备案固定等级，切到全部正式名录可选等级。':''),groups.length?{series:[{type:'treemap',roam:false,nodeClick:false,breadcrumb:{show:false},width:'98%',height:'94%',itemStyle:{borderWidth:2,borderColor:'#0d1e33',gapWidth:2},label:{color:'#fff',textBorderWidth:3,textBorderColor:'#25425a',formatter:'{b}\n{c} 条'},data:groups.map(([k,v])=>({name:label(axis,k),key:k,value:v}))}]}:null,p=>{if(!p.data?.key)return;let next={...area(),[axis]:p.data.key};if(file&&axis==='cat'&&!state.mid&&!state.province&&!state.era&&!state.level)return visit('timeline',2,next,'card21');refine(axis,p.data.key)},groups.map(([k,v])=>({[axes[axis]]:label(axis,k),条数:v})),300,360,row(...ks.map(k=>button(axes[k],()=>change({axis:k},'card18'),axis===k))))
+ return out+ledger(a)
+}
+
+
+function single(){
+ const m=byMid.get(state.mid),selectM=select('查询博物馆',[['','选择一家馆'],...opts(museums)],state.mid,v=>v?museum(v):entry('museum'))
+ if(!m)return row(selectM)+PROVINCES.map(p=>`<div class="sheet"><h2>${p}</h2>${row(...museums.filter(m=>m.省区===p).map(m=>button(m[N],()=>museum(m[M]))))}</div>`).join('')
+ const mid=m[M],x=data(mid),a=records.filter(r=>r.mid===mid&&(!state.grade||state.grade===r.grade))
+ return row(selectM,button('省内比较',()=>visit('atlas',3,area())),button('查看年代',()=>visit('timeline',4,{...area(),mid})),button('与本馆文物对话',()=>dialogue('same',mid)))+
+ `<article class="sheet"><h2>${esc(m[N])}</h2><p>${esc(m.馆址)}　${extLink(m.官网,'官网 ↗')}</p><div class="stats">全馆藏品　${num(m.全馆藏品总量)}　　珍贵文物　${num(money(m))}　　一级占比　${pct2(ratio(m))}</div><div class='bigShare'>${pct2(share(m))}<span>珍贵占比　·　${amount(money(m))} ÷ ${amount(m.全馆藏品总量)}</span></div>${provenance(x)}</article><article id="museumChats" class="sheet"><div class="cap"><h2>与本馆文物对话</h2><button class="op" data-switch="all">全部文物 →</button></div><p>点击文物图片或名称，听它讲述自己的故事。</p><div class="chatShelf">正在加载本馆文物…</div></article>`+
+ fig(9,'珍贵文物等级构成',reason(x)||'2024 年报 · 件（套）。点扇区查看相应等级的正式名录。',reason(x)?null:{title:{text:fmt(money(m)),subtext:'珍贵文物合计',left:'center',top:'41%',textStyle:{color:'#f3d49b'},subtextStyle:{color:'#c6d6e6'}},series:[{type:'pie',radius:['44%','71%'],label:{formatter:'{b}  {d}%',color:'#d9ebff'},data:GRADES.map(g=>({name:g,value:money(m,g)}))}]},p=>change({grade:p.name},'ledger'),GRADES.map(g=>({馆名:m[N],等级:g,数量:money(m,g)})),290,450,row(button('全部名录',()=>change({grade:''},'ledger'),!state.grade),...GRADES.map(g=>button(g+' · '+amount(money(m,g)),()=>change({grade:g},'ledger'),g===state.grade))))+ledger(a)
+}
+function sources(){
+ const a=PROVINCES.map(p=>{let b=museums.filter(m=>m.省区===p);return {省区:p,年报有效:b.filter(m=>money(m)!=null).length,一级备案覆盖:distinct(filed.filter(r=>r.province===p).map(r=>r.mid)).length,入选馆:b.length}})
+ return fig(19,'数据覆盖进度','每省入选 5 家。覆盖馆数仅表示有记录的馆数。点条形展开对应年报与名录来源。',{legend:{textStyle:{color:'#cee2f6'}},xAxis:numberAxis({max:5,interval:1}),yAxis:category(PROVINCES,{inverse:true}),series:['年报有效','一级备案覆盖'].map(k=>bar(a.map(x=>x[k]),{name:k,showBackground:true,label:{show:true,position:'right',color:'#d4edff'}}))},p=>change({province:p.name||p.value},'sourceTable'),a,430)+
+ `<article class="sheet"><h2>统计口径</h2><p>全国博物馆年度报告信息系统 · 2024 年。45 家入选，42 家有同期数量，41 家可计算一级占比。缺项不补零。珍贵占比为珍贵文物数 ÷ 全馆总量，一级占比为一级数量 ÷ 珍贵文物总数。省区和河段比例先汇总后相除。</p><p>正式名录 ${fmt(records.length)} 条，含 ${fmt(filed.length)} 条省级备案一级文物。二、三级名录主要覆盖青海，名录条数不等于年报件数。类别分析要求每馆至少 20 条有类别的备案记录。各地收录范围不同。</p><p>年代按名录原文分组，西汉与东汉并入汉，南北宋并入宋。跨期、待核另列，原始年代可在单件档案中查看。文物对话独立加载，不参与分析。</p></article>
+ <article class="sheet" id="sourceTable">${row(select('省区',[['','全部'],...PROVINCES],state.province,province=>change({province},'sourceTable')))}${museums.filter(m=>!state.province||m.省区===state.province).map(m=>{let x=data(m[M]);return `<div class="sourceLine"><b>${esc(m[N])}</b><span>${esc(x.备注||'')}　${num(money(m),' 件（套）')}</span>${extLink(x.来源链接,'2024 年报 ↗')||'年报缺项'}${button('名录 '+records.filter(r=>r.mid===m[M]).length+' 条',()=>museum(m[M]))}</div>`}).join('')}</article>`
+}
+function levels(){
+ let time=!annual(),step=depth()
+ const link=n=>visit(S(),n,{...(n>=2&&annual()?{metric:state.metric}:{}),...(n>=2?{segment:state.segment}:{}),...(n>=3?{province:state.province,level:state.level}:{}),...(time&&n>=2?{era:state.era}:{}),...(n===4?{mid:state.mid}:{})})
+ const names=time?['河段年代','省区构成','馆藏特征','备案文物']:['上中下游','九省区比较','馆际比较','文物名录']
+ const tabs=row(...names.map((t,i)=>button('0'+(i+1)+'　'+['流域','省区','博物馆','文物'][i]+' · '+t,()=>link(i+1),step===i+1)))
+ const text=time?'省级备案一级文物 · 35 家馆 · '+fmt(filed.length)+' 条。仅反映已收录名录。':step===4?'正式名录 · '+fmt(records.length)+' 条，按等级、类别和年代筛选。':'2024 年报 · 珍贵文物以件（套）计。数量可比 42 家，比例可比 41 家。'
+ let filtersBar=step>1&&step<4?row(select('河段',[['','全部'],...parts],state.segment,segment=>change({segment,province:'',mid:'',focus:'',left:'',right:'',cat:'',era:''})),step===3?select('省区',[['','全部'],...PROVINCES.filter(p=>!state.segment||partOf(p)===state.segment)],state.province,province=>change({province,mid:'',focus:'',left:'',right:''})):'',step===3?select('馆级',[['','全部'],...LEVELS],state.level,level=>change({level,mid:'',focus:'',left:'',right:''})):'',button('全部范围',()=>visit(S(),step))):''
+ return title(SECTION_NAMES[S()]+'　/　'+names[step-1],text)+tabs+filtersBar+(time?[timeRiver,()=>timeProvince()+categoryProvince(),timemuse,readPage]:[spaceRiver,provincePage,spaceMuseums,readPage])[step-1]()
+}
+function render(){
+ live.forEach(f=>f());live=[];jobs=[];actions=[]
+ if(S()!=='map')upperExplore?.leave()
+ document.body.dataset.view=S()
+ $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+S()))
+ $$('#nav button').forEach(b=>{b.classList.toggle('active',b.dataset.section===S());b.setAttribute('aria-current',b.dataset.section===S()?'page':'false')})
+ $$('.desk').forEach(x=>{x.innerHTML='';x.classList.add('dual')})
+ if(S()==='home'){
+ $('#pv-total').textContent=9;$('#mus-total').textContent=museums.length;$('#rec-total').textContent=fmt(records.length)
+ }else if(S()==='map'){
+ $('#mapRoute').innerHTML=row('01　总览地图',...['','bubble','shade'].map((k,i)=>button(['博物馆分布','珍贵文物规模','省区中位数'][i],()=>change({space:k}),k===state.space)),button('河段汇总 →',()=>visit('atlas',1,{},'card20')),exportsFor(1,'博物馆分布',filteredMuseums().map(m=>({省区:m.省区,馆名:m[N],珍贵文物数:money(m),经度:m.经度,纬度:m.纬度}))))
+ $('#riverChoice').innerHTML=['',...parts].map(p=>button(p||'全部',()=>change({segment:p,province:'',mapCenter:'',mapZoom:''}),state.segment===p)).join('')
+ renderChips();renderMap();$('#upper-entry').hidden=false
  }else{
- chart('aggPlot',{...option,tooltip:tip(p=>ok[p.dataIndex].p+' · '+ok[p.dataIndex].n+' 家<br>'+p.seriesName+' '+num(p.value,ratio?'%':' 件（套）')+(ratio?' · '+num(ok[p.dataIndex].grades[p.seriesIndex],' 件（套）'):'')),series:(ratio?GRADES:[label]).map((g,i)=>({name:g,type:'bar',stack:'total',barMaxWidth:ratio?36:18,data:ok.map(x=>ratio?100*x.grades[i]/x.totals:x.v),itemStyle:{borderRadius:ratio?0:8},label:{show:true,color:ratio?'#09203d':pale,position:ratio?'inside':'right',formatter:p=>ratio&&p.value<8?'':num(p.value,ratio?'%':'')}}))},p=>act('region',ok[p.dataIndex].p))
+ const crumbs=row(button('首页',()=>entry('home')),'›',button(SECTION_NAMES[S()],()=>entry(S())),...dims.filter(k=>state[k]).map(k=>button(label(k,state[k])+' ×',()=>refine(k,''))),button('← 返回',()=>history.state?.back?history.back():entry('home')),button('复制链接',async()=>{try{await navigator.clipboard.writeText(location.href)}catch{prompt('复制链接',location.href)}}))
+ const el=$('#view-'+S())
+ el.innerHTML=`<div class="wrap"><div class="pathway">${crumbs}</div>${S()==='museum'?title('单馆详情','按馆查询年报、等级构成和已收录名录。')+single():S()==='about'?title('数据来源','年报、名录与各馆覆盖范围')+sources():levels()}</div>`
+ const cards=$$('.sheet[id]',el).filter(c=>$('h2',c))
+ if(cards.length>1){
+ const shortcuts=document.createElement('nav')
+ shortcuts.className='flow jumpList';shortcuts.setAttribute('aria-label','本页图表')
+ shortcuts.innerHTML='<span>本页直达</span>'+cards.map(c=>button($('h2',c).textContent.replace(/^(\d\d)/,'$1 '),()=>c.scrollIntoView({block:'start'}))).join('')
+ cards[0].before(shortcuts)
  }
+ jobs.forEach(f=>f())
+ const shelf=$('#museumChats .chatShelf'),mid=state.mid
+ if(shelf)loadTalk().then(()=>{shelf.innerHTML=samples(mid).map(chatTile).join('')||'本馆暂未收录对话文物。'}).catch(()=>shelf.textContent='暂时无法加载，请点击上方按钮重试。')
+ }
+ syncRiverFlow()
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function chronology(){
- const heat=state.timeMode==='heat',es=periods(),cs=categories
- const pool=grab(['segment','province','level','pin',...(heat?[]:['cat'])])
- const rows=pool.filter(c=>(!state.era||era(c)===state.era)&&(!state.cat||c[C]===state.cat))
- csvView=rows
- const nodes=es.map(e=>{const a=pool.filter(c=>era(c)===e);return {e,n:a.length,ms:distinct(a.map(c=>c[M])).length,primary:countBy(a,c=>c[C])[0]?.[0],rep:(a.find(c=>pics.has(c[B]))||a[0])?.[K]}})
- const peak=Math.max(...nodes.map(x=>x.n),1)
- const stepper=btn('prev','← 上一时期')+btn('era','全部年代')+btn('next','下一时期 →')
- const path=keys().length?pathBar(keys(),true):''
- const time=`<div class="uLine">${nodes.map(x=>`<button data-u="era" data-v="${esc(x.e)}" aria-pressed="${state.era===x.e}" title="${esc([x.e,x.n+' 条',x.ms+' 家馆',x.primary,x.rep].filter(Boolean).join(' · '))}"><small>${x.n} 条</small><i style="height:12px"></i><b>${esc(x.e)}</b><small>${x.ms} 家馆</small><span>${esc(x.primary||'—')}</span><span>${esc(x.rep||'—')}</span></button>`).join('')}</div>`
- const filtersTime=`<div class="uActions">${heat?choices('heatScale',[['count','样本数量'],['share','行内占比']]):stepper+sel('cat','类别',cs,state.cat,'全部类别')}</div>`
- let reps=rows.filter(c=>pics.has(c[B])).slice(0,3)
- if(!reps.length)reps=rows.slice(0,3)
- panel('timeline').innerHTML=head('三','文化脉络','选一个年代和类别，看看不同博物馆收藏的器物在造型、纹饰与用途上有何不同。','rich')+scopeTools()+path+
- block(heat?'年代与类别 · '+(state.heatScale==='share'?'行内占比':'收录条数'):'沿河拾光 · '+esc(state.era||'全部年代'),filtersTime+(heat?plot('gridTime',Math.max(525,cs.length*30+126),Math.max(es.length*44+155,820)):time)+
- `<p>${heat?'点击交叉格查找藏品。深蓝为当前收录 0 条，灰色表示整类无记录。占比按该行已收录总数计算。':'左右滑动选择年代。并存时期按起始时间排列，间距不表示时长。条数仅说明可浏览的藏品数量。'}</p><div class="uActions">${btn('matrix',heat?'收起，返回时间轴':'按年代和类别找文物 ＋')}</div>`,'仅展示平台精选 · '+pool.length+' 条')+
-''+
- (rows.length?`<div class="uReps"><h2>代表藏品</h2>${cards(reps)}</div><details class="catalog"><summary>按类别或收藏馆继续筛选</summary><div class="uGrid">${breakdown('类别',rows,'cat')}${breakdown('收藏馆',rows,'pin')}</div></details>`:empty('没有匹配记录，试试清除类别或放宽地区。')+btn('resetScope','查看全部'))+
- block('藏品明细 · '+rows.length+' 条',`<div class="uTable">${rows.map(c=>`<button data-open-piece="${c[B]}"><b>${esc(c[K])}</b><span>${esc(era(c))}</span><span>${esc(c[C])}</span><span>${esc(c[N])} ↗</span></button>`).join('')}</div>`,esc([state.era,state.cat].filter(Boolean).join(' · ')))
- if(!heat){
- let a=$('.uLine [aria-pressed=true]');if(a)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.clientWidth/2+65
- return
+function bindSearch(){
+ const d=$('#finder'),q=$('#keywords')
+ function run(){
+ const k=q.value.trim().toLowerCase(),ms=museums.filter(m=>m[N].includes(k)),hits=k?records.filter(r=>[r.title,r.cat,r.pos,r.raw].join(' ').toLowerCase().includes(k)):[]
+ $('.find-status',d).textContent=ms.length+' 家馆 · '+hits.length+' 条名录'+(hits.length>60?'（显示前 60 条）':'')
+ $('.results',d).innerHTML=ms.map(m=>`<button class="entryRow" data-id="${m[M]}">${esc(m[N])}</button>`).join('')+hits.slice(0,60).map(recordBtn).join('')
  }
- let share=state.heatScale==='share',cells=[],max=0
- cs.forEach((c,y)=>{
- let bag=pool.filter(x=>x[C]===c),freq=new Map(countBy(bag,era))
- es.forEach((e,x)=>{
- let n=freq.get(e)||0,ratio=bag.length?n*100/bag.length:null,v=share?ratio:n
- max=Math.max(max,v||0)
- cells.push({value:[x,y,v??0,n,bag.length],itemStyle:{borderColor:e===state.era&&c===state.cat?amber:'#0d213f',borderWidth:e===state.era&&c===state.cat?3:1}})
- })})
- for(let t of cells){const v=t.value[2];t.itemStyle.color=!t.value[4]?'#394457':!v?'#122e50':echarts.color.lerp(Math.log1p(v)/Math.log1p(max),['#245791','#4994c8','#65cec3','#ffdb91']);t.label={color:v>max*.32?'#071b39':'#e5f5ff'}}
- chart('gridTime',{grid:{top:55,left:124,right:18,bottom:100},graphic:[{type:'text',left:124,top:12,style:{text:'少    ░  ▒  ▓    多     ·     最大 '+num(max,share?'%':' 条')+'     |     灰色为无样本',fill:pale,font:'13px sans-serif'}}],
- xAxis:{...ax,type:'category',data:es,axisLabel:{...ax.axisLabel,rotate:36}},yAxis:{...ax,type:'category',data:cs,inverse:true},
- dataZoom:[{type:'slider',xAxisIndex:0,height:18,bottom:12,showDataShadow:false,textStyle:{color:pale},filterMode:'none'}],
- tooltip:tip(p=>{let [x,y,v,n,t]=p.value;return es[x]+' · '+esc(cs[y])+'<br>'+(!t?'暂无数据':n+' / '+t+' 条　'+pct(n,t))}),
- series:[{name:'样本交叉分布',type:'heatmap',data:cells,emphasis:{itemStyle:{borderColor:amber,borderWidth:2}},label:{show:true,fontSize:11,formatter:p=>!p.value[4]?'–':p.value[3]?(share?Math.round(p.value[2])+'%':p.value[3]):''}}],visualMap:{show:false,dimension:2,min:0,max:max||1,inRange:{color:['#173453','#ffd78d']},seriesIndex:0}},p=>{
- const [x,y]=p.value
- drill({era:es[x],cat:cs[y]},'timeline',{axis:'pin'})
- $('.uMetrics')?.scrollIntoView({block:'center',behavior:reducedMotion.matches?'instant':'smooth'})
- })
+ $('#find').onclick=()=>{q.value='';run();d.showModal();q.focus()}
+ $('#close-find').onclick=()=>d.close();q.oninput=run
 }
-function pairs(){
- const A=state.mid,D=state.second
- if(!D||!byMid.has(A)||A===D)return
- const ids=[A,D],sets=ids.map(id=>cats(id).map(t=>t[0])),union=distinct(sets.flat()),both=sets[0].filter(v=>sets[1].includes(v)),similar=union.length?100*both.length/union.length:null
- const labels=ids.map(name),colors=[inkBlue,amber]
- const nums=ids.map(id=>{let x=data(id);return [value(x,T),...GRADES.map(g=>value(x,g)),reason(x)?null:100*value(x,GRADES[0])/value(x,T),samples(id).length,cats(id).length]})
- const names=[T,...GRADES,'一级文物占比','收录藏品','收录类别']
- const units=['件（套）','件（套）','件（套）','件（套）','%','条','类']
- const metricRows=names.map((l,i)=>[l,nums[0][i],nums[1][i],units[i]])
- const partition=(vs,fn)=>vs.map(v=>[v,...ids.map(id=>samples(id).filter(c=>fn(c)===v).length),'条']).filter(r=>r[1]+r[2])
- const catRows=partition(union,c=>c[C]),eraRows=partition(periods(),era)
- compareCSV=[...metricRows,...catRows,...eraRows,['类别相似度',similar,similar,'%'],['共同类别',both.length,both.length,'类'],['独有类别',sets[0].length-both.length,sets[1].length-both.length,'类']].map(([l,a,b,u])=>({指标:l,[labels[0]]:a,[labels[1]]:b,单位:u}))
- let tab=state.butter,rows=tab==='cats'?catRows:tab==='eras'?eraRows:metricRows.slice(0,5)
- const tracks=rows.map(([l,a,b,u],i)=>{
- let max=tab==='basic'?(u==='%'?100:Math.max(1,...rows.filter(x=>x[3]===u).flatMap(x=>x.slice(1,3)))):Math.max(1,...rows.flatMap(x=>x.slice(1,3)))
- const side=(v,j)=>`<button data-u="wing" data-v="${i},${j}" ${v==null?'disabled':''} title="${esc(labels[j]+' · '+l+' '+num(v,u))}" style="--bar:${100*v/max}%;--col:${colors[j]}">${num(v,u)}</button>`
- return `<div class="uWing">${side(a,0)}<span>${esc(l)}</span>${side(b,1)}</div>`
- }).join('')
- $('#artlist').insertAdjacentHTML('beforebegin',block('两馆对照',`<div class="uBrief">共同 ${both.length} 类 ／ 并集 ${union.length} 类　·　左侧独有 ${sets[0].length-both.length} 类　·　右侧独有 ${sets[1].length-both.length} 类</div>
- <div class="uActions">${choices('butter',[['basic','指标对照'],['cats','类别构成'],['eras','年代分布']])}${btn('pairExport','导出两馆对照')}</div>
- <div class="uNames"><span>${esc(labels[0])}</span><span>${esc(labels[1])}</span></div>
- ${tracks}<p>同单位共用刻度，百分比满幅为 100%。精选类别重合度 ${num(similar,'%')}，以共同类别数除以并集类别数。点击两侧数值查看对应范围。${Math.min(...nums.map(a=>a[5]))<20?'至少一馆收录不足 20 条，少量样本容易影响相似度。':''}</p>`,'两侧依次为 '+ids.map(id=>samples(id).length+' 条样本 · '+cats(id).slice(0,2).map(t=>t[0]).join('、')).join('　/　')))
- $$('.uWing button').forEach(b=>b.onclick=()=>{
- let [i,j]=b.dataset.v.split(',').map(Number),l=rows[i][0]
- if(tab==='basic'&&i<5)return go('atlas',{atlasMode:'',mid:ids[j],atlasGrade:i===0?T:i===4?GRADES[0]:GRADES[i-1],grade:'',cat:'',era:''})
- drill({...clean(),pin:ids[j],...(tab==='cats'?{cat:l}:tab==='eras'?{era:l}:{})},'timeline',{deep:'1',relatedView:'',steps:tab==='cats'?'pin,cat':tab==='eras'?'pin,era':'pin'})
- })
+let loadingTalk
+function loadTalk(){
+ if(loadingTalk)return loadingTalk
+ loadingTalk=(async()=>{
+  if(location.protocol==='file:')await new Promise((ok,no)=>{let s=document.createElement('script');s.src='data/dialogue.js';s.onload=ok;s.onerror=no;document.head.append(s)})
+  else window.DIALOGUE=Object.fromEntries(await Promise.all(['collections','photos'].map(async k=>{
+   const res=await fetch('data/'+k+'.json');if(!res.ok)throw Error(k);return [k,await res.json()]
+  })))
+  for(const c of DIALOGUE.collections)byCid.set(c[B],c)
+  for(const c of DIALOGUE.photos)if(!['B0065','B0066'].includes(c[B]))pics.set(c[B],c)
+ })().catch(e=>{loadingTalk=null;throw e})
+ return loadingTalk
 }
-
-function quality(){
- const ms=DB.museums,n=ms.length,archive=m=>[m[N],m.省区,m.河段,m.馆级,m.馆址,m.官网,m.简介].every(Boolean)&&located(m)&&m.馆级复核==='已核实'
- const entries=Object.values(DB.register).flat(),formal=entries.filter(t=>!t[9])
- panel('about').insertAdjacentHTML('beforeend',block('分级名录与精选藏品','<p>'+GRADES.map(g=>g+' '+fmt(formal.filter(t=>t[8]===g).length)+' 条').join('　·　')+'</p><p>名录以馆号和原始编号或页行定位。另列 '+(entries.length-formal.length)+' 条补充线索，未计入正式名录。名录和精选可能重叠，都不能代替年报总数。时间轴只展示精选藏品，按所属年代排列，西夏单列，北周归南北朝。</p>',fmt(formal.length)+' 条名录记录'))
-
- let rows=[['档案完整',ms.filter(archive).length,n],['年报可比较',ms.filter(m=>money(m)!=null).length,n],['可计算等级占比',ms.filter(m=>!reason(data(m[M]))).length,n],['有效等级标注',items.filter(valid).length,items.length],['配有图片',items.filter(c=>pics.has(c[B])).length,items.length],['收录故事',items.filter(c=>c.故事?.trim()).length,items.length]]
- const excluded=ms.filter(m=>money(m)==null)
- const desc=ms.map(m=>({博物馆:m[N],档案完整:archive(m)?'是':'否',分级可计算:reason(data(m[M]))?'否':'是',样本:samples(m[M]).length,标注等级:samples(m[M]).filter(valid).length,有图:samples(m[M]).filter(c=>pics.has(c[B])).length,故事:samples(m[M]).filter(c=>c.故事?.trim()).length}))
- csvView=desc
- $('.heading',panel('about')).insertAdjacentHTML('afterend',block('资料完整度',`<div class="uGrid"><div>${rows.map(([l,v,t])=>`<div class="uProgress" title="${l} · ${v} / ${t}">${l}<b>${v} / ${t}　${pct(v,t)}</b><i style="--pct:${v/t*100}%"></i></div>`).join('')}</div>
- <div class="uNotes">馆藏数量与占比均以 2024 年报为准。以下馆保留档案和精选，不参加同期比较。<br>${excluded.map(m=>esc(m[N])+' · '+esc(data(m[M]).备注)).join('<br>')}<br>档案检查馆名、省区、馆级、河段、地址、坐标、官网和简介。图片按藏品编号匹配，故事按非空正文统计。</div></div>
- <div class="uGrid">${breakdown('省区样本',items,'province')}${breakdown('河段样本',items,'segment')}</div><p>分析年代结合名称、故事及原年代，把本批西夏记录从“夏”移至宋金之间，北周天和年间并入南北朝。可切回原表分组。旧字段与原表保持一致。</p>`,'全站数据 · 点击省区或河段查看对应样本'))
+function chatTile(c){
+ return `<button type="button" class="chatTile" data-chat="${esc(c[B])}">${photo(c)}<b>${esc(c[K])}</b><small>${esc(name(c[M]))}</small><span>与它对话 ↗</span></button>`
 }
-function mountLab(){
- const s=state.section,p=panel(s)
- if(s==='home')return
- let anchor=$('.heading',p),id=''
- if(s==='map'){
- const r=$('#mapRoute')
- r.insertAdjacentHTML('beforeend',`<div class="uMap">${choices('space',[['','博物馆分布'],['bubble','馆藏规模'],['shade','省区对比']])}${state.space==='shade'?'入选馆珍贵文物中位数':''}${rule('quantity')}${exportBar('map')}</div><p class="uScope" id="uScope"></p>`)
- mapInfo()
- return
+async function dialogue(mode='all',mid=''){
+ const d=$('#choose'),current=$('#talk').open?byCid.get($('#talk').dataset.cid):null
+ d.innerHTML='<div class="cap"><h2>与文物对话</h2><button class="op" data-close-choose>关闭 ×</button></div><div class="flow"></div><input type="search" aria-label="查找文物或博物馆" placeholder="查找文物、年代、类别或博物馆"><p aria-live="polite">加载中…</p><div class="pick"></div>'
+ if(!d.open)d.showModal()
+ const q=$('input',d)
+ q.focus()
+ try{await loadTalk()}catch{$('p',d).textContent='加载失败，请关闭后重试。';return}
+ if(!q.isConnected)return
+ const groups={all:'全部文物',same:'同馆藏品',age:'同代同类',type:'全流域同类'}
+ function display(){
+  const list=[...byCid.values()].filter(c=>{
+   if(mode==='same'&&c[M]!== (mid||current?.[M]))return false
+   if(mode==='age'&&c.统一年代分组!==current?.统一年代分组)return false
+   if((mode==='type'||mode==='age')&&c[C]!==current?.[C])return false
+   return [c[K],c.藏品名称,c[C],name(c[M]),c.统一年代分组].join(' ').includes(q.value.trim())
+  }).sort((a,b)=>Number(a===current)-Number(b===current))
+  $('.flow',d).innerHTML=Object.entries(groups).filter(([k])=>k==='all'||current||k==='same'&&mid).map(([k,v])=>`<button class="op ${mode===k?'on':''}" data-group="${k}">${v}</button>`).join('')
+  $('p',d).textContent=(mode==='same'?name(mid||current[M])+' · ':'')+(list.length?list.length+' 件可对话'+(current?'　切换后保留本次浏览的对话记录':''):'没有匹配的文物，试试其他关键词或切换到全部文物。')
+  $('.pick',d).innerHTML=list.map(chatTile).join('')
+  $('.pick',d).scrollTop=0
  }
- if(s==='atlas'){
- anchor.insertAdjacentHTML('afterend',choices('atlasMode',[['','博物馆排名'],['river','上中下游对比'],['province','九省区对比']]))
- id=state.atlasMode?($('#aggPlot')?'aggPlot':''):$('#pie')?'pie':''
- if(!state.atlasMode){
- csvView=filteredMuseums().map(m=>({年度:2024,单位:"件（套）",馆名:m[N],指标:state.atlasGrade,件数:money(m,state.atlasGrade)})).sort((a,b)=>(b.件数??-1)-(a.件数??-1))
- const a=csvView.filter(r=>r.件数!=null)
- if(a.length)$('.hints',p)?.insertAdjacentHTML('beforeend',`<div class="uScope">最高 ${esc(a[0].馆名)} ${fmt(a[0].件数)} · 最低 ${esc(a.at(-1).馆名)} ${fmt(a.at(-1).件数)} · 相差 ${fmt(a[0].件数-a.at(-1).件数)} 件（套）</div>`)
- }
- }
- if(s==='timeline'){
- const mode=state.deep?'deep':state.timeMode
- $('.wayModes',p).innerHTML=choices('timeMode',[['line','文明时间轴'],['','两馆对照']],mode)+btn('resetScope','恢复全部')
- if(state.deep){
- let order=keys(),a=matchRows(order);csvView=a
- $('.explorer',p).insertAdjacentHTML('beforebegin',metrics(a,order.length?matchRows(order.slice(0,-1)).length:null)+(!a.length?`<div class="uBrief">建议放宽条件　${order.filter(k=>matchRows(order.filter(x=>x!==k)).length).map(k=>`<button class="uBtn" data-drop="${k}">移除${axes[k]}</button>`).join('')}${btn('resetScope','清除全部')}</div>`:''))
- if(tree)id='xptree'
- }else if(!mode){pairs();csvView=samples(state.mid).filter(c=>!state.cat||state.cat===c[C])}
- else if(mode==='heat')id='gridTime'
- }
- if(s==='about'){quality();const dest=$('#sample',p);if(dest)dest.insertAdjacentHTML('beforeend',library(byMid.has(state.mid)?state.mid:DB.museums[0][M],''))}
- if(s==='museum')csvView=samples(state.mid).filter(c=>(!state.grade||!samples(state.mid).some(z=>valid(z)&&z[G]===state.grade)||valid(c)&&c[G]===state.grade)&&(!state.era||era(c)===state.era)&&(!state.cat||c[C]===state.cat))
- $('.actions',anchor)?.insertAdjacentHTML('beforeend',exportBar(id))
+ $('.flow',d).onclick=e=>{if(e.target.dataset.group){mode=e.target.dataset.group;q.value='';display()}}
+ q.oninput=display;display()
 }
-function mapInfo(){
- let ms=filteredMuseums(),k=state.space==='shade'?state.shade:'sum',x=aggregate(ms,k)
- let el=$('#uScope')
- if(el)el.textContent=`2024 年报 · 入选馆  ${ms.length} 家　${ranges[k]} ${num(x.v,unit(k))}　有效 ${x.n} 家 · 缺失或不适用 ${x.lost} 家。仅代表选中馆。`
- if(el&&state.space==='shade')el.textContent='2024 年报 · 按省区比较当前入选馆。将各馆数量从小到大排列，取中间值。仅为资料齐全的省区上色，颜色由蓝到金表示由少到多。'
-
- csvView=state.space==='shade'?PROVINCES.map(p=>{let a=aggregate(ms.filter(m=>m.省区===p),k);return {省区:p,指标:ranges[k],结果:a.lost?null:a.v,有效:a.n,缺失:a.lost}}).filter(r=>r.有效+r.缺失):ms.map(m=>({馆名:m[N],省区:m.省区,河段:m.河段,馆级:m.馆级,...Object.fromEntries(measures.map(g=>[g,money(m,g)]))}))
-}
-function saveCsv(rows){
- if(!rows.length)return message('当前没有可导出的数据')
- const keys=distinct(rows.flatMap(x=>Object.keys(x))),quote=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'
- let url=URL.createObjectURL(new Blob(['\ufeff',[keys,...rows.map(x=>keys.map(k=>x[k]))].map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
- download(url,'csv');setTimeout(()=>URL.revokeObjectURL(url),5000)
-}
-function download(url,ext){let a=document.createElement('a');a.download='河出图-'+SECTION_NAMES[state.section]+'.'+ext;a.href=url;a.click()}
-function message(t){let el=document.createElement('span');el.className='uMsg';el.innerText=t;el.role='status';document.body.append(el);setTimeout(()=>el.remove(),2900)}
-async function act(k,v){
- if(k==='wing')return
- if(k==='matrix'){const y=scrollY;go('timeline',{timeMode:state.timeMode==='heat'?'line':'heat'});scrollTo(0,y);return}
-
- if(k==='csv'||k==='pairExport')return saveCsv(k==='csv'?csvView:compareCSV)
- if(k==='png'){
- const c=echarts.getInstanceByDom($('#'+v));if(!c)return
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
- const image=c.renderToCanvas({pixelRatio:2,backgroundColor:'#0c203e'})
- const title=(['map','pie','aggPlot'].includes(v)?'2024 年报 · ':'')+({map:({shade:'省区设色 · '+ranges[state.shade],bubble:'馆藏规模 · 珍贵文物数（件套）'})[state.space]||'博物馆分布',pie:name(state.mid)+' · 珍贵文物等级构成',aggPlot:(state.atlasMode==='province'?'省区':'河段')+' · '+ranges[state.stat]+'（'+unit(state.stat)+'）',gridTime:'年代 × 类别 · '+(state.heatScale==='share'?'行内占比':'样本条数'),xptree:'收录样本 · 类别构成'})[v]
- canvas.width=Math.max(image.width,1100);canvas.height=image.height+172
- ctx.fillStyle='#0c203e';ctx.fillRect(0,0,canvas.width,canvas.height)
- ctx.fillStyle='#ffdaa1';ctx.font='bold 36px serif';ctx.fillText('河出图   /   '+title,38,56,canvas.width-76)
- ctx.font='24px sans-serif';ctx.fillStyle='#bfd8ff';ctx.fillText(keys().map(k=>labelFor(k,state[k])).join(' · ')||'全流域 · 平台收录范围',38,101,canvas.width-76)
- ctx.drawImage(image,(canvas.width-image.width)/2,121)
- ctx.fillText(v==='pie'?GRADES.map(g=>g+' '+part(data(state.mid),g)).join('   '):v==='map'?$('.map-key').textContent+'  '+$('#uScope').textContent:'河出图 · 平台收录数据，详见数据来源',38,canvas.height-18,canvas.width-76)
- return download(canvas.toDataURL('image/png'),'png')
- }
- if(k==='link'){
- writeHash()
- try{await navigator.clipboard.writeText(location.href);message(location.protocol==='file:'?'已复制本机路径，跨设备分享需部署后复制':'已复制当前分析链接')}
- catch{prompt('复制当前分析链接',location.href)}return
- }
- if(k==='region'){
- const key=state.atlasMode==='river'?'segment':'province'
- return drill({[key]:v,grade:'',era:'',cat:'',pin:''},'atlas',{atlasMode:'',mid:'',atlasGrade:({one:GRADES[0],two:GRADES[1],three:GRADES[2]})[state.stat]||T})
- }
- if(k==='timeMode')return go('timeline',{deep:v==='deep'?'1':'',timeMode:v==='deep'?'':v,axis:'',pin:'',era:'',grade:'',cat:'',steps:'',relatedView:''})
- if(k==='resetScope')return go(state.section,{...clean(),steps:'',mid:'',mapSel:'',axis:'',relatedView:'',second:''})
- if(k==='prev'||k==='next'){let a=periods(),i=a.indexOf(state.era);v=a[(i<0?k==='prev'?a.length-1:0:(i+(k==='prev'?-1:1)+a.length)%a.length)];k='era'}
- if(dims.includes(k)){
- if(state.section==='timeline'&&state.timeMode&&!state.deep){
- const y=window.scrollY;drill({[k]:v});window.scrollTo(0,y);return
- }
- if(state.section==='about')return go('timeline',{...clean(),deep:'1',relatedView:'',[k]:v,steps:k})
- return drill({[k]:v})
- }
- if(k==='atlasMode'){pauseTour();return go('atlas',{atlasMode:v,stat:v==='province'?'sum':'median',mid:'',grade:'',cat:'',era:'',pin:''})}
- if(k==='rawTime'){state.rawTime=v;state.era='';return refresh()}
- if(['space','heatScale','butter'].includes(k)){state[k]=v;refresh()}
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)act(b.dataset.u,b.dataset.v)})
-
-window.addEventListener('hashchange',()=>{
- const q=new URLSearchParams(location.hash.slice(1))
- if(!Object.hasOwn(SECTION_NAMES,q.get('section')))return
- if(Object.keys(initial).some(k=>String(state[k]||'')!==String(q.get(k)||'')))location.reload()
+$('#to-atlas').onclick=()=>visit('atlas',3,area())
+$('#reset-filter').onclick=()=>entry('map')
+document.addEventListener('submit',e=>{if(e.target.id==='lookup'){e.preventDefault();change({q:e.target.q.value},'ledger')}})
+document.addEventListener('change',e=>{if(e.target.dataset.select!=null)actions[e.target.dataset.select](e.target.value)})
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.op!=null){e.preventDefault();return actions[d.op]?.()}
+ if(d.section||d.goto)return entry(d.section||d.goto)
+ if(d.rule)return entry('about')
+ if(d.catalog!=null)return visit('atlas',4)
+ if(d.record!=null)return showRecord(records[d.record])
+ if(d.id||d.museum){b.closest('dialog')?.close();return museum(d.id||d.museum)}
+ if(d.openPiece!=null)return dialogue()
+ if(d.switch)return dialogue(d.switch)
+ if('closeChoose' in d)return $('#choose').close()
+ if(d.chat){if($('#choose').open)$('#choose').close();talk(d.chat)}
+ if(d.refmid){const c=byCid.get(d.cid);if(hostOf(c?.来源链接))window.open(c.来源链接,'_blank','noopener')}
 })
-const params=new URLSearchParams(location.hash.slice(1))
-for(let k of Object.keys(state))if(params.has(k))state[k]=params.get(k)
-state.pending=state.pending==='true'
-if(!Object.hasOwn(SECTION_NAMES,state.section))state.section='home'
-if(!PROVINCES.includes(state.province))state.province='';if(!LEVELS.includes(state.level))state.level='';if(!GRADES.includes(state.grade))state.grade=''
-if(!measures.includes(state.atlasGrade))state.atlasGrade=GRADES[0]
-if(state.sortBy!=='samples')state.sortBy='cats'
-for(const [k,v] of Object.entries({space:['','bubble','shade'],atlasMode:['','river','province'],timeMode:['','line','heat'],butter:['basic','cats','eras'],stat:Object.keys(ranges),shade:['median'],heatScale:['count','share'],segment:['',...riverParts],pin:['',...byMid.keys()],mid:['',...byMid.keys()],second:['',...byMid.keys()],mapSel:['',...byMid.keys()],era:['',...periods()],cat:['',...categories]}))if(!v.includes(state[k]))state[k]=initial[k]
-tools();selectSlide(0);riverSky();render()
-if(state.section==='about'&&state.rule)scrollToRule(state.rule)
-}).catch(e=>{console.error(e);let p=document.createElement('p');p.textContent='数据加载失败，请检查 JSON 或运行启动.bat。'+e.message;document.querySelector('main').replaceChildren(p)})
+
+
+
+
+let upperExplore
+$('#upper-reduced').checked=matchMedia('(prefers-reduced-motion: reduce)').matches
+$('#upper-enter').addEventListener('click',async function(){
+ if(upperExplore)return
+ this.disabled=true;this.textContent='正在准备夜航…'
+ try{
+ await loadTalk()
+ const piece=byCid.get('B0047'),pic=pics.get('B0047')
+ upperExplore=window.UpperExplore.attach({
+ piece:piece&&{name:piece[K],museum:name(piece[M]),era:piece.统一年代分组},
+ photograph:pic&&{path:pic.路径,url:pic.来源},
+ finds:[...byCid.values()].filter(c=>pics.has(c[B])&&c.故事).map(c=>({id:c[B],name:c[K],photo:pics.get(c[B]).路径,segment:byMid.get(c[M]).河段})),
+ openDialogue(id){talk(id);return $('#talk')},
+ mapSnapshot(){
+  const host=$('#map'),layers=$$('canvas',host)
+  if(!layers.length||!host.clientWidth||!host.clientHeight)return null
+  const snapshot=document.createElement('canvas')
+  snapshot.width=host.clientWidth;snapshot.height=host.clientHeight
+  const context=snapshot.getContext('2d')
+  context.fillStyle='#08142b'
+  context.fillRect(0,0,snapshot.width,snapshot.height)
+  for(const layer of layers){
+   if(layer.width&&layer.height)context.drawImage(layer,0,0,snapshot.width,snapshot.height)
+  }
+  return snapshot
+ }
+})
+
+ if(S()==='map')upperExplore.start()
+ }catch(e){console.error(e);this.textContent='加载失败，点此重试'}
+ finally{this.disabled=false;if(upperExplore)this.textContent='登船探索 →'}
+})
+tools();riverSky();route();
+}).catch(e=>{console.error(e);document.querySelector('main').textContent='平台加载失败：'+e.message})

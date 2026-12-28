@@ -1,0 +1,62 @@
+body{--ice:#dcebf5;--sea:#82daca;--edge:#344963;--sun:#ffda9d}
+#view-home .scenery{background:linear-gradient(90deg,#071226dc 3%,#081e3666 55%,#06122255),url(night-voyage.jpg) center 47%/cover no-repeat!important;opacity:1!important}
+#view-home .cover-copy{z-index:4}
+.quick,.flow,.cap{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.quick button,.op,.field select,.flow input,.paper input{font:inherit;font-size:14px;background:#132841;color:var(--ice);padding:9px 14px;border:1px solid var(--edge);border-radius:8px;line-height:1.45;max-width:100%;cursor:pointer;transition:background .2s}
+.quick button:hover,.op:hover,.op.on,.field select:hover,.entryRow:hover{color:#fff1d1;border-color:#c79963;background:#393534}
+.op.on{box-shadow:inset 0 -2px #f1c581}
+.field{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;font-size:13px;color:#a1bed2}
+.field select{min-width:0;max-width:238px}
+.flow{margin:10px 0;color:#aac0da;font-size:13px}
+.dual.active{display:block!important;height:auto!important;overflow:visible!important;padding:0!important;max-width:none!important}
+.wrap{width:min(1240px,94vw);margin:0 auto;padding:20px 0 76px;line-height:1.65;color:var(--ice);font:15px/1.7 "Microsoft YaHei",sans-serif}
+.lead{margin:22px 0}
+.lead h1,.wrap h2,.paper h2{font-family:"STSong","SimSun",serif;font-weight:600;letter-spacing:1px;color:#f2e8d0;line-height:1.45;margin:0}
+.lead h1{font-size:clamp(26px,3vw,39px)}
+.wrap h2,.paper h2{font-size:22px}
+.wrap p,.paper p{margin:9px 0;color:#b3c9df;font-size:14px;line-height:1.85}
+.sheet{background:linear-gradient(125deg,#11253ced,#0b192ff7);border:1px solid #2c455e;padding:22px 26px;border-radius:15px;margin:18px 0;min-width:0;scroll-margin:95px}
+.pathway .op,.cap .op{background:transparent;border-color:#324a64;color:#b9d6e4;padding:6px 11px;font-size:13px}
+.pathway .op:hover,.cap .op:hover{color:#ffda9d;border-color:#a98452}
+.cap{justify-content:space-between}
+.cap .flow{margin:0}
+.wrap h2 small,.paper small{font:15px Georgia;color:var(--sea);margin-right:15px;letter-spacing:.12em}
+.pan{overflow-x:auto;overflow-y:hidden;scrollbar-color:#42617d #14243a}
+.notice,.stats{padding:14px;background:#10283e;color:var(--sun);border-left:3px solid #c6a36a;margin:12px 0}
+.sourceLine,.entryRow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:0;border-bottom:1px solid #263f57;padding:14px 9px;font-size:14px;background:none;color:#d9ebff;text-align:left;width:100%}
+.entryRow span,.sourceLine span{color:#a9bfd3;font-size:13px}
+.wrap a,.paper a{color:var(--sea)}
+dialog.paper{border-radius:16px;padding:26px;background:#10243a;color:#e3ecf7;border:1px solid #486582;width:min(670px,92vw);max-height:85vh;overflow:auto;margin:auto}
+.paper h2{margin:18px 0}
+.paper input{width:100%;margin-bottom:10px}
+.paper .pick{max-height:55vh;overflow:auto}
+.paper::backdrop{background:#040c19bd;backdrop-filter:blur(6px)}
+#mapRoute .flow{margin:4px 0}
+#mapRoute .op,#mapRoute select{padding:6px 10px}
+#queries{scroll-margin:95px}
+@media(max-width:760px){
+.wrap{width:94vw;padding-top:6px}.sheet{padding:15px 11px}.wrap h2{font-size:19px}.wrap p{font-size:13px}
+.quick{display:none}.op,.field select{font-size:13px;padding:7px 9px}.flow{gap:6px}.cap{gap:6px}.lead{margin:16px 0}.sourceLine,.entryRow{align-items:flex-start;flex-direction:column;gap:6px}.paper{padding:16px}.field{flex-wrap:wrap}
+}
+.bigShare{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font:34px Georgia;color:#ffda9d;margin:15px 0}.bigShare span{font:14px 'Microsoft YaHei';color:#bbd6e2}.dual .lead h1:before{display:none!important}#riverChoice .op{font-size:13px;padding:4px 10px}#riverChoice{display:flex;gap:5px;flex-wrap:wrap}.dual .wrap .sheet{scroll-margin-top:90px}
+.jumpList{border-top:1px solid #7a95b539;padding:12px 0 0;margin:17px 0 8px;gap:5px}.jumpList .op{padding:5px 10px;color:#a9d8d9;font-size:13px;background:#0b233680;border-color:transparent}.jumpList .op:hover{border-color:#a5d1cd}.jumpList span{margin-right:8px}.pan{overscroll-behavior-x:contain}.dual .op:focus-visible,.entryRow:focus-visible{outline:2px solid #ffc673}#ledger{scroll-margin-top:95px}
+@media(max-width:740px){.jumpList{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.jumpList>*{flex-shrink:0}}
+
+#choose{width:min(950px,94vw);padding:18px 24px}
+#choose h2{margin:4px 0;font-size:22px}
+#choose .pick,.chatShelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:14px;padding:3px 6px 5px 2px}
+#choose .pick{max-height:52vh}
+#choose p{margin:2px 0 10px;font-size:13px}
+.chatTile{display:flex;flex-direction:column;align-items:stretch;min-width:0;color:#f7e9c9;background:#10243c;border:1px solid #34506a;border-radius:12px;overflow:hidden;text-align:left;cursor:pointer;transition:border .2s}
+.chatTile:hover,.chatTile:focus-visible{border-color:#ffd38a;background:#193451}
+.chatTile img,.chatTile .noimg{height:132px;width:100%;object-fit:contain;background:#091930;display:grid;place-items:center}
+.chatTile b,.chatTile small,.chatTile span{padding:0 12px;line-height:1.5}
+.chatTile b{font-size:15px;margin-top:10px}
+.chatTile small{font-size:12px;color:#c1d5ee;margin:5px 0 10px}
+.chatTile span{font-size:13px;color:#89ddd4;margin-top:auto;padding-bottom:12px}
+#talk header .switchChat{font-size:14px;color:#ffda9d;border:1px solid #ae8758;border-radius:7px;padding:6px 10px}
+#talk .xpLinks{flex-shrink:0}
+@media(max-width:700px){#choose{padding:12px}#choose .pick,.chatShelf{grid-template-columns:1fr 1fr;gap:8px}.chatTile img,.chatTile .noimg{height:98px}#talk header .switchChat,#talk header .erase{font-size:12px;padding:4px 6px}#talk .xpLinks button{padding:2px 4px;font-size:12px}#choose .flow{gap:3px}#choose .op{padding:6px;font-size:12px}#talk header h2{font-size:16px}}
+
+#talk header .chat-tools .switchChat{width:auto!important;height:auto!important;min-width:max-content;white-space:nowrap;line-height:1.45;flex:none}#talk header .chat-tools{flex-wrap:wrap}#talk header{flex-wrap:wrap;height:auto}
+@media(max-width:470px){#talk header:has(.upper-dialog-exit) h2{display:none}#talk header .chat-tools{gap:4px;margin-left:auto}#talk header .chat-tools .switchChat{padding:4px 6px}}
