@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>河出图 · 黄河流域博物馆</title>
+<title>河出图 · 2024 年报版 · 黄河流域博物馆</title>
 <meta name="theme-color" content="#09132b">
 <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
 <link rel="stylesheet" href="assets/exhibition.css">
 <link rel="stylesheet" href="assets/river-map.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/edition.css"><link rel="stylesheet" href="assets/sky.css">
-<link rel="stylesheet" href="assets/upper-explore.css"></head>
+<link rel="stylesheet" href="assets/upper-explore.css"><link rel="stylesheet" href="assets/analysis.css"></head>
 <body data-view="home">
 
 <header class="topbar">
@@ -51,7 +51,7 @@
     <div class="cover-copy">
       <p class="poem"><i></i>一图览馆藏<span>·</span>一河见文明<i></i></p>
       <div class="title-row"><h1>河出图</h1><span class="seal" aria-hidden="true">典藏</span></div>
-      <p class="intro">黄河流域博物馆珍贵文物可视化分析平台</p>
+      <p class="intro">黄河流域博物馆珍贵文物可视化分析平台</p><p class="journey">沿河寻馆　·　以数观藏　·　循时寻物　·　与物对话</p>
       <div class="cover-actions">
         <button class="enter" data-goto="map">进入地图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <button class="speak" data-open-piece="" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#chat-icon"/></svg><span id="speak-label">与文物对话</span></button>
@@ -61,7 +61,7 @@
       <div class="totals" aria-label="数据概览">
         <button data-goto="map"><strong id="pv-total">—</strong>沿黄省区</button>
         <button data-goto="museum"><strong id="mus-total">—</strong>博物馆</button>
-        <button data-goto="timeline"><strong id="rec-total">—</strong>收录藏品</button>
+        <button data-goto="timeline"><strong id="rec-total">—</strong>精选藏品</button>
       </div>
       <div class="exhibit-control" role="group" aria-label="切换封面藏品">
         <button class="piece" aria-live="polite" data-open-piece="" aria-haspopup="dialog">
@@ -100,9 +100,9 @@
           </div>
         </div>
         <section id="upper-entry" class="upper-entry" aria-labelledby="upper-entry-title" hidden>
-          <h2 id="upper-entry-title">上游·溯源</h2>
-          <p>沿河岸寻找随机出现的藏品，与它们对话</p>
-          <button type="button" id="upper-enter">进入探索 <span aria-hidden="true">→</span></button>
+          <h2 id="upper-entry-title">黄河夜航</h2>
+          <p>沿河看两岸馆藏，点击文物照片与它对话</p>
+          <button type="button" id="upper-enter">登船探索 <span aria-hidden="true">→</span></button>
           <label><input type="checkbox" id="upper-reduced"> 减少动效</label>
         </section>
         <div class="list-card">
@@ -157,13 +157,17 @@
 <dialog id="full-photo" aria-label="实物照片"></dialog><dialog id="talk" aria-labelledby="talk-title"></dialog>
 <dialog id="upper-world" aria-labelledby="upper-title">
   <div class="upper-world-view">
-    <canvas class="upper-gl" aria-label="月下河岸" tabindex="0"></canvas>
+    <canvas class="upper-gl" aria-label="在小船上眺望月下黄河" tabindex="0"></canvas>
     <canvas class="upper-map-transition" aria-hidden="true" hidden></canvas>
     <header class="upper-hud">
-      <div class="upper-task"><h2 id="upper-title">上游·溯源</h2><p class="upper-status" role="status">沿岸前进，靠近淡金馆藏光点</p></div>
+      <div class="upper-task"><h2 id="upper-title">黄河夜航</h2><p class="upper-status" role="status">点击沿途文物查看</p></div>
       <button type="button" class="upper-exit">← 返回地图</button>
     </header>
-    <div class="upper-drops" aria-label="河岸藏品"></div>
+    <div class="upper-drops" aria-label="沿河馆藏"></div>
+    <details class="voyage-gallery">
+      <summary>沿途文物</summary>
+      <div class="voyage-list"></div>
+    </details>
     <button type="button" class="upper-waypoint" hidden></button>
     <div class="upper-directions"><span class="upper-bearing"></span><span class="upper-controls"></span></div>
     <section class="upper-label" aria-labelledby="upper-piece-name" hidden>
@@ -186,7 +190,7 @@
           </div>
           <p class="upper-feedback" role="status"></p>
           <a class="upper-source" target="_blank" rel="noopener noreferrer">图片出处 ↗</a>
-          <button type="button" class="upper-continue" hidden>回到河岸 →</button>
+          <button type="button" class="upper-continue" hidden>回到船上 →</button>
         </div>
       </div>
     </section>

@@ -11,6 +11,8 @@
     const view=inside('.upper-world-view')
     const waypoint=inside('.upper-waypoint')
     const drops=inside('.upper-drops')
+    const gallery=inside('.voyage-gallery')
+    const catalogue=inside('.voyage-list')
     const status=inside('.upper-status')
     const bearing=inside('.upper-bearing')
     const controls=inside('.upper-controls')
@@ -24,11 +26,11 @@
     const onward=inside('.upper-continue')
     const source=inside('.upper-source')
     const Scene=window.UpperRiverScene
-    const finish=44
+    const finish=68
     const held=new Set()
     const directions=new Set(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'])
     const preferred=matchMedia('(prefers-reduced-motion: reduce)')
-    let renderer, reduced, session, raf=0, pointer, lostPointerAt=0
+    let renderer, reduced, session, raf=0, pointer
     let camera
     let activated=false
     reducedInput.checked=preferred.matches
@@ -45,22 +47,18 @@
     }
     const setStatus=message=>{if(status.textContent!==message)status.textContent=message}
     const focusCanvas=()=>canvas.focus({preventScroll:true})
-    const closeLock=()=>{if(document.pointerLockElement===canvas)document.exitPointerLock?.()}
-    const faceAhead=z=>Math.atan2(Scene.pathX(z+5)-Scene.pathX(z),5)
-    function setCamera(x,z){
-      camera.x=x;camera.z=z;camera.y=Scene.trailY(z)+1.65
-    }
-    function requestTurn(){
-      if(!session || session.phase!=='walk' || !session.scene3d) return
-      if(canvas.requestPointerLock && document.pointerLockElement!==canvas && performance.now()-lostPointerAt>300){
-        try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
-      }
+    const faceAhead=z=>Math.atan2(Scene.channelX(z+5)-Scene.channelX(z),5)
+    function setCamera(z,now=0){
+      const heading=faceAhead(z)
+      camera.yaw+=heading-camera.heading
+      camera.heading=heading
+      camera.x=Scene.channelX(z);camera.z=z
+      camera.y=Scene.boatY+(reduced?0:Math.sin(now/650)*.023)
     }
     function openLabel(){
       if(!session || label.hidden===false)return
       session.paused=true
       const solved=session.solved
-      closeLock()
       held.clear()
       label.hidden=false
       feedback.textContent=solved?'找到了。这是绘在器腹上的鲵鱼纹。':''
@@ -100,8 +98,8 @@
     onward.addEventListener('click',closeLabel)
     dismiss.addEventListener('click',closeLabel)
     function updateTask(){
-      const found=session.found.size,total=session.finds.length
-      setStatus(found===total?'藏品已全部遇见。沿河光走到前方终点。':`已遇见 ${found}/${total} 件 · 沿岸寻找馆藏光点`)
+      const progress='已查看 '+session.found.size+'/'+session.finds.length+' 件'
+      setStatus(progress+(session.finished?' · 已抵达终点':' · 点击发光文物查看'))
     }
     function shuffle(list){
       const result=[...list]
@@ -113,11 +111,16 @@
     }
     function createFinds(){
       const featured=finds.find(c=>c.id==='B0047')
-      const picked=shuffle(finds.filter(c=>c!==featured)).slice(0,featured?3:4)
-      if(featured)picked.push(featured)
-      return shuffle(picked).map((piece,index)=>{
-        const z=6.5+index*9+Math.random()*3.3
-        const x=Scene.pathX(z)+(Math.random()<.5?-1:1)*(.32+Math.random()*.48)
+      const picked=[]
+      for(const segment of ['上游','中游','下游']){
+        const pool=shuffle(finds.filter(c=>c.segment===segment&&c!==featured))
+        if(segment==='上游'&&featured)picked.push(featured,...pool.slice(0,5))
+        else picked.push(...pool.slice(0,6))
+      }
+      if(!picked.length)picked.push(...shuffle(finds).slice(0,18))
+      return picked.map((piece,index)=>{
+        const z=6.5+index*(finish-11)/Math.max(1,picked.length-1)
+        const offset=(index%2===0?-1:1)*(index%4<2?3.55:2.45)
         const button=document.createElement('button')
         button.type='button'
         button.className='upper-drop'
@@ -129,28 +132,42 @@
         const title=document.createElement('span')
         title.textContent=piece.name
         button.append(img,title)
-        const find={piece,x,z,button}
-        button.addEventListener('click',()=>{
-          if(session?.paused||!session)return
-          if(distanceTo(find)<2.35)encounter(find)
-          else advance(find.z)
-        })
+        const row=button.cloneNode(true)
+        row.className='voyage-item'
+        row.hidden=false
+        const gleam=document.createElement('i')
+        gleam.setAttribute('aria-hidden','true')
+        button.append(gleam)
+        button.style.setProperty('--delay',(-index*.73)+'s')
+        const find={piece,offset,z,button,row}
+        for(const control of [button,row]){
+          control.addEventListener('click',()=>encounter(find))
+        }
+        catalogue.append(row)
         drops.append(button)
         return find
       })
     }
-    const distanceTo=find=>Math.hypot(camera.x-find.x,camera.z-find.z)
-    function encounter(find){
-      if(!session || session.paused)return
-      session.paused=true
-      session.walkTo=null
-      session.found.add(find.piece.id)
+    function stopBoat(){
+      session.sailTo=null
+      session.speed=0
+      camera.speed=0
       held.clear()
-      closeLock()
-      updateTask()
+    }
+    gallery.addEventListener('toggle',()=>{
+      if(session&&gallery.open)stopBoat()
+    })
+    function encounter(find){
+      if(!session || session.paused || session.phase!=='sail')return
+      stopBoat()
+      gallery.open=false
       const activeSession=session
       const dialogue=openDialogue(find.piece.id)
-      if(!dialogue?.open){session.paused=false;return}
+      if(!dialogue?.open)return
+      session.paused=true
+      session.found.add(find.piece.id)
+      find.row.classList.add('viewed')
+      updateTask()
       const back=document.createElement('button')
       back.type='button'
       back.className='upper-dialog-exit'
@@ -173,115 +190,128 @@
       }
     }
     function advance(z){
-      if(!session || session.paused || session.walkTo || session.phase!=='walk')return
+      if(!session || session.paused || session.phase!=='sail')return
       if(reduced || !session.scene3d){
-        setCamera(Scene.pathX(z),z)
+        setCamera(z)
         camera.yaw=faceAhead(z);camera.pitch=-.085
-        view.animate([{opacity:.45},{opacity:1}],{duration:160})
       }else{
-        session.walkTo={x:camera.x,z:camera.z,target:z,since:performance.now()}
-        waypoint.hidden=true
+        session.sailTo=z
       }
     }
-    function targetFind(){
-      const remaining=session.finds.filter(find=>!session.found.has(find.piece.id))
-      return remaining.find(find=>find.z>=camera.z-1.6)||remaining.at(-1)
+    function nextStop(){
+      return session.finds.find(find=>find.z>camera.z+.1)
     }
     waypoint.addEventListener('click',()=>{
-      if(!session || session.phase!=='walk')return
-      const target=targetFind()
-      if(target && distanceTo(target)<2.35){encounter(target);return}
-      if(session.finished)return
-      const destination=target?.z??finish
-      advance(camera.z+Scene.clamp(destination-camera.z,-7,7))
+      if(!session||session.phase!=='sail'||session.paused||session.finished)return
+      gallery.open=false
+      if(session.sailTo!==null||session.speed>.05){
+        stopBoat()
+        return
+      }
+      advance(reduced||!session.scene3d ? nextStop()?.z??finish : finish)
     })
     function showRoute(){
-      const target=targetFind()
-      const z=target?.z??finish,t=target?.x??Scene.pathX(z)
-      const hidden=!!session.walkTo||session.paused||session.phase!=='walk'||session.finished
-      const now=performance.now()
+      const hidden=session.paused||session.phase!=='sail'
+      const stepped=reduced||!session.scene3d
+      const target=nextStop()
+      const width=view.clientWidth,height=view.clientHeight
+      const occupied=[]
+      if(!stepped&&!hidden){
+        const lamp=renderer.projectLamp(camera)
+        if(lamp)occupied.push({left:lamp[0]*width,top:lamp[1]*height,size:height*.22})
+      }
       for(const find of session.finds){
-        const distance=distanceTo(find)
+        const distance=find.z-camera.z
         const button=find.button
         const visited=session.found.has(find.piece.id)
-        if(!session.scene3d || hidden || distance>19 || (visited&&distance>4)){
+        const visible=stepped ? Math.abs(distance)<.1 : Math.abs(distance)<=23
+        if(hidden||!visible||gallery.open){
           button.hidden=true
           continue
         }
-        const height=Scene.trailY(find.z)+.78
-        const pos=renderer.project(camera,find.x,height,find.z)
-        button.hidden=!pos||pos[0]<.09||pos[0]>.91||pos[1]<.19||pos[1]>.91
-        if(!button.hidden){
-          find.appearedAt??=now
-          const fall=reduced||visited?0:Math.max(0,1-(now-find.appearedAt)/570)**2*2.7
-          const landing=fall?renderer.project(camera,find.x,height+fall,find.z)||pos:pos
-          button.style.left=(landing[0]*100)+'%'
-          button.style.top=(landing[1]*100)+'%'
-          button.classList.toggle('upper-drop-near',distance<5.5)
-          button.classList.toggle('upper-drop-visited',visited)
+        const x=Scene.channelX(find.z)+find.offset*Math.min(1,width/height*1.4)
+        const pos=stepped?[.5,.43]:renderer.project(camera,x,.24,find.z)
+        const size=stepped?68:Scene.clamp(83-1.82*Math.abs(distance),44,width<600?55:76)
+        button.hidden=!pos||pos[0]*width<size*.67||(1-pos[0])*width<size*.67||pos[1]<.2||pos[1]>.77
+        if(button.hidden)continue
+        const left=pos[0]*width
+        let top=pos[1]*height
+        // Keep neighbouring treasures individually clickable around a bend.
+        for(const other of occupied){
+          const spacing=(size+other.size)/2+12
+          const dx=left-other.left
+          if(Math.abs(dx)<spacing && Math.abs(top-other.top)<spacing){
+            top=Math.min(top,other.top-Math.sqrt(spacing*spacing-dx*dx))
+          }
         }
+        button.hidden=top<Math.min(height*.19,95)+size/2
+        if(button.hidden)continue
+        occupied.push({left,top,size})
+        occupied.sort((a,b)=>b.top-a.top)
+        button.style.left=left+'px'
+        button.style.top=top+'px'
+        button.style.setProperty('--size',size+'px')
+        button.classList.toggle('upper-drop-near',stepped)
+        button.classList.toggle('upper-drop-visited',visited)
       }
-      waypoint.hidden=hidden||!!(target&&!target.button.hidden)
+      waypoint.hidden=hidden||session.finished
       if(hidden)return
-      const nearby=!!target&&distanceTo(target)<2.35
-      const name=nearby?'与文物对话':target?'沿岸前进':'前往终点'
-      if(waypoint.textContent!==name)waypoint.textContent=name
-      const pos=session.scene3d?renderer.project(camera,t,Scene.trailY(z)+.67,z):[.58,.55]
-      const visible=pos && pos[0]>.09 && pos[0]<.91 && pos[1]>.24 && pos[1]<.85
-      waypoint.classList.toggle('upper-offscreen',!visible)
-      if(visible){
-        waypoint.style.left=(pos[0]*100)+'%'
-        waypoint.style.top=(pos[1]*100)+'%'
+      if(session.finished){
+        bearing.textContent='点击「沿途文物」回看本次馆藏'
+        return
       }
-      const distance=Math.hypot(t-camera.x,z-camera.z)
-      const delta=Math.atan2(t-camera.x,z-camera.z)-camera.yaw
-      const direction=Math.atan2(Math.sin(delta),Math.cos(delta))
-      const arrow=Math.abs(direction)>2.35?'↓':direction<-.34?'←':direction>.34?'→':'↑'
-      const guidance=nearby?'◆ 馆藏点已到达':arrow+' '+(target?'下一件藏品':'河岸终点')+' · '+Math.round(distance)+' 米'
+      const moving=session.sailTo!==null||session.speed>.05
+      const name=moving?'停船':camera.z<1?'启航':!target?'驶向终点':stepped?'下一站':'继续航行'
+      if(waypoint.textContent!==name)waypoint.textContent=name
+      waypoint.classList.add('upper-offscreen')
+      const guidance=target?'下一件文物 · '+Math.ceil(target.z-camera.z)+' 米':'终点 · '+Math.ceil(finish-camera.z)+' 米'
       if(bearing.textContent!==guidance)bearing.textContent=guidance
     }
     function move(now,dt){
-      if(session.walkTo){
-        const move=session.walkTo
-        const duration=Math.max(450,Math.abs(move.target-move.z)*185)
-        const f=Scene.clamp((now-move.since)/duration,0,1)
-        const t=f*f*(3-2*f), z=move.z+(move.target-move.z)*t
-        setCamera(Scene.pathX(z)+(move.x-Scene.pathX(move.z))*(1-t),z)
-        if(f===1)session.walkTo=null
-        return
-      }
       if(!session.scene3d)return
-      const z=(held.has('w')||held.has('arrowup')?1:0)-(held.has('s')||held.has('arrowdown')?1:0)
-      const x=(held.has('d')?1:0)-(held.has('a')?1:0)
-      const turn=(held.has('arrowright')?1:0)-(held.has('arrowleft')?1:0)
+      const brake=held.has('s')||held.has('arrowdown')
+      const throttle=held.has('w')||held.has('arrowup')
+      const turn=(held.has('d')||held.has('arrowright')?1:0)-(held.has('a')||held.has('arrowleft')?1:0)
       camera.yaw+=turn*dt*1.3
-      if(!x&&!z)return
-      const move=dt*3.7/Math.max(1,Math.hypot(x,z))
-      const newZ=Scene.clamp(camera.z+move*(z*Math.cos(camera.yaw)-x*Math.sin(camera.yaw)),-2,finish+.1)
-      const centre=Scene.pathX(newZ)
-      const newX=Scene.clamp(camera.x+move*(z*Math.sin(camera.yaw)+x*Math.cos(camera.yaw)),centre-1.30,centre+1.30)
-      setCamera(newX,newZ)
+      if(brake)session.sailTo=null
+      const destination=session.sailTo
+      const difference=destination===null?0:destination-camera.z
+      const desired=brake?0:throttle?3.8:destination!==null?Math.min(2.1,1.3+Math.abs(difference)):0
+      session.speed+=(desired-session.speed)*Math.min(1,dt*(brake?8:3.5))
+      const step=session.speed*dt
+      const arrived=destination!==null&&Math.abs(difference)<=Math.abs(step)+.06
+      const z=arrived?destination:Scene.clamp(camera.z+step,0,finish)
+      if(arrived){session.sailTo=null;session.speed=0}
+      camera.speed=Math.min(1,Math.abs(session.speed)/4)
+      setCamera(z,now)
     }
     function frame(now){
       if(!session || !modal.open)return
-      const dt=session.last&&!document.hidden?Math.min(.24,(now-session.last)/1000):0
+      const dt=session.last&&!document.hidden?Math.min(1,(now-session.last)/1000):0
       session.last=now
       if(session.phase==='arrive'){
         const f=Scene.clamp((now-session.start)/session.duration,0,1)
         const p=1-Math.pow(1-f,3)
-        camera.y=Scene.trailY(camera.z)+1.65+(1-p)*22
+        camera.y=Scene.boatY+(1-p)*22
         camera.pitch=-.085-(1-p)*1.02
-        if(f===1){session.phase='walk';transition.hidden=true;updateTask()}
-      }else if(!session.paused&&!session.finished){
-        move(now,dt)
-        const nearby=session.finds.find(find=>!session.found.has(find.piece.id)&&distanceTo(find)<2.05)
-        if(nearby)encounter(nearby)
-        if(session.found.size===session.finds.length && camera.z>=finish-.4){
+        if(f===1){session.phase='sail';transition.hidden=true;updateTask()}
+      }else if(!session.paused&&!session.finished&&!gallery.open){
+        let remaining=dt
+        while(remaining>0){
+          const step=Math.min(remaining,.05)
+          move(now,step)
+          remaining-=step
+        }
+        if(camera.z>=finish-.1){
           session.finished=true
-          setStatus('上游·溯源已完成。可以返回地图。')
+          stopBoat()
+          controls.textContent='可转头欣赏沿岸夜景'
+          updateTask()
         }
       }
-      if(session.scene3d)renderer.frame(camera,reduced?0:now/1000,session.solved||session.found.size===session.finds.length)
+      if(session.scene3d&&!session.paused&&!document.hidden){
+        renderer.frame(camera,reduced?0:now/1000,session.solved||session.found.size===session.finds.length,session.found.size)
+      }
       showRoute()
       raf=requestAnimationFrame(frame)
     }
@@ -291,24 +321,25 @@
       const snapshot=!reduced?mapSnapshot?.():null
       if(renderer===undefined){
         try{renderer=Scene.create(canvas)}
-        catch(e){console.warn('河岸 3D 初始化失败',e);renderer=null}
+        catch(e){console.warn('黄河夜航 3D 初始化失败',e);renderer=null}
       }
       session={
-        phase:reduced||!renderer?'walk':'arrive',scene3d:!!renderer,paused:false,
-        start:performance.now(),duration:2900,last:0,walkTo:null,solved:false,finished:false,
+        phase:reduced||!renderer?'sail':'arrive',scene3d:!!renderer,paused:false,
+        start:performance.now(),duration:2250,last:0,sailTo:null,speed:0,solved:false,finished:false,
         finds:createFinds(),found:new Set(),
         scrollX:window.scrollX,scrollY:window.scrollY
       }
-      camera={x:0,y:0,z:0,yaw:faceAhead(0),pitch:-.085}
-      setCamera(Scene.pathX(0),0)
+      camera={x:0,y:0,z:0,yaw:faceAhead(0),heading:faceAhead(0),pitch:-.085,speed:0}
+      setCamera(0)
       view.classList.toggle('upper-fallback',!renderer)
+      view.classList.toggle('still-treasures',reduced)
       label.hidden=true
       waypoint.hidden=true
       bearing.textContent=''
       controls.textContent=renderer
-        ? (matchMedia('(pointer: coarse)').matches?'滑动转头 · 点路标前进':'W A S D 移动 · 点击画面后用鼠标转头')
-        : '简化画面 · 点击路标前进'
-      if(session.phase==='arrive')setStatus('沿月白河线，抵达上游河岸。')
+        ? (matchMedia('(pointer: coarse)').matches?'滑动看两岸 · 点照片对话':'W 加速 · S 减速 · 拖动看两岸')
+        : '简化画面 · 点击照片查看藏品'
+      if(session.phase==='arrive')setStatus('沿月白河线，登上黄河上的小船。')
       else updateTask()
       modal.showModal()
       document.body.classList.add('upper-is-open')
@@ -333,11 +364,12 @@
       cancelAnimationFrame(raf)
       transition.getAnimations().forEach(a=>a.cancel())
       transition.hidden=true
-      closeLock()
       held.clear()
       pointer=null
       label.hidden=true
       drops.replaceChildren()
+      catalogue.replaceChildren()
+      gallery.open=false
       document.body.classList.remove('upper-is-open')
       if(!entry.hidden && entry.getClientRects().length){
         enter.focus({preventScroll:true})
@@ -360,38 +392,34 @@
       leave()
     })
     window.addEventListener('keydown',e=>{
-      if(!session || session.phase!=='walk'||session.paused || !directions.has(e.key.toLowerCase()))return
+      if(!session || session.phase!=='sail'||session.paused || !directions.has(e.key.toLowerCase()))return
       e.preventDefault()
       held.add(e.key.toLowerCase())
     },true)
     addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
     addEventListener('blur',()=>held.clear())
-    document.addEventListener('visibilitychange',()=>held.clear())
+    document.addEventListener('visibilitychange',()=>{
+      held.clear()
+      if(session)session.last=0
+    })
     const turn=(dx,dy,scale)=>{
       camera.yaw+=dx*scale
       camera.pitch=Scene.clamp(camera.pitch-dy*scale,-.83,.51)
     }
-    document.addEventListener('pointerlockchange',()=>{
-      if(document.pointerLockElement!==canvas)lostPointerAt=performance.now()
-    })
-    document.addEventListener('mousemove',e=>{
-      if(session?.phase==='walk' && !session.paused && document.pointerLockElement===canvas)turn(e.movementX,e.movementY,.0028)
-    })
+    // Leave the cursor available for clicking a moving exhibit.
     canvas.addEventListener('pointerdown',e=>{
-      if(!session || session.phase!=='walk' || session.paused || !session.scene3d)return
-      pointer={id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,moved:false}
+      if(!session || session.phase!=='sail' || session.paused || !session.scene3d)return
+      pointer={id:e.pointerId,x:e.clientX,y:e.clientY}
       canvas.setPointerCapture?.(e.pointerId)
       focusCanvas()
     })
     canvas.addEventListener('pointermove',e=>{
-      if(!session || session.paused || pointer?.id!==e.pointerId || document.pointerLockElement===canvas)return
+      if(!session || session.paused || pointer?.id!==e.pointerId)return
       const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y
-      pointer.moved||=Math.abs(dx)+Math.abs(dy)>1
       turn(dx,dy,e.pointerType==='touch'?.0042:.0033)
       pointer.x=e.clientX;pointer.y=e.clientY
     })
     canvas.addEventListener('pointerup',e=>{
-      if(pointer?.type==='mouse' && !pointer.moved)requestTurn()
       if(pointer?.id===e.pointerId)pointer=null
     })
     canvas.addEventListener('pointercancel',()=>pointer=null)
@@ -400,14 +428,15 @@
       renderer=null
       if(session){
         session.scene3d=false
-        session.phase='walk'
+        session.phase='sail'
         transition.hidden=true
         view.classList.add('upper-fallback')
-        controls.textContent='简化画面 · 点击路标前进'
+        stopBoat()
+        controls.textContent='简化画面 · 点击照片查看藏品'
       }
     })
     return {
-      showEntrance:segment=>{entry.hidden=segment!=='上游'},
+      showEntrance:()=>{entry.hidden=false},
       leave
     }
   }
