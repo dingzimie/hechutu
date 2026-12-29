@@ -437,7 +437,6 @@ function photo(c){
 }
 document.addEventListener('error',e=>{if(e.target.matches?.('.art img,.portrait img'))e.target.outerHTML='<div class="noimg"></div>'},true)
 // 对话独立数据集。用合并前的编号边界标识本次增补，不参与分析。
-const newPiece=c=>Number(c[B].slice(1))>261
 const dialogues=new Map()
 function talk(cid){
  const c=byCid.get(cid)
@@ -996,17 +995,53 @@ function timemuse(){
  return out+matrix(15,'各馆一级文物类别','格内为条数，颜色为馆内占比。已选馆排在首行。点格查看该类的年代分布。',xs,ys.map(y=>y.n),cells,p=>{if(p.componentType==='series')catalog({mid:ys[p.value[1]].m[M],cat:xs[p.value[0]]},'card16')},(state.cat?note('仅列收录“'+esc(state.cat)+'”的馆，该类别置于首列。各行仍按本馆全部有效类别计算。'):'')+(state.mid?note('当前馆 · '+esc(name(state.mid))):''))
 }
 // 正式名录、单件档案与单馆查询。
+const featured=new Set((window.FEATURED||[]).map(x=>x[0]))
+const priority=c=>featured.has(c[B])?2:Number(pics.has(c[B]))
+const recordPhotos=new Map(),photoRecords=new Map()
+for(const [id,mid,title] of window.FEATURED||[]){
+ const matches=records.filter(r=>r.mid===mid&&r.grade===GRADES[0]&&r.title===title)
+ if(matches.length===1){recordPhotos.set(matches[0],id);photoRecords.set(id,matches[0])}
+}
+const photoFirst=(a,b)=>Number(recordPhotos.has(b))-Number(recordPhotos.has(a))
+function fillHighlights(host,keyword,global=false){
+ if(!host)return
+ loadTalk().then(()=>{
+  if(!host.isConnected)return
+  const list=[...featured].map(id=>byCid.get(id)).filter(c=>{
+   if(!c||!pics.has(c[B])||c[G]!==GRADES[0])return false
+   const m=byMid.get(c[M]),r=photoRecords.get(c[B])
+   if(!global){
+    if(state.mid&&state.mid!==c[M]||state.province&&state.province!==m.省区||state.segment&&state.segment!==m.河段||state.level&&state.level!==m.馆级)return false
+    if(state.cat&&state.cat!==(r?.cat||c[C])||state.era&&state.era!==(r?.era||normalizeEra(c.馆方标注的年代)))return false
+   }
+   return [c[B],c[K],c.藏品名称,c.别名,c[G],m[N],m.省区,c[C],c.馆方标注的年代,c.统一年代分组,r?.pos,r?.cat,r?.org,r?.raw].join(' ').toLowerCase().includes(keyword)
+  })
+  if(!list.length){host.hidden=true;return}
+  const limit=global?4:10
+  host.innerHTML='<div class="cap"><strong>一级文物精选 · '+list.length+' 件</strong>'+(list.length>limit?'<button class="op" type="button">展开全部</button>':'')+'</div><p>点击照片与文物对话。精选档案单独展示，不计入名录条数。</p><div class="chatShelf"></div>'
+  const grid=$('.chatShelf',host),more=$('button',host)
+  function show(all){
+   grid.innerHTML=list.slice(0,all?list.length:limit).map(chatTile).join('')
+   if(more){more.textContent=all?'收起':'展开全部';more.setAttribute('aria-expanded',String(all));more.onclick=()=>show(!all)}
+  }
+  show(false)
+ }).catch(()=>host.hidden=true)
+}
 function showRecord(r){
  const d=$('#filecard')
  d.innerHTML=`<div class="cap"><small>正式名录　/　${esc(r.grade)}</small><button class="op" onclick="this.closest('dialog').close()">关闭 ×</button></div><h2>${esc(r.title)}</h2><p>${esc(name(r.mid))}　·　${esc(r.cat)}</p><p>登记年代　${esc(r.raw||'未填')}　 ·　分组　${r.era}</p><p>登记单位　${esc(r.original||name(r.mid))}</p><p>${esc(r.source)}　${esc(r.org)}<br>${esc(r.pos)}</p>${extLink(r.url,'查阅原始出处 ↗')}`
+ if(recordPhotos.has(r)){
+  const host=document.createElement('div');host.className='chatShelf';d.append(host)
+  loadTalk().then(()=>{const c=byCid.get(recordPhotos.get(r));if(c&&host.isConnected)host.innerHTML=chatTile(c)}).catch(()=>{})
+ }
  d.showModal();return d
 }
 function ledger(a){
- const q=state.q.trim().toLowerCase(),b=a.filter(r=>!q||[r.title,r.pos,r.org,r.raw,r.cat,name(r.mid)].join(' ').toLowerCase().includes(q)),pages=Math.ceil(b.length/16),page=Math.max(0,Math.min(pages-1,parseInt(state.page)||0))
+ const q=state.q.trim().toLowerCase(),b=a.filter(r=>!q||[r.title,r.pos,r.org,r.raw,r.cat,name(r.mid),r.grade,recordPhotos.get(r)].join(' ').toLowerCase().includes(q)).sort(photoFirst),pages=Math.ceil(b.length/16),page=Math.max(0,Math.min(pages-1,parseInt(state.page)||0))
  const paging=row(button('上一页',()=>page>0&&change({page:String(page-1)},'ledger')),`${pages?page+1:0} / ${pages}`,button('下一页',()=>page+1<pages&&change({page:String(page+1)},'ledger')),button('导出结果 CSV',()=>downloadCSV('文物名录',b.map(r=>({博物馆:name(r.mid),名称:r.title,等级:r.grade,年代原文:r.raw,分组:r.era,类别:r.cat,出处:r.url,定位:r.pos})))))
- return `<article id="ledger" class="sheet"><div class="cap"><h2>名录明细 · ${fmt(b.length)} 条</h2>${paging}</div><form id="lookup" class="flow"><input name="q" placeholder="名称、馆名、编号或年代" value="${esc(state.q)}"><button class="op">搜索</button>${state.q?button('清空关键词',()=>change({q:''},'ledger')):''}</form>${b.slice(page*16,page*16+16).map(r=>recordBtn(r)).join('')||note('未收录符合条件的记录。名录覆盖有限，不能据此判断馆内无此类文物。')}</article>`
+ return `<article id="ledger" class="sheet"><div class="cap"><h2>名录明细 · ${fmt(b.length)} 条</h2>${paging}</div><form id="lookup" class="flow"><input name="q" placeholder="名称、馆名、编号或年代" value="${esc(state.q)}"><button class="op">搜索</button>${state.q?button('清空关键词',()=>change({q:''},'ledger')):''}</form>${!page&&(S()!=='museum'||state.grade===GRADES[0]||q)&&(!state.grade||state.grade===GRADES[0])?'<div class="highlights" id="ledgerPhotos"></div>':''}${b.slice(page*16,page*16+16).map(r=>recordBtn(r)).join('')||note('未收录符合条件的记录。名录覆盖有限，不能据此判断馆内无此类文物。')}</article>`
 }
-const recordBtn=r=>`<button class="entryRow" data-record="${r.i}"><b>${esc(r.title)}</b><span>${esc(name(r.mid))}　·　${esc(r.grade)}　·　${esc(r.cat)}　·　${esc(r.raw||'年代待核')}　↗</span></button>`
+const recordBtn=r=>`<button class="entryRow" data-record="${r.i}"><b>${recordPhotos.has(r)?'<i class="photoTag">有图 · 可对话</i>':''}${esc(r.title)}</b><span>${esc(name(r.mid))}　·　${esc(r.grade)}　·　${esc(r.cat)}　·　${esc(r.raw||'年代待核')}　↗</span></button>`
 function refine(k,v){
  let o={[k]:v,focus:''}
  if(k==='segment')Object.assign(o,{province:'',mid:'',left:'',right:'',...(depth()===4?{}:{cat:'',era:''})})
@@ -1043,13 +1078,13 @@ function single(){
  if(!m)return row(selectM)+PROVINCES.map(p=>`<div class="sheet"><h2>${p}</h2>${row(...museums.filter(m=>m.省区===p).map(m=>button(m[N],()=>museum(m[M]))))}</div>`).join('')
  const mid=m[M],x=data(mid),a=records.filter(r=>r.mid===mid&&(!state.grade||state.grade===r.grade))
  return row(selectM,button('省内比较',()=>visit('atlas',3,area())),button('查看年代',()=>visit('timeline',4,{...area(),mid})),button('与本馆文物对话',()=>dialogue('same',mid)))+
- `<article class="sheet"><h2>${esc(m[N])}</h2><p>${esc(m.馆址)}　${extLink(m.官网,'官网 ↗')}</p><div class="stats">全馆藏品　${num(m.全馆藏品总量)}　　珍贵文物　${num(money(m))}　　一级占比　${pct2(ratio(m))}</div><div class='bigShare'>${pct2(share(m))}<span>珍贵占比　·　${amount(money(m))} ÷ ${amount(m.全馆藏品总量)}</span></div>${provenance(x)}</article><article id="museumChats" class="sheet"><div class="cap"><h2>与本馆文物对话</h2><button class="op" data-switch="all">全部文物 →</button></div><p>点击文物图片或名称，听它讲述自己的故事。</p><div class="chatShelf">正在加载本馆文物…</div></article>`+
+ `<article class="sheet"><h2>${esc(m[N])}</h2><p>${esc(m.馆址)}　${extLink(m.官网,'官网 ↗')}</p><div class="stats">全馆藏品　${num(m.全馆藏品总量)}　　珍贵文物　${num(money(m))}　　一级占比　${pct2(ratio(m))}</div><div class='bigShare'>${pct2(share(m))}<span>珍贵占比　·　${amount(money(m))} ÷ ${amount(m.全馆藏品总量)}</span></div>${provenance(x)}</article><article id="museumChats" class="sheet"><div class="cap"><h2>与本馆文物对话</h2><button class="op" data-switch="all">全部一级精选 →</button></div><p>点击文物图片或名称，听它讲述自己的故事。</p><div class="chatShelf">正在加载本馆文物…</div></article>`+
  fig(9,'珍贵文物等级构成',reason(x)||'2024 年报 · 件（套）。点扇区查看相应等级的正式名录。',reason(x)?null:{title:{text:fmt(money(m)),subtext:'珍贵文物合计',left:'center',top:'41%',textStyle:{color:'#f3d49b'},subtextStyle:{color:'#c6d6e6'}},series:[{type:'pie',radius:['44%','71%'],label:{formatter:'{b}  {d}%',color:'#d9ebff'},data:GRADES.map(g=>({name:g,value:money(m,g)}))}]},p=>change({grade:p.name},'ledger'),GRADES.map(g=>({馆名:m[N],等级:g,数量:money(m,g)})),290,450,row(button('全部名录',()=>change({grade:''},'ledger'),!state.grade),...GRADES.map(g=>button(g+' · '+amount(money(m,g)),()=>change({grade:g},'ledger'),g===state.grade))))+ledger(a)
 }
 function sources(){
  const a=PROVINCES.map(p=>{let b=museums.filter(m=>m.省区===p);return {省区:p,年报有效:b.filter(m=>money(m)!=null).length,一级备案覆盖:distinct(filed.filter(r=>r.province===p).map(r=>r.mid)).length,入选馆:b.length}})
  return fig(19,'数据覆盖进度','每省入选 5 家。覆盖馆数仅表示有记录的馆数。点条形展开对应年报与名录来源。',{legend:{textStyle:{color:'#cee2f6'}},xAxis:numberAxis({max:5,interval:1}),yAxis:category(PROVINCES,{inverse:true}),series:['年报有效','一级备案覆盖'].map(k=>bar(a.map(x=>x[k]),{name:k,showBackground:true,label:{show:true,position:'right',color:'#d4edff'}}))},p=>change({province:p.name||p.value},'sourceTable'),a,430)+
- `<article class="sheet"><h2>统计口径</h2><p>全国博物馆年度报告信息系统 · 2024 年。45 家入选，42 家有同期数量，41 家可计算一级占比。缺项不补零。珍贵占比为珍贵文物数 ÷ 全馆总量，一级占比为一级数量 ÷ 珍贵文物总数。省区和河段比例先汇总后相除。</p><p>正式名录 ${fmt(records.length)} 条，含 ${fmt(filed.length)} 条省级备案一级文物。二、三级名录主要覆盖青海，名录条数不等于年报件数。类别分析要求每馆至少 20 条有类别的备案记录。各地收录范围不同。</p><p>年代按名录原文分组，西汉与东汉并入汉，南北宋并入宋。跨期、待核另列，原始年代可在单件档案中查看。文物对话独立加载，不参与分析。</p></article>
+ `<article class="sheet"><h2>统计口径</h2><p>全国博物馆年度报告信息系统 · 2024 年。45 家入选，42 家有同期数量，41 家可计算一级占比。缺项不补零。珍贵占比为珍贵文物数 ÷ 全馆总量，一级占比为一级数量 ÷ 珍贵文物总数。省区和河段比例先汇总后相除。</p><p>正式名录 ${fmt(records.length)} 条，含 ${fmt(filed.length)} 条省级备案一级文物。二、三级名录主要覆盖青海，名录条数不等于年报件数。类别分析要求每馆至少 20 条有类别的备案记录。各地收录范围不同。</p><p>年代按名录原文分组，西汉与东汉并入汉，南北宋并入宋。跨期、待核另列，原始年代可在单件档案中查看。17 条零散报道已列为补充线索，不计入正式名录。对话收录 38 家馆的 160 件一级文物，每馆至多 10 件，按项目档案计数。荣誉称号不作为定级依据。对话不参与图表统计。</p></article>
  <article class="sheet" id="sourceTable">${row(select('省区',[['','全部'],...PROVINCES],state.province,province=>change({province},'sourceTable')))}${museums.filter(m=>!state.province||m.省区===state.province).map(m=>{let x=data(m[M]);return `<div class="sourceLine"><b>${esc(m[N])}</b><span>${esc(x.备注||'')}　${num(money(m),' 件（套）')}</span>${extLink(x.来源链接,'2024 年报 ↗')||'年报缺项'}${button('名录 '+records.filter(r=>r.mid===m[M]).length+' 条',()=>museum(m[M]))}</div>`}).join('')}</article>`
 }
 function levels(){
@@ -1087,17 +1122,20 @@ function render(){
  }
  $$('.cap .op',el).filter(b=>['PNG','CSV'].includes(b.textContent)).forEach(b=>b.classList.add('download'))
  jobs.forEach(f=>f())
+ fillHighlights($('#ledgerPhotos'),state.q.trim().toLowerCase())
  const shelf=$('#museumChats .chatShelf'),mid=state.mid
- if(shelf)loadTalk().then(()=>{shelf.innerHTML=samples(mid).sort((a,b)=>Number(pics.has(b[B]))-Number(pics.has(a[B]))).map(chatTile).join('')||'本馆暂未收录对话文物。'}).catch(()=>shelf.textContent='暂时无法加载，请点击上方按钮重试。')
+ if(shelf&&(state.grade||state.q))$('#museumChats').hidden=true
+ else if(shelf)loadTalk().then(()=>{shelf.innerHTML=samples(mid).sort((a,b)=>priority(b)-priority(a)).map(chatTile).join('')||'本馆暂未收录可对话的一级文物，仍可查阅下方名录。'}).catch(()=>shelf.textContent='暂时无法加载，请点击上方按钮重试。')
  }
  syncRiverFlow()
 }
 function bindSearch(){
  const d=$('#finder'),q=$('#keywords')
  function run(){
- const k=q.value.trim().toLowerCase(),ms=museums.filter(m=>m[N].includes(k)),hits=k?records.filter(r=>[r.title,r.cat,r.pos,r.raw].join(' ').toLowerCase().includes(k)):[]
+ const k=q.value.trim().toLowerCase(),ms=museums.filter(m=>m[N].includes(k)),hits=k?records.filter(r=>[r.title,r.cat,r.pos,r.raw,r.grade,recordPhotos.get(r)].join(' ').toLowerCase().includes(k)).sort(photoFirst):[]
  $('.find-status',d).textContent=ms.length+' 家馆 · '+hits.length+' 条名录'+(hits.length>60?'（显示前 60 条）':'')
- $('.results',d).innerHTML=ms.map(m=>`<button class="entryRow" data-id="${m[M]}">${esc(m[N])}</button>`).join('')+hits.slice(0,60).map(recordBtn).join('')
+ $('.results',d).innerHTML=(k?'<div class="highlights"></div>':'')+ms.map(m=>`<button class="entryRow" data-id="${m[M]}">${esc(m[N])}</button>`).join('')+hits.slice(0,60).map(recordBtn).join('')
+ if(k)fillHighlights($('.highlights',d),k,true)
  }
  $('#find').onclick=()=>{q.value='';run();d.showModal();q.focus()}
  $('#close-find').onclick=()=>d.close();q.oninput=run
@@ -1108,23 +1146,22 @@ function loadTalk(){
  loadingTalk=(async()=>{
   if(location.protocol==='file:')await new Promise((ok,no)=>{let s=document.createElement('script');s.src='data/dialogue.js';s.onload=ok;s.onerror=no;document.head.append(s)})
   else window.DIALOGUE=Object.fromEntries(await Promise.all(['collections','photos'].map(async k=>{
-   const res=await fetch('data/'+k+'.json?v=treasury500');if(!res.ok)throw Error(k);return [k,await res.json()]
+   const res=await fetch('data/'+k+'.json?v=gallery3');if(!res.ok)throw Error(k);return [k,await res.json()]
   })))
-  for(const c of DIALOGUE.collections)byCid.set(c[B],c)
-  for(const c of DIALOGUE.photos)if(!['B0065','B0066'].includes(c[B]))pics.set(c[B],c)
+  for(const c of DIALOGUE.photos)if(featured.has(c[B]))pics.set(c[B],c)
+  for(const c of DIALOGUE.collections)if(pics.has(c[B])&&valid(c)&&c[G]===GRADES[0])byCid.set(c[B],c)
  })().catch(e=>{loadingTalk=null;throw e})
  return loadingTalk
 }
 function chatTile(c){
- return `<button type="button" class="chatTile" data-chat="${esc(c[B])}">${photo(c)}${newPiece(c)?'<em>新收录</em>':''}<b>${esc(c[K])}</b><small>${esc(name(c[M]))}<br>${esc(c.统一年代分组)} · ${esc(c[G]||'未核定')}</small><span>与它对话 ↗</span></button>`
+ return `<button type="button" class="chatTile" data-chat="${esc(c[B])}">${photo(c)}<b>${esc(c[K])}</b><small>${esc(name(c[M]))}<br>${esc(c.统一年代分组)} · ${esc(c[G]||'未核定')}</small><span>与它对话 ↗</span></button>`
 }
 async function dialogue(mode='all',mid=''){
  const d=$('#choose'),current=$('#talk').open?byCid.get($('#talk').dataset.cid):null
- d.innerHTML=`<div class="cap"><h2 id="treasuryTitle">精藏文物 · 与文物对话</h2><button class="op" data-close-choose>关闭 ×</button></div>
+ d.innerHTML=`<div class="cap"><h2 id="treasuryTitle">一级文物 · 与文物对话</h2><button class="op" data-close-choose>关闭 ×</button></div>
  <div class="flow groups"></div>
- <div class="flow browseFilters"><input type="search" aria-label="查找精藏文物" placeholder="文物名称、编号、博物馆或年代">
- <label class="field"><select id="chatGrade" aria-label="文物等级"><option value="">全部等级</option>${[...GRADES,'未核定'].map(x=>`<option>${x}</option>`).join('')}</select></label>
- <label class="field"><input type="checkbox" id="chatImage">仅看有图</label></div>
+ <div class="flow browseFilters"><input type="search" aria-label="查找一级文物" placeholder="文物名称、编号、博物馆或年代">
+</div>
  <p aria-live="polite">加载中…</p><div class="pick"></div>`
  d.setAttribute('aria-labelledby','treasuryTitle')
  if(!d.open)d.showModal()
@@ -1132,24 +1169,22 @@ async function dialogue(mode='all',mid=''){
  q.focus()
  try{await loadTalk()}catch{$('p',d).textContent='加载失败，请关闭后重试。';return}
  if(!q.isConnected)return
- const groups={all:'全部精藏',added:'新收录',same:'同馆藏品',age:'同代同类',type:'全流域同类'}
+ const groups={all:'全部一级精选',same:'同馆藏品',age:'同代同类',type:'全流域同类'}
  function display(){
   const list=[...byCid.values()].filter(c=>{
-   if(mode==='added'&&!newPiece(c))return false
-   if($('#chatGrade').value&&$('#chatGrade').value!==(c[G]||'未核定'))return false
-   if($('#chatImage').checked&&!pics.has(c[B]))return false
+   
    if(mode==='same'&&c[M]!== (mid||current?.[M]))return false
    if(mode==='age'&&c.统一年代分组!==current?.统一年代分组)return false
    if((mode==='type'||mode==='age')&&c[C]!==current?.[C])return false
-   return [c[B],c[K],c.藏品名称,c[C],name(c[M]),c.省区,c.统一年代分组,c.馆方标注的年代].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())
-  }).sort((a,b)=>Number(a===current)-Number(b===current)||Number(pics.has(b[B]))-Number(pics.has(a[B])))
-  $('.flow',d).innerHTML=Object.entries(groups).filter(([k])=>k==='all'||k==='added'||current||k==='same'&&mid).map(([k,v])=>`<button class="op ${mode===k?'on':''}" data-group="${k}">${v}${k==='all'?' '+byCid.size:k==='added'?' '+[...byCid.values()].filter(newPiece).length:''}</button>`).join('')
+   return [c[B],c.旧编号,c.别名,c[K],c.藏品名称,c[C],name(c[M]),c.省区,c.统一年代分组,c.馆方标注的年代].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())
+  }).sort((a,b)=>Number(a===current)-Number(b===current)||priority(b)-priority(a))
+  $('.flow',d).innerHTML=Object.entries(groups).filter(([k])=>k==='all'||current||k==='same'&&mid).map(([k,v])=>`<button class="op ${mode===k?'on':''}" data-group="${k}">${v}${k==='all'?' '+byCid.size:''}</button>`).join('')
   $('p',d).textContent=(mode==='same'?name(mid||current[M])+' · ':'')+(list.length?list.length+' 件可对话'+(current?'　切换后保留本次浏览的对话记录':''):'没有匹配的文物，试试其他关键词或切换到全部文物。')
   $('.pick',d).innerHTML=list.map(chatTile).join('')
   $('.pick',d).scrollTop=0
  }
  $('.flow',d).onclick=e=>{if(e.target.dataset.group){mode=e.target.dataset.group;q.value='';display()}}
- $('#chatGrade').onchange=display;$('#chatImage').onchange=display;q.oninput=display;display()
+ q.oninput=display;display()
 }
 $('#to-atlas').onclick=()=>visit('atlas',3,area())
 $('#reset-filter').onclick=()=>entry('map')
@@ -1208,3 +1243,4 @@ $('#upper-enter').addEventListener('click',async function(){
 })
 tools();riverSky();route();
 }).catch(e=>{console.error(e);document.querySelector('main').textContent='平台加载失败：'+e.message})
+

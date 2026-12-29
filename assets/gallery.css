@@ -86,3 +86,12 @@ body:has(.sheet.zoomed) :is(.topbar,.footer){visibility:hidden;pointer-events:no
 .dual .sheet .scrollHint+.pan{margin-top:5px}
 .dual .sheet.zoomed .cap{padding:14px 0}
 
+.highlights:not(:empty){margin:16px 0 24px;padding:16px;border:1px solid #bba36c55;border-radius:14px;background:linear-gradient(135deg,#203747,#0e2035)}
+.highlights strong{font:600 18px/1.5 SimSun,serif;color:#f3d49b}
+.highlights p{font-size:13px;color:#bfd0de;margin:6px 0 14px}
+.photoTag{display:inline-block;margin-right:9px;padding:2px 6px;font:12px/1.5 sans-serif;color:#9de5d7;background:#214249;border-radius:4px}
+#finder .highlights{grid-column:1/-1}
+#finder .highlights .chatTile{display:flex;flex-direction:column;align-items:stretch;padding:0}
+#filecard .chatShelf{margin-top:15px}
+#museumChats[hidden]{display:none}
+@media(max-width:600px){.highlights:not(:empty){padding:9px}.highlights .chatShelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
