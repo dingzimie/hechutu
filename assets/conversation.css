@@ -1,0 +1,158 @@
+/* 精藏对话 */
+#talk{--jade:#8be2d5;--gold:#f8d99e;--line:#a5c9e029;width:min(1090px,95vw);max-width:none;max-height:94dvh;background:#0d1c30;border:1px solid #9ebdd54d;border-radius:24px;box-shadow:0 25px 100px #000914d9;overflow:hidden;color:#eaf3fb}
+#talk[open]{display:flex;flex-direction:column}
+#talk::backdrop{background:#010918c7;backdrop-filter:blur(10px)}
+#talk header{position:static;flex:none;padding:15px 26px;background:linear-gradient(112deg,#183446,#12243b 78%);border-bottom:1px solid var(--line)}
+#talk header h2{display:flex;align-items:center;gap:12px;font:600 21px/1.4 var(--song);letter-spacing:.1em;color:#fff1d3}
+#talk header img{width:31px;height:31px}
+#talk header .chat-tools{gap:15px}
+#talk header .chat-tools button{font-size:13px;line-height:1.6}
+#talk header .chat-tools .switchChat{border-radius:22px;border-color:#e9ba7866;background:#edba690a;padding:6px 15px;color:var(--gold)}
+#talk header .chat-tools .end{border-radius:50%;width:33px;height:33px;background:#b5daff0e;color:#d9e7f7;font:23px/1 Arial}
+#talk header .chat-tools button:hover,#talk .answers .xpLinks button:hover{background:#bbd5fb1c;color:white}
+#talk .conversation{display:grid;grid-template-columns:37% minmax(0,1fr);height:min(700px,calc(93dvh - 70px));min-height:0;flex:1 1 auto}
+#talk .portrait{max-height:none;min-width:0;display:grid;align-items:stretch;grid-template-columns:100%;grid-template-rows:minmax(156px,1fr) auto;gap:18px;background:radial-gradient(ellipse at 42% 25%,#27505a,#10263a 75%);padding:25px;border-right:1px solid var(--line);scrollbar-width:thin}
+#talk .artWindow{position:relative;min-height:0;overflow:hidden;border:1px solid #f4d59542;border-radius:16px;background:radial-gradient(circle,#274859,#081624)}
+#talk .portrait :is(.enlarge,.noimg){width:100%;height:100%;display:grid;place-content:center;grid-template-columns:100%;grid-template-rows:100%;padding:0;position:relative;overflow:hidden}
+#talk .enlarge span{border-radius:50%;width:32px;height:32px;display:grid;place-content:center;padding:0;background:#091a28bf;font-size:19px}
+#talk .portrait img{height:100%;max-height:none;transition:transform .55s ease}
+body:not(.calm) #talk .enlarge:hover{transform:none}
+body:not(.calm) #talk .enlarge:hover img{transform:scale(1.04)}
+#talk .noimg{align-items:center;background:repeating-radial-gradient(circle at 50% 48%,transparent 0 14px,#a7dbcd12 15px,transparent 16px 29px)}
+#talk .noimg::before{content:"";width:63%;aspect-ratio:1;position:absolute;left:50%;top:48%;translate:-50% -50%;border:1px solid #ebca865c;box-shadow:0 0 0 6px #edd4930a,0 0 0 7px #f4d39136,inset 0 0 30px #77c9c32b;border-radius:50%}
+#talk .noimg b{font:600 28px/1.4 var(--song);letter-spacing:.1em;color:#ffdfac;text-shadow:0 2px 9px #000}
+#talk .noimg::after{content:"暂无实物图";position:absolute;bottom:9%;width:100%;color:#acc6cb;font-size:12px;letter-spacing:.2em}
+#talk .caption-info{min-width:0;padding:0;text-align:left;line-height:1.6}
+#talk .idLine{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:12px;letter-spacing:.1em}
+#talk .idLine span{font-size:11px;color:var(--jade);padding:1px 8px;border-radius:5px;background:#6fe8d510;border:1px solid #8be2d533}
+#talk #talk-title{color:#fff0cb;-webkit-text-fill-color:currentColor;background:none;margin:8px 0 5px;font:600 clamp(20px,1.85vw,26px)/1.42 var(--song);letter-spacing:.04em}
+#talk .portrait p{font-size:14px;color:#d6e5f2}
+#talk .portrait .quiet[data-museum]{padding:4px 0;color:var(--jade);background:none;border:none;text-align:left}
+#talk .references{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:12px}
+#talk .references a,#talk .caption-info small a{color:inherit;text-decoration:none}
+#talk .caption-info>small{color:#a6bccb;font-size:11px;line-height:1.5;text-align:left}
+#talk .caption-info a:hover,#talk .portrait button.quiet:hover{text-decoration:underline}
+#talk .answers{gap:13px;padding:19px 26px 23px;background:radial-gradient(ellipse at 86% 0,#1b385346,transparent 70%)}
+#talk .chatmode{color:var(--jade);font-size:13px;letter-spacing:.05em;border-bottom:1px solid var(--line);padding-bottom:13px}
+#talk .chatmode small{font-size:12px;margin:0 0 0 auto;color:#a1b7ce;letter-spacing:0}
+#talk .chatmode i{background:var(--jade);box-shadow:0 0 0 4px #80edcc12}
+body:not(.calm) #talk .chatmode i{animation:breath 3s ease infinite}
+@keyframes breath{50%{box-shadow:0 0 0 5px #80edcc1c,0 0 13px #60efcb75}}
+#talk .log{padding:4px 7px 4px 0;scrollbar-color:#355169 transparent}
+#talk .log small{display:flex;align-items:center;gap:9px;font:600 14px/1.6 var(--song);color:#f1d5a4;margin:0 0 7px 3px}
+#talk .log small::before{content:"";width:6px;height:6px;transform:rotate(45deg);border:1px solid #efca8e}
+#talk .log>div{margin-bottom:17px}
+#talk .log>div>div{max-width:89%;white-space:pre-line;line-height:1.85;border:1px solid var(--line);border-radius:4px 18px 18px;background:#192e46;padding:13px 18px}
+#talk .log .mine>div{border-radius:18px 4px 18px 18px;background:linear-gradient(120deg,#a5ebdc,#79d5cc);color:#0a2a34}
+#talk .log a{color:var(--jade);text-decoration:none;width:fit-content;margin-top:8px}
+#talk .answers .xpLinks{gap:6px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding-top:12px;border-top:1px solid var(--line)}
+#talk .answers .xpLinks button{font-size:12px;color:#acbfd3;border:none;border-radius:6px;padding:4px 7px;white-space:nowrap}
+#talk .answers .xpLinks [data-story]{margin-right:auto;color:var(--gold);background:#e3b26910}
+#talk .answers .xpLinks [data-story]::before{content:"▷ ";font-size:11px}
+#talk .answers .prompts{gap:7px;max-height:none;flex:none;align-items:center}
+#talk .prompts button{font-size:13px;line-height:1.55;color:#d2e5f6;background:#152a41;border:1px solid #85b2d742;border-radius:18px;padding:6px 11px}
+#talk .prompts .reroll{color:var(--gold);background:none;border-color:transparent;margin-left:auto}
+#talk .prompts button:hover{border-color:var(--jade);color:var(--jade)}
+#talk .composer{flex:none;border-radius:16px;background:#071524;border-color:#a2c1df47;padding:7px}
+#talk .composer:focus-within{border-color:#88dfce9c;box-shadow:0 0 0 3px #88dfce09}
+#talk .composer input{font-size:16px;padding:6px 10px}
+#talk .composer input::placeholder{color:#91a7bd;font-size:14px}
+#talk .composer button{background:linear-gradient(110deg,#ffeac1,#e9bf7f);padding:10px 21px;color:#172439}
+#talk .composer button:hover{filter:brightness(1.07)}
+#talk button{transition:background-color .18s,border-color .18s,color .18s}
+#talk button:focus-visible{outline:2px solid var(--jade);outline-offset:-2px}
+@media(max-width:880px),(max-height:670px){
+ #talk .answers{padding:13px;gap:9px}
+ #talk .portrait{padding:15px;gap:12px}
+ #talk .answers .prompts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4c657d transparent;padding-bottom:3px}
+ #talk .prompts button{white-space:nowrap;font-size:12px}
+ #talk .answers .xpLinks{padding-top:7px;gap:4px}
+ #talk .answers .xpLinks button{padding:4px}
+ #talk .log>div>div{font-size:14px;padding:9px 13px}
+}
+@media(max-width:740px){
+ #talk{max-height:98dvh;width:97vw;border-radius:18px}
+ #talk header{padding:10px 12px}
+ #talk header h2{font-size:16px;gap:6px;letter-spacing:.03em}
+ #talk header img{width:22px;height:22px}
+ #talk header .chat-tools{gap:6px}
+ #talk header .chat-tools .switchChat,#talk header .chat-tools .erase{font-size:12px;padding:4px 6px}
+ #talk .conversation{display:flex;height:calc(97dvh - 55px);flex-direction:column}
+ #talk .portrait{display:flex;flex:none;flex-direction:row;align-items:center;max-height:24dvh;min-height:0;padding:12px;gap:13px;justify-content:flex-start;border-right:none;border-bottom:1px solid var(--line)}
+ #talk .artWindow{flex:none;width:min(27vw,128px);height:min(29vw,128px);border-radius:11px}
+ #talk .portrait .enlarge span{right:3px;bottom:3px;width:22px;height:22px;font-size:14px}
+ #talk .noimg b{font-size:15px}
+ #talk .noimg::after{font-size:9px;bottom:4%}
+ #talk .caption-info{flex:1;max-height:calc(24dvh - 24px);overflow:auto;scrollbar-width:thin}
+ #talk #talk-title{font-size:17px;margin:2px 0;line-height:1.4}
+ #talk .idLine,#talk .idLine span{font-size:10px}
+ #talk .portrait p,#talk .portrait .quiet[data-museum]{font-size:12px;padding:0;line-height:1.4}
+ #talk .references{padding:0;margin:2px 0 0;gap:12px;font-size:11px;border:none}
+ #talk .caption-info>small{font-size:10px;margin:1px 0 0}
+ #talk .answers{padding:11px;gap:8px}
+ #talk .chatmode{padding-bottom:8px}
+ #talk .chatmode small{font-size:11px}
+ #talk .log>div{margin-bottom:12px}
+ #talk .log>div>div{max-width:96%}
+ #talk .answers .xpLinks button{font-size:11px}
+ #talk .composer{padding:5px}
+ #talk .composer button{padding:8px 14px}
+ #talk .composer input{padding-left:6px}
+}
+@media(max-width:360px){
+ #talk header h2 img{display:none}
+ #talk header .chat-tools{gap:3px}
+ #talk header{padding-inline:7px}
+}
+@media(max-height:540px){
+ #talk .chatmode{display:none}
+ #talk .conversation{height:calc(96dvh - 57px)}
+ #talk .answers{padding:8px;gap:5px}
+ #talk header{padding-block:6px}
+ #talk .portrait{padding:7px 10px}
+ #talk .answers .xpLinks{padding-top:3px}
+ #talk .artWindow{max-height:20dvh}
+}
+@media(max-height:420px){
+ #talk .portrait,#talk .answers .xpLinks{display:none}
+ #talk .conversation{display:flex}
+ #talk .answers{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #talk[open],#talk[open] *,body:not(.calm) #talk[open] .chatmode i,body:not(.calm) #talk[open] .conversation{animation:none!important;transition:none!important}
+}
+
+#talk .prompts>span{display:none}
+@media (min-width:741px) and (min-height:735px),(max-width:740px) and (min-height:705px){
+ #talk .fresh .log{flex:0 1 auto}
+ #talk .fresh .xpLinks{order:3;margin-top:auto}
+ #talk .fresh .composer{order:4}
+ #talk .answers.fresh .prompts{display:grid;grid-template-columns:1fr auto;grid-auto-rows:auto;align-content:start;overflow:auto;gap:9px;flex:0 1 auto;min-height:50px;max-height:none;counter-reset:questions}
+ #talk .fresh .prompts>span{display:block;color:#b0c6d9;font-size:13px;letter-spacing:.12em}
+ #talk .fresh .prompts .reroll{grid-column:2;grid-row:1;padding:2px 6px;font-size:12px}
+ #talk .fresh .prompts button:not(.reroll){grid-column:1/-1;display:flex;align-items:center;gap:14px;border-radius:12px;background:linear-gradient(115deg,#24405b82,#19324955);text-align:left;padding:12px 16px;font-size:14px;white-space:normal}
+ #talk .fresh .prompts button:not(.reroll)::before{counter-increment:questions;content:counter(questions,decimal-leading-zero);font:italic 17px Georgia,serif;color:var(--gold)}
+ #talk .fresh .prompts button:not(.reroll)::after{content:"↗";margin-left:auto;color:var(--jade)}
+ #talk .fresh .prompts button:not(.reroll):hover{background-color:#22465a}
+}
+@media(max-width:740px){
+ #talk .fresh .prompts button:not(.reroll){font-size:13px}
+}
+@media(max-width:740px) and (min-height:705px){
+ #talk .fresh .prompts button:not(.reroll){padding:9px 12px}
+ #talk .fresh .prompts{gap:6px}
+}
+
+
+#talk .answers.fresh{
+ background-image:linear-gradient(0deg,#0d1c30 0%,transparent 30%),url("data:image/svg+xml,%3Csvg width='720' height='150' viewBox='0 0 720 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpath id='w' d='M-20 80Q144 -10 341 70T760 22' fill='none' stroke='%2364d3cd' stroke-opacity='.09'/%3E%3C/defs%3E%3Cuse href='%23w'/%3E%3Cuse href='%23w' y='6'/%3E%3Cuse href='%23w' y='12'/%3E%3Cuse href='%23w' y='18'/%3E%3Cuse href='%23w' y='24'/%3E%3Cuse href='%23w' y='30'/%3E%3Cuse href='%23w' y='36'/%3E%3Cuse href='%23w' y='42'/%3E%3C/svg%3E"),radial-gradient(ellipse at 86% 0,#1b385346,transparent 70%);
+ background-repeat:no-repeat;background-position:center,center bottom 95px,center;background-size:auto,100% auto,auto
+}
+#talk .log .theirs small{max-width:100%}
+#talk .log .theirs small::before{flex:none}
+@media(max-width:740px){
+ #talk .log .theirs small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #talk .log .theirs small::before{display:inline-block;margin:0 8px 1px 3px}
+ #talk .answers .prompts{scroll-snap-type:x proximity}
+ #talk .prompts button{scroll-snap-align:start}
+}

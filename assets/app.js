@@ -447,88 +447,32 @@ function talk(cid){
  if(!chat){
   chat={messages:[],seen:new Set(),last:'',index:0};dialogues.set(cid,chat)
  }
- const lines=story.match(/[^。！？\n]+[。！？]?/g)||[]
- const ref=hostOf(c.故事来源),pieceLink=c.来源链接
- const voices=ref?(c.对话摘编||[]):[]
- const topics=[
- ['你在哪里出土的？',/出土|发现|挖到|出自|发掘|来自哪|哪儿找到|来历|流传|出身/,/出土|发掘|发现|征集|捐赠|采集|出自|购藏|传世/],
- ['你是做什么用的？',/用途|干嘛|何用|做什么|干什么|做啥|用来|用处|功能|怎么用|作用|象征|寓意/,/用作|用于|用途|盛酒|祭祀|礼器|酒器|兵器|象征|寓意|用具|使用|佩戴|盛放|供奉/],
- ['你有多大？',/尺寸|多大|多高|重量|多重|多长|多宽|直径|身高|多少斤/,/厘米|毫米|公分|千克|公斤|米高|通高|口径|重\d/],
- ['你是怎么做成的？',/工艺|制成|材料|制作|怎么做|材质|铸造|什么做的|怎么造|金属|质地/,/铸|烧制|釉|镶|嵌|工艺|雕|刻|塑|质地|制成|锤|鎏|绘制|材质/],
- ['身上的纹饰有什么特点？',/图案|样子|纹饰|形状|造型|长相|长什么|特点|外观|颜色|长得/,/纹|形|造型|姿|色|绘|装饰|图案|状|外观/],
- ['上面有铭文吗？',/铭文|刻.*字|文字|写.*什么|题字/,/铭文|题字|刻有|铸有|题记|款识|落款/]
- ]
- const place=()=>name(c[M])+' · '+m.馆址
- const era=()=>c.馆方标注的年代||c.统一年代分组
- const known=()=>verified?`我的档案等级为${c[G]}。`:'可以问问我的年代和收藏地。'
- const archive=()=>`我是${title}。${era()}${c[C]?'在这套资料里，我属于'+c[C]+'类。':''}`
- const readLine=()=>{
-  let n=lines.findIndex((x,i)=>i>=chat.index&&!chat.seen.has(x))
-  if(n===-1)n=lines.findIndex(x=>!chat.seen.has(x))
-  if(n<0)return [story?'这份故事已经讲完了。你还可以问我所在的博物馆，或看看同馆其他藏品。':'档案里没有可追溯的故事。'+known()+'你可以点开资料原页继续查证。',story?c.故事来源:pieceLink]
-  chat.seen.add(lines[n]);chat.index=n+1;return [lines[n],c.故事来源]
- }
- const reply=q=>{
-  const find=regex=>lines.filter(s=>regex.test(s))
-  const facts=[
-   [/尺寸|多大|多高|多长|多宽|直径|重量|多重/,'文物尺寸'],
-   [/材质|材料|什么做|什么制成/,'文物材质'],
-   [/何时出土|哪年出土|出土时间|什么时候出土/,'出土时间'],
-   [/出土地点|哪.*出土|出土.*哪|发现地点/,'出土地点'],
-   [/历史价值|文化价值|历史意义/,'历史文化价值']
-  ]
-  for(const [re,k] of facts)if(re.test(q)&&c[k]&&!/^(暂未查到|不详|未知|无$|未查到)/.test(c[k]))return [k+'：'+c[k],c.故事来源||pieceLink]
-  if(/价格|市值|值多少|卖多少|市价|门票|几点|开放时间|预约|值钱|价值多少/.test(q))return ['我的藏品档案里没有这项资料，暂时无法回答。',pieceLink]
-  let voice=voices.find(([key,words])=>key===q||words.split('|').some(word=>q.includes(word)))
-  if(voice){chat.nextVoice=(voices.indexOf(voice)+1)%voices.length;return [voice[2],c.故事来源]}
-  if(voices.length&&/^(接着|继续|再讲|还有呢|然后呢|后来呢|讲讲你的故事)/.test(q)){
-    let idx=chat.nextVoice||0;chat.nextVoice=(idx+1)%voices.length
-    return [voices[idx][2],c.故事来源]
+ const peers=samples(c[M]).filter(y=>y[B]!==cid).sort((a,b)=>Number(pics.has(b[B]))-Number(pics.has(a[B]))).map(y=>y[B])
+ const guide=window.relicReplies(c,m,p,peers,chat)
+ const pieceLink=c.来源链接||c.故事来源
+ function reply(q){
+  const mentioned=[...byCid.values()].filter(x=>x[K]?.length>=3&&q.includes(x[K])&&!title.includes(x[K]))
+  if(mentioned.length){
+   const longest=Math.max(...mentioned.map(x=>x[K].length))
+   const matches=mentioned.filter(x=>x[K].length===longest)
+   return [`你现在和“${title}”对话。要问“${matches[0][K]}”的资料，可以点下面的名字切换。`,'',matches.slice(0,4).map(x=>x[B])]
   }
-  if(/^(你好|嗨|您好|哈喽|hi|hello|在吗)[啊呀吗！!？?。.～~ ]*$/i.test(q))return ['你好！'+archive()+'想从哪里开始聊？',pieceLink]
-  if(/^(谢谢|再见|拜拜|感谢)/.test(q))return ['谢谢你来看我。下次还可以聊聊同馆的其他文物。']
-  if(/^(再说|继续|还有呢|然后呢|再讲|下一|后来呢|接着|那之后|还有什么|多说)/.test(q)&&q.length<12)return readLine()
-  if(/等级|几级|定级|珍贵吗|什么级|一级|二级|三级|荣誉|镇馆|国宝/.test(q))return [known()+(c.荣誉称号?'资料还提到「'+c.荣誉称号+'」，称号与文物等级分别记录。':''),c.文物等级证明链接||c.等级链接||pieceLink]
-  if(/同馆|朋友|伙伴|其他文物|别的文物|同伴/.test(q)){
-   let a=samples(c[M]).filter(y=>y[B]!==cid).sort((a,b)=>pics.has(b[B])-pics.has(a[B])).slice(0,3)
-   return [a.length?'同馆还有这几件，点名字就可以和它们聊聊。':'目前没有收录更多同馆藏品。','',a.map(y=>y[B])]
-  }
-  if(/来源|资料|依据|出处|原文|证据|参考|怎么知道/.test(q))return [`我的档案编号是 ${cid}。${c.来源标题?'记录来自《'+c.来源标题+'》。':''}${c.查阅日期?'查阅日期为 '+c.查阅日期+'。':''}`,pieceLink||c.故事来源]
-  if(/图片|照片|图源|拍摄/.test(q))return [p?`这张照片的署名是${p.署名||NA}。`:'我的实物照片—。',p?.来源]
-  if(/馆藏|哪个馆|收藏|博物馆|在哪[里儿]?[？?。呀呢吗]*$|现藏|参观|地址|去看你|怎么去|哪里看|在哪里保|在哪里展|哪里展出/.test(q)&&!/出土|发掘|发现/.test(q))return [place()+'档案归属不代表正在展出。',m.档案来源链接||m.官网||pieceLink]
-  if(/年代|朝代|时期|哪年|何时|时代|哪朝|多老|几岁|多少年|哪个朝|什么时候|多大年纪|年龄|诞生/.test(q)&&!/发掘|发现|出土/.test(q))return [era()+(lines[0]&&/西周|东周|西汉|东汉|新石器|春秋|北宋/.test(lines[0])?lines[0]:''),ref?c.故事来源:pieceLink]
-  if(/类别|类型|哪一类|哪类|什么类/.test(q))return [c[C]?`我被归入${c[C]}类。`:'类别—。',pieceLink]
-  if(/故事|经历|讲讲你|自我介绍|介绍一下你/.test(q))return readLine()
-  if(/是谁|叫什么|你是什[么麽]$|名字|你是啥/.test(q)&&!/为什么|由来/.test(q))return [archive(),pieceLink]
-  let result=[]
-  for(const [,match,extract]of topics)if(match.test(q)){result=find(extract);break}
-  if(!result.length){
-   const clean=q.replace(/请问|一下|什么|为什么|怎么|可以|知道|介绍|告诉我|你们|这个|多少|哪里|哪个|关于|时候|[你我的是有个啊吗呢呀？！。，\\s?]/g,' ')
-   const terms=clean.match(/[\u3400-\u9fff0-9]{2,}/g)||[]
-   const keys=terms.flatMap(w=>[w,...Array.from(w.slice(1),(_,i)=>w.slice(i,i+2))])
-   result=lines.filter(s=>keys.some(k=>s.includes(k)))
-  }
-  if(result.length){
-   let line=result.find(s=>!chat.seen.has(s))||result[0]
-   chat.seen.add(line)
-   return [line,c.故事来源]
-  }
-  return ['这个问题在我的现有资料里没有明确答案。可以换个问法，或问问我的年代、等级和收藏地。',pieceLink]
+  return guide.reply(q)
  }
  const back=d.querySelector('.upper-dialog-exit')
  d.dataset.cid=cid
- d.innerHTML=`<header><h2>与文物对话</h2><div class="chat-tools"><button class="switchChat" data-switch="all">换件文物</button><button type="button" class="erase">清空对话</button><button class="end" aria-label="关闭对话">×</button></div></header>
+ d.innerHTML=`<header><h2><img src="assets/emblem.svg" alt="">与文物对话</h2><div class="chat-tools"><button class="switchChat" data-switch="all">换件文物</button><button type="button" class="erase">清空对话</button><button class="end" aria-label="关闭对话">×</button></div></header>
  <div class="conversation">
- <aside class="portrait">${p?`<button class="enlarge" aria-label="放大实物图">${photo(c)}<span>⤢</span></button>`:photo(c)}
- <div class="caption-info">${verified?tag(c[G]):tag('未核定')} ${tag(c[C]||NA)}<h2 id="talk-title">${esc(title)}</h2><p>${esc(c.馆方标注的年代||c.统一年代分组)}</p><button class="quiet" data-refmid="${c[M]}" data-cid="${cid}">数据来源 ↗</button>
+ <aside class="portrait"><div class="artWindow">${p?`<button class="enlarge" aria-label="放大实物图">${photo(c)}<span>⤢</span></button>`:photo(c)}</div>
+ <div class="caption-info"><div class="idLine">精藏　/　${esc(cid)}<span>${esc(verified?c[G]:'未核定')}</span></div><h2 id="talk-title">${esc(title)}</h2><p>${esc(c.馆方标注的年代||c.统一年代分组)}　·　${esc(c[C])}</p>
  <button class="quiet" data-museum="${c[M]}">${esc(name(c[M]))} ↗</button>
+ <div class="references">${pieceLink?extLink(pieceLink,'馆藏资料 ↗'):''} ${verified&&c.文物等级证明链接?extLink(c.文物等级证明链接,'定级依据 ↗'):''}</div>
  ${p?`<small>图源　${extLink(p.来源,p.署名||'原页')} · 授权${esc(p.授权||'待核实')}</small>`:''}</div></aside>
- <div class="answers"><div class="chatmode"><i></i>馆藏档案问答 <small>离线 · 依据现有资料</small></div>
-
+ <div class="answers"><div class="chatmode"><i></i>档案问答 <small>依据本件文物的收录资料</small></div>
  <div class="log" aria-label="对话记录" role="log" aria-live="polite"></div>
- <div class="xpLinks"><button data-switch="same">同馆藏品</button><button data-switch="age">同代同类</button><button data-switch="type">全流域同类</button></div>
- <div class="prompts"></div>
- <form class="composer"><input maxlength="200" autocomplete="off" placeholder="问问我，想了解什么？" aria-label="输入问题"><button type="submit">发送 ↑</button></form></div></div>`
+ <div class="xpLinks">${story?'<button data-story>讲讲故事</button>':''}<button data-switch="same">同馆藏品</button><button data-switch="age">同代同类</button><button data-switch="type">全流域同类</button></div>
+ <div class="prompts" aria-label="推荐问题"></div>
+ <form class="composer"><input maxlength="200" autocomplete="off" placeholder="问问我，关于这件文物的事…" aria-label="输入问题"><button type="submit">发送 ↑</button></form></div></div>`
  if(back&&$('#upper-world').open)$('.chat-tools',d).prepend(back)
  const log=$('.log',d),input=$('.composer input',d),suggest=$('.prompts',d)
  function bubble(msg){
@@ -540,23 +484,26 @@ function talk(cid){
  }
  function add(text,user=false,url='',more=[]){const msg={text,user,url,more};chat.messages.push(msg);bubble(msg)}
  function prompts(){
-  const more=lines.some(x=>!chat.seen.has(x))
-  const extra=[['文物材质','你是什么材质？'],['文物尺寸','你的尺寸是多少？'],['出土地点','你在哪里出土？'],['历史文化价值','你有什么历史价值？']].filter(([k])=>c[k]&&!/^(暂未查到|不详|未知|无$|未查到)/.test(c[k])).map(x=>x[1])
-  const a=[...new Set([...extra,...voices.map(x=>x[0]),...(more?[chat.seen.size?'接着讲讲':'讲讲你的故事']:[]),...topics.filter(([q,_,r])=>lines.some(l=>r.test(l))).map(x=>x[0]),'你来自哪个年代？',...(verified?['你是几级文物？']:[]),'你收藏在哪里？','同馆还有谁？','资料来源是什么？'])].filter(q=>q!==chat.last)
-  const start=chat.batch||0
-  suggest.innerHTML=a.concat(a).slice(start,start+Math.min(3,a.length)).map(q=>`<button>${esc(q)}</button>`).join('')+(a.length>3?`<button class="reroll" data-next="${(start+3)%a.length}">换一组 ↻</button>`:'')
+  const fresh=chat.messages.length===1
+  $('.answers',d).classList.toggle('fresh',fresh)
+  const more=chat.topic==='story'&&chat.index<guide.storyLength
+  const narrator=$('[data-story]',d)
+  if(narrator){narrator.textContent=more?'接着讲讲':'讲讲故事';narrator.onclick=()=>ask(more?'接着讲讲':'讲讲你的故事')}
+  const a=guide.suggest.filter(q=>q!==chat.last&&q!=='讲讲你的故事')
+  const start=(chat.batch||0)%a.length
+  suggest.innerHTML=(fresh?'<span>从这里开始</span>':'')+a.concat(a).slice(start,start+Math.min(3,a.length)).map(q=>`<button>${esc(q)}</button>`).join('')+(a.length>3?`<button class="reroll" data-next="${(start+3)%a.length}">换一组 ↻</button>`:'')
   suggest.scrollLeft=0
  }
  function start(){
   log.replaceChildren()
-  if(!chat.messages.length)add('你好，我是'+title+'。'+(story||archive()+'可以问问我的年代和收藏地。'),false,pieceLink)
+  if(!chat.messages.length)add(guide.intro)
   else chat.messages.forEach(bubble)
   prompts();log.scrollTop=chat.messages.length>1?log.scrollHeight:0
  }
  let timer
  function ask(q){
   q=q.trim();if(!q||timer)return
-  input.value='';chat.last=q;chat.batch=0;add(q,true)
+  input.value='';chat.last=q;chat.batch=0;add(q,true);prompts()
   const wait=document.createElement('div');wait.className='typing';wait.innerHTML='<i></i><i></i><i></i>';log.append(wait);log.scrollTop=log.scrollHeight
   $('.composer button',d).disabled=true
   timer=setTimeout(()=>{
@@ -566,10 +513,10 @@ function talk(cid){
   },reducedMotion.matches?5:420)
  }
  $('.composer',d).onsubmit=e=>{e.preventDefault();ask(input.value);input.focus()}
- suggest.onclick=e=>{if(e.target.dataset.next){chat.batch=Number(e.target.dataset.next);prompts()}else if(e.target.matches('button'))ask(e.target.textContent)}
+ suggest.onclick=e=>{if(e.target.dataset.next!==undefined){chat.batch=Number(e.target.dataset.next);prompts()}else if(e.target.matches('button'))ask(e.target.textContent)}
  log.onclick=e=>{let id=e.target.dataset.peer;if(id&&!timer)talk(id)}
  $('.end',d).onclick=()=>d.close()
- $('.erase',d).onclick=()=>{if(!timer){chat.messages=[];chat.batch=0;chat.nextVoice=0;chat.index=0;chat.last='';chat.seen.clear();input.value='';start()}}
+ $('.erase',d).onclick=()=>{if(!timer){chat.messages=[];chat.batch=0;chat.topic='';chat.lastSource='';chat.index=0;chat.last='';chat.seen.clear();input.value='';start()}}
  d.onclose=()=>{clearTimeout(timer);if(timer&&chat.messages.at(-1)?.user)chat.messages.pop();timer=null}
  if(p)$('.enlarge',d).onclick=()=>{let canvas=$('#full-photo');canvas.innerHTML=photo(c)+'<button aria-label="收起图片">×</button>';canvas.onclick=()=>canvas.close();canvas.showModal()}
  d.dataset.pending=verified?'no':'yes';if(!d.open)d.showModal()
