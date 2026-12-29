@@ -95,7 +95,9 @@ function build(c,m,p,peers,chat){
  const link=c.故事来源||c.来源链接,gradeLink=c.文物等级证明链接||link
  const sentences=story.match(/[^。！？\n]+[。！？]?/g)||[]
  const pieces=story.split(/[。！？；\n]/).filter(Boolean)
- const archeo=excavation(c,story)
+ const history=c.来源经历
+ const catalogueOnly=c.资料口径==='名录档案'
+ const archeo=c.资料口径?{}:excavation(c,story)
  const dims=measure(valid(c.文物尺寸)?c.文物尺寸:story)
  const material=({B0002:'石',B0003:'铜质鎏金',B0004:'铜锡合金',B0005:'夹砂红陶'})[id]|| (valid(c.文物材质)?c.文物材质:({'青铜器':'青铜','彩陶':'彩陶','瓷器':'瓷','陶器':'陶','金器':'金','银器':'银','玉器':'玉'}[c['类别(馆方原文)']]||title.match(/青铜|青瓷|白瓷|彩陶|灰陶|红陶|黑陶|玛瑙|白玉|青玉|陶瓷/)?.[0]))
  const openings={
@@ -117,7 +119,7 @@ function build(c,m,p,peers,chat){
   place:archeo.place?'出土地点是'+archeo.place+'。':'',time:archeo.when?'出土或发掘时间为'+archeo.when+'。':'',
   category:cat?'档案将我归在“'+cat+'”类。':'',grade:c.珍贵等级?'我的登记等级是'+c.珍贵等级+'。':'我的档案中没有核定等级的记录。',honor:c.荣誉称号?'档案记录的称号或保护信息为“'+c.荣誉称号+'”。':'',
   size:valid(c.文物尺寸)&&new RegExp(units+'|开本|开、').test(c.文物尺寸)?clean(c.文物尺寸)+'。':Object.entries(dims).filter(([k])=>k!=='重量').map(x=>x[1]).join('，'),
-  material:material?'档案记载的材质为'+clean(material)+'。':'',
+  material:material&&!catalogueOnly?'档案记载的材质为'+clean(material)+'。':'',
   value:valid(c.历史文化价值)?clean(c.历史文化价值)+'。':first(/重要依据|反映了|重要实物|提供了|见证了|体现了|研究.{2,16}的重要/),
   use:({B0131:'我是酒杯。',B0220:'经专家考证，我是墓主人生前饮酒用的白玉杯。',B0297:'这件内彩陶钵用于日常盛放食物。'})[id]||first(/用来|用于|用作|用途是|盛酒|盛水|饮酒|祭祀的礼器|专供|是.{1,12}的(容器|工具|用具|乐器)/),
   design:first(/饰有|绘有|图案|纹样|纹饰|刻有|装饰|彩绘出|内壁描绘|外壁|造型|作.{1,8}状|呈.{1,8}形/),
@@ -125,12 +127,13 @@ function build(c,m,p,peers,chat){
   meaning:first(/象征|寓意|寄托|意指/),inscription:first(/铭文|题字|刻有.{0,15}字|刻写|铸有.{0,12}字|题记|款识|落款|可辨.{0,15}字/),
   maker:first(/由.{2,12}(制作|创作|绘制|铸造)|是.{2,20}的(代表作|成名作|作品)|作者是/),
   source:'档案编号 '+id+'。'+(c.来源标题?'资料来自《'+c.来源标题+'》。':'')+(c.查阅日期?'查阅日期为 '+c.查阅日期+'。':''),
-  photo:p?'照片署名为'+(p.署名||'未注明')+'。授权状态为'+(p.授权||'待核实')+'。':'这件文物暂时没有可展示的实物照片。'
+  photo:p?(p.路径?'图源署名为':'可以在来源页查看图片或图版。来源为')+(p.署名||'未注明')+'。'+(p.图注?p.图注+'。':'')+'授权状态为'+(p.授权||'待核实')+'。':'这件文物的图片和图源仍待补充。'
  }
  const labels={address:'馆址',category:'类别',time:'出土时间',place:'出土地点',discoverer:'发现者',maker:'制作者',size:'尺寸',material:'材质',value:'历史价值',use:'具体用途',design:'外观与纹饰',craft:'制作工艺',meaning:'图案的寓意',inscription:'铭文信息',honor:'荣誉称号',age:'确切年岁',owner:'原主人',excavate:'出土经过',storage:'入藏时间',color:'颜色',origin:'制作地点',exhibit:'当前展出情况',price:'市场价格',reason:'具体原因',count:'确切数量',museumTime:'参观与预约信息',naming:'名称由来'}
  function missing(k){return '现有档案没有明确记载'+(labels[k]||k)+'。'}
  const respond=(text,url=link,ids=[])=>[text,url,ids]
  const suggest=special.map(x=>x[2])
+ if(history)suggest.push('你有怎样的流传经历？')
  for(const [k,t] of [['place','你在哪里出土？'],['material','你是什么材质？'],['size','你的尺寸是多少？'],['time','你是哪年出土的？'],['value','你有什么历史价值？'],['inscription','有哪些铭文？'],['use','你是做什么用的？'],['design','外观有什么特点？'],['era','你来自哪个年代？'],['museum','你收藏在哪里？'],['grade','你是几级文物？']])if(fact[k]&&(k!=='grade'||c.珍贵等级))suggest.push(t)
  if(story)suggest.push('讲讲你的故事')
  if(peers.length)suggest.push('同馆还有谁？')
@@ -146,7 +149,19 @@ function build(c,m,p,peers,chat){
   if(/为什么.*(跳舞|手拉手|穿裙|画.*舞)/.test(q)&&id==='B0001')return result('档案记载了舞者的装束和动作，没有说明他们为何起舞，也没有交代画这幅图的用意。')
   if(/为什么.*(成为|选).{0,6}旅游/.test(q)&&id==='B0046')return result('档案只记载了我在1983年被确定为中国旅游标志，没有说明具体评选理由。')
   if(/(你|它)?是国宝吗|是不是国宝|算国宝吗/.test(q)&&/国宝级/.test(story))return result('收录的介绍称我为“国宝级文物”。'+fact.grade)
-  if(/^(资料|出处|来源|依据|证据|参考|原文|(?:你)?怎么知道(的|呢|的呢)?$|从哪知道|有链接|靠谱吗|真的假的|信息来源|数据来源|给我出处)/.test(q)&&!/出土|照片|图片|等级/.test(q))return respond(chat.lastSource===gradeLink&&gradeLink!==link?'刚才的等级信息来自这件文物的等级证明。':fact.source,chat.lastSource||link)
+  if(/^(资料|出处|来源|依据|证据|参考|原文|(?:你)?怎么知道(的|呢|的呢)?$|从哪知道|有链接|靠谱吗|真的假的|信息来源|数据来源|给我出处)/.test(q)&&!/出土|照片|图片|图源|等级|流传|入藏/.test(q)){
+   const text=chat.topic==='history'&&chat.lastSource===history?.依据?'刚才的流传经历见这条资料。':chat.lastSource===gradeLink&&gradeLink!==link?'刚才的等级信息来自这件文物的等级证明。':fact.source
+   return respond(text,chat.lastSource||link)
+  }
+  const asksHistory=/流传|传承|递藏|原藏|旧藏|怎么.{0,6}(发现|出现在|进馆)|怎么来到|入藏|征集|捐赠|捐献|被谁收藏过|来自哪里/.test(q)
+  const asksExcavation=/出土|发掘|何处发现|在哪.{0,5}发现/.test(q)
+  const historyFollowup=chat.topic==='history'&&/^(那|那么|后来|具体)?(在哪|哪里|谁|什么时候|何时|哪年|后来的事)(呢|吗)?$/.test(q)
+  if((history||c.资料口径)&&!/照片|图片|图源/.test(q)&&(asksHistory||asksExcavation||historyFollowup)){
+   chat.topic='history'
+   if(!history)return result('现有档案没有明确记载这件文物的出土或入藏经过。'+fact.museum)
+   if(asksExcavation&&!history.类型.includes('出土'))return result('现有档案没有明确记载考古出土时间或地点。已记录的经历为'+history.类型+'。'+history.说明,history.依据)
+   return result(history.说明,history.依据)
+  }
   if(/同馆|伙伴|其他文物|别的文物|同伴|朋友/.test(q)&&!/同馆.{0,3}吗/.test(q))return result(peers.length?'还可以和同馆的这些文物聊聊。':'目前没有收录其他同馆对话文物。','',peers.slice(0,3))
   if(/^(继续|接着|再讲|然后|后来|还有|再说|下一段|讲下去|多说|能再讲|接下来)(讲讲|讲|一点|一些|呢|吗|吧|说说|说|下去|什么|你的故事|故事|讲下去|多一点)*$/.test(q)){
    if(chat.topic==='story'){
@@ -240,10 +255,9 @@ function build(c,m,p,peers,chat){
    if(k==='inscription'&&id==='B0167')return special[0][1]
    return fact[k]||missing(k)
   })
-  return result([...new Set(answers)].join('\n'),asks.length===1&&asks[0]==='grade'?gradeLink:asks[0]==='photo'?p?.来源:link)
+  return result([...new Set(answers)].join('\n'),asks.length===1&&asks[0]==='grade'?gradeLink:asks[0]==='photo'?p?.来源||'':link)
  }
  return {reply,storyLength:sentences.length,suggest:[...new Set(suggest)],intro:openings[id]||(title.length>18?'我的年代是'+era+'，现由'+museum+'收藏。':archive)+'你想先了解哪一方面？'}
 }
 root.relicReplies=build
 })(globalThis)
-

@@ -69,6 +69,7 @@ body:not(.calm) .dual .lead,body:not(.calm) #choose[open],body:not(.calm) #talk[
 #choose .browseFilters .field{white-space:nowrap;flex:0 0 auto;flex-wrap:nowrap;align-items:center}
 #choose #chatImage{width:16px;height:16px;min-width:16px;margin:0;padding:0;accent-color:#6dd2ba}
 #choose .browseFilters input[type=search]{min-width:min(220px,100%);padding:8px 13px}
+#choose .browseFilters select{padding:8px 12px;border:1px solid #49657c;border-radius:8px;background:#112337;color:#e6eff8}
 #choose .browseFilters{gap:13px}
 #choose .pick .chatTile{min-width:0}
 .dual .pan:has(.wideChart){scrollbar-width:auto}
