@@ -27,6 +27,23 @@
     const source=inside('.upper-source')
     const Scene=window.UpperRiverScene
     const finish=68
+    const route=document.createElement('div')
+    route.className='voyage-route'
+    route.setAttribute('role','group')
+    route.setAttribute('aria-label','选择河段')
+    const panorama=document.createElement('button')
+    panorama.type='button'
+    panorama.className='voyage-panorama'
+    panorama.textContent='纯享夜景'
+    panorama.setAttribute('aria-pressed','false')
+    panorama.addEventListener('click',()=>{
+      const clean=view.classList.toggle('voyage-clean')
+      panorama.setAttribute('aria-pressed',String(clean))
+      panorama.textContent=clean?'显示馆藏':'纯享夜景'
+      gallery.open=false
+    })
+    exit.before(panorama)
+    view.append(route)
     const held=new Set()
     const directions=new Set(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'])
     const preferred=matchMedia('(prefers-reduced-motion: reduce)')
@@ -47,12 +64,12 @@
     const setStatus=message=>{if(status.textContent!==message)status.textContent=message}
     const focusCanvas=()=>canvas.focus({preventScroll:true})
     const faceAhead=z=>Math.atan2(Scene.channelX(z+5)-Scene.channelX(z),5)
-    function setCamera(z,now=0){
+    function setCamera(z){
       const heading=faceAhead(z)
       camera.yaw+=heading-camera.heading
       camera.heading=heading
       camera.x=Scene.channelX(z);camera.z=z
-      camera.y=Scene.boatY+(reduced?0:Math.sin(now/650)*.023)
+      camera.y=Scene.boatY+(reduced?0:.016*Math.sin(session.time*1.43)+.004*Math.sin(session.time*.85))
     }
     function openLabel(){
       if(!session || label.hidden===false)return
@@ -100,6 +117,35 @@
       const progress='已查看 '+session.found.size+'/'+session.finds.length+' 件'
       setStatus(progress+(session.finished?' · 已抵达终点':' · 点击发光文物查看'))
     }
+    function makeRoute(){
+      route.replaceChildren()
+      const stops=[]
+      for(const find of session.finds){
+        if(stops.some(stop=>stop.segment===find.piece.segment))continue
+        const segment=find.piece.segment
+        const button=document.createElement('button')
+        button.type='button'
+        button.textContent=segment
+        button.title='前往'+segment
+        button.addEventListener('click',()=>{
+          if(!session||session.phase!=='sail'||session.paused)return
+          gallery.open=false
+          stopBoat()
+          const z=reduced||!session.scene3d?find.z:Math.max(0,find.z-6.5)
+          setCamera(z)
+          camera.yaw=faceAhead(z)
+          camera.pitch=-.085
+          session.finished=false
+          controls.textContent=session.hint
+          updateTask()
+          showRoute()
+          if(!reduced)view.animate([{opacity:.53},{opacity:1}],{duration:280})
+        })
+        route.append(button)
+        stops.push({button,segment,z:find.z})
+      }
+      session.stops=stops
+    }
     function shuffle(list){
       const result=[...list]
       for(let i=result.length-1;i>0;i--){
@@ -134,6 +180,9 @@
         const row=button.cloneNode(true)
         row.className='voyage-item'
         row.hidden=false
+        const segmentLabel=document.createElement('small')
+        segmentLabel.textContent=piece.segment
+        row.querySelector('span').prepend(segmentLabel)
         const gleam=document.createElement('i')
         gleam.setAttribute('aria-hidden','true')
         button.append(gleam)
@@ -214,6 +263,14 @@
       const stepped=reduced||!session.scene3d
       const target=nextStop()
       const width=view.clientWidth,height=view.clientHeight
+      const clean=view.classList.contains('voyage-clean')
+      const active=session.stops.filter(x=>camera.z >= x.z-(stepped?.1:6.51)).pop()||session.stops[0]
+      if(active!==session.current){
+        session.current=active
+        session.stops.forEach(stop=>stop.button.setAttribute('aria-pressed',String(stop===active)))
+      }
+      if(route.hidden!==hidden)route.hidden=hidden
+      if(panorama.hidden!==(hidden||stepped))panorama.hidden=hidden||stepped
       const occupied=[]
       if(!stepped&&!hidden){
         const lamp=renderer.projectLamp(camera)
@@ -224,15 +281,17 @@
         const button=find.button
         const visited=session.found.has(find.piece.id)
         const visible=stepped ? Math.abs(distance)<.1 : Math.abs(distance)<=23
-        if(hidden||!visible||gallery.open){
-          button.hidden=true
+        if(hidden||!visible||gallery.open||clean){
+          if(!button.hidden)button.hidden=true
           continue
         }
         const x=Scene.channelX(find.z)+find.offset*Math.min(1,width/height*1.4)
         const pos=stepped?[.5,.43]:renderer.project(camera,x,.24,find.z)
         const size=stepped?68:Scene.clamp(83-1.82*Math.abs(distance),44,width<600?55:76)
-        button.hidden=!pos||pos[0]*width<size*.67||(1-pos[0])*width<size*.67||pos[1]<.2||pos[1]>.77
-        if(button.hidden)continue
+        if(!pos||pos[0]*width<size*.67||(1-pos[0])*width<size*.67||pos[1]<.2||pos[1]>.77){
+          if(!button.hidden)button.hidden=true
+          continue
+        }
         const left=pos[0]*width
         let top=pos[1]*height
         // Keep neighbouring treasures individually clickable around a bend.
@@ -243,62 +302,78 @@
             top=Math.min(top,other.top-Math.sqrt(spacing*spacing-dx*dx))
           }
         }
-        button.hidden=top<Math.min(height*.19,95)+size/2
+        const obscured=top<Math.min(height*.19,95)+size/2
+        if(button.hidden!==obscured)button.hidden=obscured
         if(button.hidden)continue
         occupied.push({left,top,size})
         occupied.sort((a,b)=>b.top-a.top)
-        button.style.left=left+'px'
-        button.style.top=top+'px'
-        button.style.setProperty('--size',size+'px')
+        const tx=left.toFixed(1),ty=top.toFixed(1)
+        if(find.tx!==tx||find.ty!==ty){
+          button.style.translate=tx+'px '+ty+'px'
+          find.tx=tx;find.ty=ty
+        }
+        const extent=Math.round(size)
+        if(find.extent!==extent){button.style.setProperty('--size',extent+'px');find.extent=extent}
         button.classList.toggle('upper-drop-near',stepped)
         button.classList.toggle('upper-drop-visited',visited)
       }
-      waypoint.hidden=hidden||session.finished
+      if(waypoint.hidden!==(hidden||session.finished))waypoint.hidden=hidden||session.finished
       if(hidden)return
       if(session.finished){
-        bearing.textContent='点击「沿途文物」回看本次馆藏'
+        const message=clean?'选择河段再次启航':'点击「沿途文物」回看本次馆藏'
+        if(bearing.textContent!==message)bearing.textContent=message
         return
       }
       const moving=session.sailTo!==null||session.speed>.05
       const name=moving?'停船':camera.z<1?'启航':!target?'驶向终点':stepped?'下一站':'继续航行'
       if(waypoint.textContent!==name)waypoint.textContent=name
-      waypoint.classList.add('upper-offscreen')
-      const guidance=target?'下一件文物 · '+Math.ceil(target.z-camera.z)+' 米':'终点 · '+Math.ceil(finish-camera.z)+' 米'
+      const guidance=target&&!clean?'下一件文物 · '+Math.ceil(target.z-camera.z)+' 米':'距终点 · '+Math.ceil(finish-camera.z)+' 米'
       if(bearing.textContent!==guidance)bearing.textContent=guidance
     }
-    function move(now,dt){
-      if(!session.scene3d)return
+    function move(dt){
+      if(!session.scene3d||reduced)return
       const brake=held.has('s')||held.has('arrowdown')
       const throttle=held.has('w')||held.has('arrowup')
       const turn=(held.has('d')||held.has('arrowright')?1:0)-(held.has('a')||held.has('arrowleft')?1:0)
-      camera.yaw+=turn*dt*1.3
+      session.turn+=(turn*1.3-session.turn)*(1-Math.exp(-dt*12))
+      camera.yaw+=session.turn*dt
       if(brake)session.sailTo=null
       const destination=session.sailTo
       const difference=destination===null?0:destination-camera.z
-      const desired=brake?0:throttle?3.8:destination!==null?Math.min(2.1,1.3+Math.abs(difference)):0
-      session.speed+=(desired-session.speed)*Math.min(1,dt*(brake?8:3.5))
+      const desired=brake?0:throttle?3.8:destination!==null?Math.min(2.1,Math.sqrt(2.8*Math.abs(difference))):0
+      session.speed+=(desired-session.speed)*(1-Math.exp(-dt*(brake?8:2.8)))
       const step=session.speed*dt
       const arrived=destination!==null&&Math.abs(difference)<=Math.abs(step)+.06
       const z=arrived?destination:Scene.clamp(camera.z+step,0,finish)
       if(arrived){session.sailTo=null;session.speed=0}
       camera.speed=Math.min(1,Math.abs(session.speed)/4)
-      setCamera(z,now)
+      setCamera(z)
     }
     function frame(now){
       if(!session || !modal.open)return
-      const dt=session.last&&!document.hidden?Math.min(1,(now-session.last)/1000):0
+      if(session.paused||document.hidden){
+        session.last=0
+        raf=requestAnimationFrame(frame)
+        return
+      }
+      // 暂停时冻结船、波纹与灯影。丢帧后限制单帧位移，避免镜头瞬移。
+      const delta=session.last?Math.max(0,(now-session.last)/1000):0
+      const dt=Math.min(.1,delta)
+      session.time+=dt
       session.last=now
       if(session.phase==='arrive'){
-        const f=Scene.clamp((now-session.start)/session.duration,0,1)
-        const p=1-Math.pow(1-f,3)
-        camera.y=Scene.boatY+(1-p)*22
+        session.arrival+=Math.min(.25,delta)
+        const f=Scene.clamp(session.arrival/2.25,0,1)
+        const p=1-(1-f)**4*(1+4*f)
+        setCamera(0)
+        camera.y+=(1-p)*22
         camera.pitch=-.085-(1-p)*1.02
         if(f===1){session.phase='sail';transition.hidden=true;updateTask()}
       }else if(!session.paused&&!session.finished&&!gallery.open){
         let remaining=dt
         while(remaining>0){
           const step=Math.min(remaining,.05)
-          move(now,step)
+          move(step)
           remaining-=step
         }
         if(camera.z>=finish-.1){
@@ -309,7 +384,7 @@
         }
       }
       if(session.scene3d&&!session.paused&&!document.hidden){
-        renderer.frame(camera,reduced?0:now/1000,session.solved||session.found.size===session.finds.length,session.found.size)
+        renderer.frame(camera,reduced?0:session.time,session.solved||session.found.size===session.finds.length,session.found.size)
       }
       showRoute()
       raf=requestAnimationFrame(frame)
@@ -324,18 +399,23 @@
       }
       session={
         phase:reduced||!renderer?'sail':'arrive',scene3d:!!renderer,paused:false,
-        start:performance.now(),duration:2250,last:0,sailTo:null,speed:0,solved:false,finished:false,
+        time:0,arrival:0,last:0,sailTo:null,speed:0,turn:0,solved:false,finished:false,
         finds:createFinds(),found:new Set(),
         scrollX:window.scrollX,scrollY:window.scrollY
       }
       camera={x:0,y:0,z:0,yaw:faceAhead(0),heading:faceAhead(0),pitch:-.085,speed:0}
       setCamera(0)
+      makeRoute()
+      view.classList.remove('voyage-clean')
+      panorama.textContent='纯享夜景'
+      panorama.setAttribute('aria-pressed','false')
+      waypoint.classList.add('upper-offscreen')
       view.classList.toggle('upper-fallback',!renderer)
       view.classList.toggle('still-treasures',reduced)
       label.hidden=true
       waypoint.hidden=true
       bearing.textContent=''
-      controls.textContent=renderer
+      controls.textContent=session.hint=reduced?'逐站浏览 · 点照片对话':renderer
         ? (matchMedia('(pointer: coarse)').matches?'滑动看两岸 · 点照片对话':'W 加速 · S 减速 · 拖动看两岸')
         : '简化画面 · 点击照片查看藏品'
       if(session.phase==='arrive')setStatus('沿月白河线，登上黄河上的小船。')
@@ -388,6 +468,7 @@
     modal.addEventListener('cancel',e=>{
       e.preventDefault()
       if(!label.hidden){closeLabel();return}
+      if(gallery.open){gallery.open=false;focusCanvas();return}
       leave()
     })
     window.addEventListener('keydown',e=>{

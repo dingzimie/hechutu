@@ -1,290 +1,4207 @@
 [
-  {"藏品唯一编号":"B0003","路径":"photos/B0003.webp","署名":"北京日报客户端／腾讯新闻","来源":"https://news.qq.com/rain/a/20260623A05BWP00","授权":"待核实"},
-  {"藏品唯一编号":"B0007","路径":"photos/B0007.webp","署名":"四川省文物局转载川观新闻","来源":"https://wwj.sc.gov.cn/scwwj/mtgz/2023/3/23/9c7d624a917a40718509e9c7dadd9f26.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0018","路径":"photos/B0018.webp","署名":"成都方志","来源":"https://m.thepaper.cn/newsDetail_forward_33156027","授权":"待核实"},
-  {"藏品唯一编号":"B0022","路径":"photos/B0022.webp","署名":"成都方志","来源":"https://m.thepaper.cn/newsDetail_forward_33156027","授权":"待核实"},
-  {"藏品唯一编号":"B0025","路径":"photos/B0025.webp","署名":"成都方志","来源":"https://www.thepaper.cn/newsDetail_forward_34489883","授权":"待核实"},
-  {"藏品唯一编号":"B0026","路径":"photos/B0026.webp","署名":"成都方志","来源":"https://m.thepaper.cn/newsDetail_forward_33156027","授权":"待核实"},
-  {"藏品唯一编号":"B0027","路径":"photos/B0027.webp","署名":"腾讯新闻转载四川博物院馆藏资料","来源":"https://news.qq.com/rain/a/20260511A05QOU00","授权":"待核实"},
-  {"藏品唯一编号":"B0028","路径":"photos/B0028.webp","署名":"成都博物馆","来源":"https://www.cdmuseum.com/xianqin/201909/991.html","授权":"待核实"},
-  {"藏品唯一编号":"B0030","路径":"photos/B0030.webp","署名":"成都博物馆官网","来源":"https://cdmuseum.com/bixuan/202304/3152.html","授权":"待核实"},
-  {"藏品唯一编号":"B0031","路径":"photos/B0031.webp","署名":"宝鸡市文物局","来源":"https://wwj.baoji.gov.cn/zzzb/wbwy/202504/t20250407_1136602.html","授权":"待核实"},
-  {"藏品唯一编号":"B0032","路径":"photos/B0032.webp","署名":"央视网央博","来源":"https://yangbo.cctv.cn/2023/11/15/ARTIY73MXR3G9ZnVXnQb0lMV231115.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0036","路径":"photos/B0036.webp","署名":"甘孜州民族博物馆馆藏报道／腾讯新闻","来源":"https://news.qq.com/rain/a/20200321A0MJ6X00","授权":"待核实"},
-  {"藏品唯一编号":"B0046","路径":"photos/B0046.webp","署名":"新华社记者王毓国摄，甘肃文旅版面发布","来源":"https://www.gswbj.gov.cn/a/2024/01/04/19571.html","授权":"待核实"},
-  {"藏品唯一编号":"B0047","路径":"photos/B0047.webp","署名":"甘肃省博物馆资料，中国甘肃网发布","来源":"https://www.gscn.com.cn/culture/system/2026/01/04/013438092.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0057","路径":"photos/B0057.webp","署名":"天水市博物馆官网","来源":"http://tssbwg.com.cn/","授权":"待核实"},
-  {"藏品唯一编号":"B0058","路径":"photos/B0058.webp","署名":"新甘肃·天水市融媒体中心","来源":"https://xgs.newgscloud.com/pages/2024/03/25/99feccfa261b458fb6db6c38d9bab4c5.html","授权":"待核实"},
-  {"藏品唯一编号":"B0070","路径":"photos/B0070.webp","署名":"甘肃经济日报／人民日报客户端","来源":"https://www.peopleapp.com/rmharticle/30019675764","授权":"待核实"},
-  {"藏品唯一编号":"B0071","路径":"photos/B0071.webp","署名":"中国甘肃网馆藏文物图注","来源":"https://gansu.gscn.com.cn/system/2016/05/03/011362678.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0074","路径":"photos/B0074.webp","署名":"甘肃日报／甘肃省文物局","来源":"https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html","授权":"待核实"},
-  {"藏品唯一编号":"B0352","路径":"photos/B0076.webp","署名":"甘肃日报／甘肃省文物局网站","来源":"https://www.gswbj.gov.cn/a/2020/04/09/4672.html","授权":"待核实"},
-  {"藏品唯一编号":"B0079","路径":"photos/B0079.webp","署名":"人民日报客户端宁夏频道","来源":"https://www.peopleapp.com/column/30044908141-500005409175","授权":"待核实"},
-  {"藏品唯一编号":"B0082","路径":"photos/B0082.webp","署名":"宁夏博物馆供图，《人民日报海外版》刊发","来源":"https://paper.people.com.cn/rmrbhwb/pad/content/202507/01/content_30083646.html","授权":"待核实"},
-  {"藏品唯一编号":"B0084","路径":"photos/B0084.webp","署名":"经济观察报展厅实拍","来源":"https://www.eeo.com.cn/2025/0625/734408.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0102","路径":"photos/B0102.webp","署名":"内蒙古博物院供图／央视网转载","来源":"https://news.cctv.cn/2025/12/16/ARTI9WyzlJIvdWjoJCOH9tOm251216.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0108","路径":"photos/B0108.webp","署名":"草原全媒《北疆文化·馆长荐宝》","来源":"https://m.northnews.cn/p/2301486.html","授权":"待核实"},
-  {"藏品唯一编号":"B0125","路径":"photos/B0125.webp","署名":"雅道陶瓷青花专题","来源":"https://www.yadao8.com/qinghua/4029.html","授权":"待核实"},
-  {"藏品唯一编号":"B0126","路径":"photos/B0126.webp","署名":"内蒙古新闻网包头馆藏报道","来源":"https://jswm.nmgnews.com.cn/system/2024/07/02/030014958.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0132","路径":"photos/B0132.webp","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/9975.html","授权":"待核实"},
-  {"藏品唯一编号":"B0147","路径":"photos/B0147.webp","署名":"新华社记者李一博摄","来源":"https://www.news.cn/photo/20240909/1a4c3126e55f4a3699793b0672095370/c.html","授权":"待核实"},
-  {"藏品唯一编号":"B0151","路径":"photos/B0151.webp","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2579&c=View&m=home","授权":"待核实"},
-  {"藏品唯一编号":"B0157","路径":"photos/B0157.webp","署名":"人民网白雪摄／央广网","来源":"https://news.cnr.cn/native/gd/20210808/t20210808_525556304.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0160","路径":"photos/B0160.webp","署名":"延安革命纪念地管理局","来源":"http://yagmjnd.gov.cn/wwzy/wwjs/1557553313254236162.html","授权":"待核实"},
-  {"藏品唯一编号":"B0167","路径":"photos/B0167.webp","署名":"济宁博物馆转载山西古代文明展览资料","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=6443","授权":"待核实"},
-  {"藏品唯一编号":"B0168","路径":"photos/B0168.webp","署名":"Underbar dk／Wikimedia Commons／CC BY-SA 4.0","来源":"https://commons.wikimedia.org/wiki/File:Shanxi_Museum_-_dragon-shaped_gong.jpg","授权":"待核实"},
-  {"藏品唯一编号":"B0169","路径":"photos/B0169.webp","署名":"济宁博物馆转载山西古代文明展览资料","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=6443","授权":"待核实"},
-  {"藏品唯一编号":"B0174","路径":"photos/B0174.webp","署名":"山西文博展览报道／腾讯新闻","来源":"https://news.qq.com/rain/a/20240613A053DX00","授权":"待核实"},
-  {"藏品唯一编号":"B0177","路径":"photos/B0177.webp","署名":"iMuseum 展览资料","来源":"https://art.icity.ly/museums/l4h13l5","授权":"待核实"},
-  {"藏品唯一编号":"B0190","路径":"photos/B0190.webp","署名":"大同日报社与大同市博物馆联合发布","来源":"https://www.thepaper.cn/newsDetail_forward_8553425","授权":"待核实"},
-  {"藏品唯一编号":"B0191","路径":"photos/B0191.webp","署名":"大同市博物馆供图／光明日报","来源":"https://epaper.gmw.cn/gmrb/html/content/202609/06/content_24122.html","授权":"待核实"},
-  {"藏品唯一编号":"B0202","路径":"photos/B0202.webp","署名":"河南博物院官网","来源":"https://www.chnmus.net/ch/collection/treasure/details.html?id=508163196212274341","授权":"待核实"},
-  {"藏品唯一编号":"B0203","路径":"photos/B0203.webp","署名":"河南博物院官网首页藏品图","来源":"https://www.chnmus.net/ch/index.html","授权":"待核实"},
-  {"藏品唯一编号":"B0204","路径":"photos/B0204.webp","署名":"河南博物院官网","来源":"https://www.chnmus.net/ch/collection/treasure/details.html?id=508162565626657246","授权":"待核实"},
-  {"藏品唯一编号":"B0205","路径":"photos/B0205.webp","署名":"河南博物院官网","来源":"https://www.chnmus.net/ch/collection/treasure/details.html?id=508168229516397923","授权":"待核实"},
-  {"藏品唯一编号":"B0207","路径":"photos/B0207.webp","署名":"河南博物院官网首页藏品图","来源":"https://www.chnmus.net/ch/index.html","授权":"待核实"},
-  {"藏品唯一编号":"B0208","路径":"photos/B0208.webp","署名":"河南博物院官网","来源":"https://www.chnmus.net/ch/collection/treasure/details.html?id=508161635059344379","授权":"待核实"},
-  {"藏品唯一编号":"B0210","路径":"photos/B0210.webp","署名":"郑州博物馆","来源":"https://www.hnzzmuseum.com/html/web/wenwu/guancangjingpin/zhenguanzhibao/1869929028783067137.html","授权":"待核实"},
-  {"藏品唯一编号":"B0213","路径":"photos/B0213.webp","署名":"郑州博物馆官网","来源":"https://www.hnzzmuseum.com/","授权":"待核实"},
-  {"藏品唯一编号":"B0214","路径":"photos/B0214.webp","署名":"郑州博物馆官网","来源":"https://www.hnzzmuseum.com/","授权":"待核实"},
-  {"藏品唯一编号":"B0217","路径":"photos/B0217.webp","署名":"郑州博物馆官网","来源":"https://www.hnzzmuseum.com/","授权":"待核实"},
-  {"藏品唯一编号":"B0218","路径":"photos/B0218.webp","署名":"郑州市文物局转载《郑州日报》","来源":"https://wwj.zhengzhou.gov.cn/tpxw/9598374.jhtml","授权":"待核实"},
-  {"藏品唯一编号":"B0223","路径":"photos/B0223.webp","署名":"洛阳博物馆","来源":"https://www.lymuseum.cn/shike/96.html","授权":"待核实"},
-  {"藏品唯一编号":"B0227","路径":"photos/B0227.webp","署名":"国际在线转载《大河报》","来源":"https://hn.cri.cn/20190327/49ce6550-72e9-2cac-7e17-571fd700232b.html","授权":"待核实"},
-  {"藏品唯一编号":"B0228","路径":"photos/B0228.webp","署名":"国际在线转载《大河报》","来源":"https://hn.cri.cn/20190327/49ce6550-72e9-2cac-7e17-571fd700232b.html","授权":"待核实"},
-  {"藏品唯一编号":"B0230","路径":"photos/B0230.webp","署名":"山东省书画学会专题","来源":"https://shxh.cn/Ho_d_gci_48_id_1548.html","授权":"待核实"},
-  {"藏品唯一编号":"B0232","路径":"photos/B0232.webp","署名":"上观新闻原文图注","来源":"https://www.shobserver.cn/wx/detail.do?id=1113526","授权":"待核实"},
-  {"藏品唯一编号":"B0233","路径":"photos/B0233.webp","署名":"山东省书画学会专题","来源":"https://shxh.cn/Ho_d_gci_48_id_1548.html","授权":"待核实"},
-  {"藏品唯一编号":"B0238","路径":"photos/B0238.webp","署名":"山东博物馆资料，新浪山东发布","来源":"https://sd.sina.com.cn/edu/2022-03-04/detail-imcwiwss4214197.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0240","路径":"photos/B0240.webp","署名":"《人民日报海外版》济南馆藏报道","来源":"https://paper.people.com.cn/hwbwap/html/2023-06/20/content_25999343.htm","授权":"待核实"},
-  {"藏品唯一编号":"B0243","路径":"photos/B0243.webp","署名":"《人民日报海外版》济南馆藏报道","来源":"https://paper.people.com.cn/hwbwap/html/2023-06/20/content_25999343.htm","授权":"待核实"},
-  {"藏品唯一编号":"B0244","路径":"photos/B0244.webp","署名":"人民日报海外版／央视网转载","来源":"https://news.cctv.com/2023/06/20/ARTIQWOESacr929MxEn8wIEZ230620.shtml","授权":"待核实"},
-  {"藏品唯一编号":"B0247","路径":"photos/B0247.webp","署名":"孔子博物馆官网","来源":"https://www.kzbwg.cn/news/my/768.html","授权":"待核实"},
-  {"藏品唯一编号":"B0259","路径":"photos/B0259.webp","署名":"菏泽市博物馆官网","来源":"http://www.hzsmuseum.com/collection/show-10365.html","授权":"待核实"},
-  {"藏品唯一编号":"B0001","路径":"photos/B0001.webp","署名":"中新网（新浪转载）","来源":"https://k.sina.com.cn/article_1784473157_6a5ce64501902noy9.html","图片链接":"https://k.sinaimg.cn/n/sinakd20230101s/697/w900h597/20230101/2929-a9688282a2f29c7357a4d75058822ebf.jpg/w700d1q75cms.jpg?by=cms_fixed_width","授权":"未核实"},
-  {"藏品唯一编号":"B0004","路径":"photos/B0004.webp","署名":"新华网","来源":"https://www.xinhuanet.com/2022-05/18/c_1128660289.htm","图片链接":"https://www.xinhuanet.com/2022-05/18/1128660289_16528370982521n.png","授权":"未核实"},
-  {"藏品唯一编号":"B0019","路径":"photos/B0019.webp","署名":"澎湃新闻","来源":"https://www.thepaper.cn/newsdetail_forward_33156027","图片链接":"https://imgpai.thepaper.cn/pph/newpai/image/20260511/d8a05b58-b3ac-4555-b3f7-c88a2a9f9c07.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0020","路径":"photos/B0020.webp","署名":"澎湃新闻","来源":"https://www.thepaper.cn/newsdetail_forward_33156027","图片链接":"https://imgpai.thepaper.cn/pph/newpai/image/20260511/5bc1a459-c40f-466c-9360-004bf7c5198c.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0021","路径":"photos/B0021.webp","署名":"澎湃新闻","来源":"https://www.thepaper.cn/newsdetail_forward_33156027","图片链接":"https://imgpai.thepaper.cn/pph/newpai/image/20260511/867e38df-65bc-4112-b6f1-c6a5500c784b.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0037","路径":"photos/B0037.webp","署名":"甘孜日报","来源":"http://paper.kbcmw.com/pc/202603/25/content_96910.html","图片链接":"http://paper.kbcmw.com/pc/202603/25/8627775b-9e0f-42a8-a347-da70ad96a2c7.jpg.1","授权":"未核实"},
-  {"藏品唯一编号":"B0041","路径":"photos/B0041.webp","署名":"川观新闻","来源":"https://cbgc.scol.com.cn/news/8114283","图片链接":"https://cbgccdn.thecover.cn/@/catchimages/20261104/1793787411339032828.jpg-cgwapimg.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0107","路径":"photos/B0107.webp","署名":"呼和浩特博物馆","来源":"http://hhhtbwg.cn/shjy/info/383.html","图片链接":"http://hhhtbwg.cn/upload/EditorGF/6375062052581788166520422.png","授权":"未核实"},
-  {"藏品唯一编号":"B0110","路径":"photos/B0110.webp","署名":"呼和浩特博物馆","来源":"http://hhhtbwg.cn/clzl/info/344.html","图片链接":"http://hhhtbwg.cn/Upload/20210127/big_202101270958131695.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0111","路径":"photos/B0111.webp","署名":"呼和浩特博物馆","来源":"http://hhhtbwg.cn/clzl/info/14959.html","图片链接":"http://hhhtbwg.cn/Upload/EditorGF/202401121743253141585.png","授权":"未核实"},
-  {"藏品唯一编号":"B0118","路径":"photos/B0118.webp","署名":"内蒙古自治区人民政府网站","来源":"https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202511/t20251125_2822593.html","图片链接":"https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202511/W020251125356730605609_ORIGIN.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0134","路径":"photos/B0134.webp","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/510.html","图片链接":"https://www.sxhm.com/Uploads/Picture/2026/06/04/s6a20e279684ac.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0136","路径":"photos/B0136.webp","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/508.html","图片链接":"https://www.sxhm.com/Uploads/Picture/2021/11/10/s618bcebe45d34.png","授权":"未核实"},
-  {"藏品唯一编号":"B0155","路径":"photos/B0155.webp","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2529&c=View&m=home","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200825/2-200R5115110R3.png","授权":"未核实"},
-  {"藏品唯一编号":"B0158","路径":"photos/B0158.webp","署名":"延安革命纪念地管理局","来源":"http://yagmjnd.gov.cn/wwzy/wwjs/1557553319629578242.html","图片链接":"http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023199335139.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0159","路径":"photos/B0159.webp","署名":"延安革命纪念地管理局","来源":"http://yagmjnd.gov.cn/wwzy/wwjs/1557553316492238849.html","图片链接":"http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023199079532.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0161","路径":"photos/B0161.webp","署名":"延安革命纪念地管理局","来源":"http://yagmjnd.gov.cn/wwzy/wwjs/1557553310137868289.html","图片链接":"http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023198800746.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0163","路径":"photos/B0163.webp","署名":"渭南新闻网","来源":"https://www.wnnews.cn/2026/0106/211762.html","图片链接":"https://image.wnnews.cn/20260106/20260106100413944-41-9351c.png","授权":"未核实"},
-  {"藏品唯一编号":"B0170","路径":"photos/B0170.webp","署名":"人民日报（人民网刊载）","来源":"https://cpc.people.com.cn/n/2013/0216/c83083-20492570.html","图片链接":"http://paper.people.com.cn/rmrb/res/1/20130216/1360954316031_1.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0172","路径":"photos/B0172.webp","署名":"山西省文物局","来源":"https://wwj.shanxi.gov.cn/gzdt/szdt/202303/t20230327_8229401.shtml","图片链接":"https://wwj.shanxi.gov.cn/gzdt/szdt/202303/W020230327379357501506.jpeg","授权":"未核实"},
-  {"藏品唯一编号":"B0173","路径":"photos/B0173.webp","署名":"山西省文物局","来源":"https://wwj.shanxi.gov.cn/gzdt/szdt/202303/t20230327_8229401.shtml","图片链接":"https://wwj.shanxi.gov.cn/gzdt/szdt/202303/W020230327379357576623.png","授权":"未核实"},
-  {"藏品唯一编号":"B0178","路径":"photos/B0178.webp","署名":"宝鸡市文物局","来源":"https://wwj.baoji.gov.cn/col1892/col17273/202502/t20250218_1119641.html","图片链接":"https://wwj.baoji.gov.cn/col1892/col17273/202502/W020250218411606419027.png","授权":"未核实"},
-  {"藏品唯一编号":"B0220","路径":"photos/B0220.webp","署名":"河南省文物局","来源":"https://wwj.henan.gov.cn/2022/10-27/2629414.html","图片链接":"https://img.henan.gov.cn/e532ef32336ea9dceb429ac9c32e6324?p=0","授权":"未核实"},
-  {"藏品唯一编号":"B0242","路径":"photos/B0242.webp","署名":"济南宣传网","来源":"http://www.jnxc.gov.cn/show-78-7676-1.html","图片链接":"http://www.jnxc.gov.cn/uploadfile/2025/0522/20250522042555476.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0252","路径":"photos/B0252.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5648","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210301/1614561369247018636.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0253","路径":"photos/B0253.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5966","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210525/1621905094310087917.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0254","路径":"photos/B0254.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=7434","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20240624/1719192541986087043.png","授权":"未核实"},
-  {"藏品唯一编号":"B0255","路径":"photos/B0255.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=6195","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210726/1627261758422050273.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0256","路径":"photos/B0256.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5441","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210104/1609730845106081470.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0257","路径":"photos/B0257.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=7291","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20231031/1698717285504066254.png","授权":"未核实"},
-  {"藏品唯一编号":"B0453","路径":"photos/B0453.webp","署名":"澎湃新闻/腾讯新闻","来源":"https://news.qq.com/rain/a/20251027A01VIJ00","图片链接":"https://images.shobserver.com/img/2025/10/27/l_CB20251027085813617098.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0433","路径":"photos/B0433.webp","署名":"澎湃新闻/腾讯新闻","来源":"https://news.qq.com/rain/a/20251027A01VIJ00","图片链接":"https://images.shobserver.com/img/2025/10/27/l_CB20251027090658936069.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0395","路径":"photos/B0395.webp","署名":"开封网/开封市博物馆","来源":"https://www.kf.cn/c/2024-05-17/885586.shtml","图片链接":"https://www.kf.cn/upload/resources/image/2024/05/17/533571_700x4096.jpeg","授权":"未核实"},
-  {"藏品唯一编号":"B0463","路径":"photos/B0463.webp","署名":"洛阳博物馆/成都博物馆提供","来源":"https://www.lymuseum.cn/lbmoment/1637.html","图片链接":"https://www.lymuseum.cn/uploadfile/article/81/1_1612944513_583391.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0373","路径":"photos/B0373.webp","署名":"洛阳博物馆/成都博物馆提供","来源":"https://www.lymuseum.cn/lbmoment/1637.html","图片链接":"https://www.lymuseum.cn/uploadfile/article/81/1_1612944235_6007334.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0466","路径":"photos/B0466.webp","署名":"中国网记者郑伟","来源":"https://www.gswbj.gov.cn/a/2023/08/08/18071.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20230808/1691462961421099.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0401","路径":"photos/B0401.webp","署名":"秦始皇帝陵博物院","来源":"https://www.bmy.com.cn/news/news/425.html","图片链接":"https://www.bmy.com.cn/Uploads/Picture/2023/05/06/s64561926c868c.png","授权":"未核实"},
-  {"藏品唯一编号":"B0467","路径":"photos/B0467.webp","署名":"秦始皇帝陵博物院","来源":"https://bmy.com.cn/news/news/417.html","图片链接":"https://bmy.com.cn/Uploads/Picture/2023/05/06/s6456127ea0719.png","授权":"未核实"},
-  {"藏品唯一编号":"B0328","路径":"photos/B0328.webp","署名":"探元/西夏陵博物馆","来源":"https://tanyuan.qq.com/relic/wechat/379796678015713280_%E8%A5%BF%E5%A4%8F%E5%BD%A9%E7%BB%98%E6%B3%A5%E5%A1%91%E7%BD%97%E6%B1%89%E5%83%8F.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2025-07-04/1ba97c96-9118-46d0-8199-5f453f1a3368.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0365","路径":"photos/B0365.webp","署名":"孔子博物馆","来源":"https://www.kzbwg.cn/diancang/zhenpin/zmyd/1062.html","图片链接":"https://www.kzbwg.cn/d/file/uploads/allimg/200522/2-2005221422345V.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0408","路径":"photos/B0408.webp","署名":"探元/韩城市博物馆","来源":"https://tanyuan.qq.com/relic/wechat/300385945348210688_%E8%A5%BF%E5%91%A8%E5%8F%94%E5%85%83%E7%88%B6%E7%9B%A8.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/6d249904-e5f4-42c4-9132-0d5436ecf3f4.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0358","路径":"photos/B0358.webp","署名":"探元/韩城市博物馆","来源":"https://tanyuan.qq.com/relic/wechat/300385318282985472_%E6%B1%89%E5%BA%84%E5%9B%AD%E9%99%B6%E6%9C%9B%E6%A5%BC.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/a2111b8c-f5eb-4572-931a-1b7dec57fba0.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0445","路径":"photos/B0445.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=7508","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20241028/1730096464932007408.png","授权":"未核实"},
-  {"藏品唯一编号":"B0465","路径":"photos/B0465.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5886","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210506/1620262777746030404.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0426","路径":"photos/B0426.webp","署名":"菏泽市博物馆","来源":"http://www.hzsmuseum.com/collection.html","图片链接":"http://www.hzsmuseum.com/upload/202111/16/202111161552437069.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0327","路径":"photos/B0327.webp","署名":"菏泽市博物馆","来源":"http://www.hzsmuseum.com/collection/0-0-0-2.html","图片链接":"http://www.hzsmuseum.com/upload/202111/16/202111161707129218.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0353","路径":"photos/B0353.webp","署名":"菏泽市博物馆","来源":"http://www.hzsmuseum.com/collection/0-0-0-2.html","图片链接":"http://www.hzsmuseum.com/upload/202111/16/202111161659277923.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0379","路径":"photos/B0379.webp","署名":"菏泽市博物馆","来源":"http://www.hzsmuseum.com/collection/0-0-0-2.html","图片链接":"http://www.hzsmuseum.com/upload/202111/16/202111161710381870.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0337","路径":"photos/B0337.webp","署名":"山西省文物局/大同市博物馆","来源":"https://wwj.shanxi.gov.cn/gzdt/sxxx/202212/t20221222_7656648.shtml","图片链接":"https://wwj.shanxi.gov.cn/gzdt/sxxx/202212/W020221222453110674421.png","授权":"未核实"},
-  {"藏品唯一编号":"B0444","路径":"photos/B0444.webp","署名":"探元/济南市博物馆","来源":"https://tanyuan.qq.com/relic/wechat/225493217628389377_%E5%85%83%E4%BB%A3%E7%9B%9B%E6%87%8B%E7%A7%8B%E6%BA%AA%E5%9E%82%E9%92%93%E5%9B%BE%E8%BD%B4.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2024-03-12/a514f84e-dd2c-4719-9e2e-42d74b9ec3f9.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0359","路径":"photos/B0359.webp","署名":"黄河博物馆","来源":"http://www.yellowrivermuseum.com/mtscp/mzhww/201707/11/89410014356.html","图片链接":"http://www.yellowrivermuseum.com/files/headimg/2d68b812-7451-41ba-9cca-0fe04680a911.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0333","路径":"photos/B0333.webp","署名":"黄河博物馆","来源":"http://www.yellowrivermuseum.com/mtscp/mzhww/201707/11/89410014361.html","图片链接":"http://www.yellowrivermuseum.com/files/headimg/W020180504532689976558.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0375","路径":"photos/B0375.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=3549","图片链接":"http://www.jiningmuseum.com/upload/2020/7/27/92b2d3fa-e7d0-4799-bc0c-f84de9b2cb9d.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0312","路径":"photos/B0312.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/256.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690271889102596.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0455","路径":"photos/B0455.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/236.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230724/1690190623820325.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0323","路径":"photos/B0323.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=6708","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20220106/1641461433171045406.png","授权":"未核实"},
-  {"藏品唯一编号":"B0362","路径":"photos/B0362.webp","署名":"固原博物馆","来源":"https://nxgybwg.com/list/cul/1663088288218148866/306","图片链接":"https://nxgybwg.com/attach/2018/12-10/small071a1b7cc208f2125e30a8cdebe59c841544449062.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0381","路径":"photos/B0381.webp","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=189","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200713/2-200G3163IU00.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0383","路径":"photos/B0383.webp","署名":"西部网/陕西历史博物馆","来源":"https://qidian.sxtvs.com/timing/share/content/10514539","图片链接":"https://assets.qidian.sxtvs.com/data/img/2024/06/27/4YlJ9tacOYrhjx17If1F605629.png","授权":"未核实"},
-  {"藏品唯一编号":"B0410","路径":"photos/B0410.webp","署名":"临汾日报/临汾市博物馆","来源":"https://finance.sina.com.cn/wm/2026-06-15/doc-inicpewh9847284.shtml","图片链接":"https://n.sinaimg.cn/spider20260615/667/w395h272/20260615/5e9a-e74f2fa0cdf53cb6aaed0ae792edee10.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0422","路径":"photos/B0422.webp","署名":"齐鲁壹点/济南市博物馆","来源":"https://www.ql1d.com/general/26142257.html","图片链接":"https://video.qiluyidian.net/17482646677378239_web.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0425","路径":"photos/B0425.webp","署名":"秦始皇帝陵博物院","来源":"https://bmy.com.cn/news/news/420.html","图片链接":"https://bmy.com.cn/Uploads/Picture/2023/05/06/s64561792b66bc.png","授权":"未核实"},
-  {"藏品唯一编号":"B0446","路径":"photos/B0446.webp","署名":"甘肃省文物局/甘肃省博物馆","来源":"https://www.gswbj.gov.cn/a/2021/04/29/8848.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20210429/1619660141537790.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0487","路径":"photos/B0487.webp","署名":"秦始皇帝陵博物院","来源":"https://bmy.com.cn/news/news/383.html","图片链接":"https://bmy.com.cn/Uploads/Picture/2023/05/06/s6455d3a6625ed.png","授权":"未核实"},
-  {"藏品唯一编号":"B0489","路径":"photos/B0489.webp","署名":"西安碑林博物馆","来源":"https://beilin-museum.com/index.php?m=home&c=View&a=index&aid=2590","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20210903/2-210Z30942134M.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0493","路径":"photos/B0493.webp","署名":"固原博物馆","来源":"https://nxgybwg.com/list/cul/1663088288218148866/265","图片链接":"https://nxgybwg.com/attach/2018/11-22/small6da7f406aead619b52c5733b63e34a981544448802.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0389","路径":"photos/B0389.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn/?gcjinping/254.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690271504847141.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0435","路径":"photos/B0435.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/568.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230814/1691996833875032.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0311","路径":"photos/B0311.webp","署名":"山西日报/山西新闻网","来源":"https://news.sxrb.com/GB/315075/10343481.html","图片链接":"https://news.sxrb.com/NMediaFile/2025/0627/MAIN202506270553356035367807814.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0326","路径":"photos/B0326.webp","署名":"甘肃省文物局/红军长征胜利纪念馆","来源":"https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20200409/1586398663409193.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0332","路径":"photos/B0332.webp","署名":"探元数字文物库/韩城市博物馆","来源":"https://tanyuan.qq.com/relic/wechat/300381890899083264_%E6%B1%89%E9%87%89%E9%99%B6%E4%BB%93.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/e15564c7-692b-4213-a747-fc793435bd32.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0338","路径":"photos/B0338.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn/?gcjinping/255.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690271746311298.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0354","路径":"photos/B0354.webp","署名":"新华社/银川西夏陵区管理处","来源":"https://www.news.cn/ci/20260216/2ee44b433e66416aa07ec110b23dc334/c.html","图片链接":"https://www.news.cn/ci/20260216/2ee44b433e66416aa07ec110b23dc334/202602162ee44b433e66416aa07ec110b23dc334_XxjdzbC000066_20260215_CBMFN0A001.png","授权":"未核实"},
-  {"藏品唯一编号":"B0402","路径":"photos/B0402.webp","署名":"甘肃省文物局/红军长征胜利纪念馆","来源":"https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20200409/1586398606405128.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0405","路径":"photos/B0405.webp","署名":"西安碑林博物馆","来源":"https://beilin-museum.com/index.php?m=home&c=View&a=index&aid=3379","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20220428/2-22042P9462U23.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0413","路径":"photos/B0413.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/252.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690270710111128.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0417","路径":"photos/B0417.webp","署名":"甘肃省文物局/庆城县博物馆","来源":"https://www.gswbj.gov.cn/a/2024/06/28/20966.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20240628/1719534830995383.png","授权":"未核实"},
-  {"藏品唯一编号":"B0430","路径":"photos/B0430.webp","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/detail/417.html","图片链接":"https://www.sxhm.com/Uploads/Picture/2021/11/10/s618b9811f090d.png","授权":"未核实"},
-  {"藏品唯一编号":"B0341","路径":"photos/B0341.webp","署名":"山东博物馆","来源":"https://www.sdmuseum.com/art/2024/11/13/art_353162_961.html","图片链接":"https://www.sdmuseum.com/picture/0/a2d8b4aa96bc40d0a704f02ef719fa4c.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0360","路径":"photos/B0360.webp","署名":"临夏州博物馆","来源":"https://www.lxzbwg.cn/Article/Content?ItemID=38c3d617-448a-4a95-a4fb-644b15b6d23c","图片链接":"https://www.lxzbwg.cn/Images/Upload/Image/20240102/6383978553817816104221846.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0385","路径":"photos/B0385.webp","署名":"临夏州博物馆","来源":"https://www.lxzbwg.cn/Article/Content?ItemID=a022fbca-b659-4912-b255-afb3c6031d7e","图片链接":"https://www.lxzbwg.cn/Images/Upload/Image/20240106/6384015190650815695442721.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0391","路径":"photos/B0391.webp","署名":"山东博物馆","来源":"https://www.sdmuseum.com/art/2024/11/12/art_353162_950.html","图片链接":"https://www.sdmuseum.com/picture/0/97032db53ff24a4488362d91570a238a.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0415","路径":"photos/B0415.webp","署名":"山东博物馆","来源":"https://www.sdmuseum.com/art/2024/11/12/art_353162_949.html","图片链接":"https://www.sdmuseum.com/picture/0/e200e7414ab24203b865e8f9a97c390e.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0452","路径":"photos/B0452.webp","署名":"临夏州博物馆","来源":"https://www.lxzbwg.cn/Article/Content?ItemID=9376ae30-f774-432a-9a19-5251bea18e38","图片链接":"https://www.lxzbwg.cn/Images/Upload/Image/20240102/6383978777545121842157657.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0456","路径":"photos/B0456.webp","署名":"宁夏博物馆","来源":"https://www.nxbwg.com/engine2/d/26983584/5772983/0/4782190","图片链接":"https://p.ananas.chaoxing.com/star3/origin/0e164a152de42bb2bccf8adbbe93654a.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0472","路径":"photos/B0472.webp","署名":"临夏州博物馆","来源":"https://www.lxzbwg.cn/Article/Content?ItemID=7a2e2325-7a8e-46e5-b30d-e4bea1550b8c","图片链接":"https://www.lxzbwg.cn/Images/Upload/Image/20240106/6384015055549441395067192.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0500","路径":"photos/B0500.webp","署名":"延安革命纪念馆/印记·革命文物","来源":"https://www.hsjycc.com/c/2021/0517/2062770.shtml","图片链接":"https://www.hsjycc.com/upload/resources/image/2021/05/17/474676.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0459","路径":"photos/B0459.webp","署名":"甘肃省文物局","来源":"https://www.gswbj.gov.cn/a/2024/06/28/20966.html","图片链接":"https://www.gswbj.gov.cn/uploadfile/20240628/1719534841328630.png","授权":"未核实"},
-  {"藏品唯一编号":"B0403","路径":"photos/B0403.webp","署名":"探元数字文物库/菏泽市博物馆","来源":"https://tanyuan.qq.com/relic/wechat/287464201230745600_%E5%85%83%E9%BE%99%E6%B3%89%E7%AA%91%E9%9D%92%E9%87%89%E5%A6%82%E6%84%8F%E4%BA%91%E6%8A%8A%E6%9D%AF.html","图片链接":"https://static.tanyuan.qq.com/public/assets/cover/2024-10-28/396de2a5-2e5c-411e-b3ea-8e462a24127a.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0475","路径":"photos/B0475.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/229.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230724/1690189833208192.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0364","路径":"photos/B0364.webp","署名":"天水市博物馆","来源":"http://tssbwg.com.cn?gcjinping/257.html","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690271952767196.png","授权":"未核实"},
-  {"藏品唯一编号":"B0394","路径":"photos/B0394.webp","署名":"延安革命纪念馆","来源":"http://www.yagmjnd.gov.cn/wwzy/wwjs/1557553289808076802.html","图片链接":"http://www.yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023197792522.jpg","授权":"未核实"},
-  {"藏品唯一编号":"B0367","路径":"photos/B0367.webp","署名":"山东省委宣传部/山东博物馆","来源":"https://www.sdxc.gov.cn/sy/xcdt/202110/t20211011_9268864.htm","图片链接":"https://region-shandong-resource.xuexi.cn/image/1006/upload/202110/5e73606dacba4d1e8729da113a1320cf.png","授权":"未核实"},
-  {"藏品唯一编号":"B0411","路径":"photos/B0411.webp","署名":"河南博物院/固原博物馆","来源":"https://www.chnmus.net/clzl/2012-12/19/content_131291.htm","图片链接":"https://www.chnmus.net/images/attachement/jpg/site2/20121219/00248121d8eb123bbaa314.JPG","授权":"未核实"},
-  {"藏品唯一编号":"B0460","路径":"photos/B0460.webp","署名":"西部网/延安革命纪念馆","来源":"https://toutiao.cnwest.com/data/sxtt/share/news/2021/05/01/content_1564691.html","图片链接":"http://img.cnwest.com/a/10001/202105/01/9a725c6ac3a64cc60eaea05014b02667.jpeg","授权":"未核实"},
-  {"藏品唯一编号":"B0388","路径":"photos/B0388.webp","署名":"山西大同大学/大同市博物馆","来源":"http://lswhyc.sxdtdx.edu.cn/news-show-456.html","图片链接":"http://lswhyc.sxdtdx.edu.cn/uploadfile/95/Attachment/73e2af2f3d.png","授权":"未核实"},
-  {"藏品唯一编号":"B0033","路径":"photos/B0033.jpg","署名":"新华社 · 新华网","来源":"https://www.xinhuanet.com/photo/2021-03/31/c_1127279352_12.htm","授权":"未核实"},
-  {"藏品唯一编号":"B0103","路径":"photos/B0103.jpg","署名":"新华网 · 新浪转载","来源":"https://k.sina.cn/article_2810373291_a782e4ab02001osla.html","授权":"未核实"},
-  {"藏品唯一编号":"B0062","路径":"photos/B0062-pic.png","署名":"中国甘肃网 · 彩陶王图版，临夏州博物馆展出复刻件","来源":"https://gansu.gscn.com.cn/system/2023/05/08/012954914.shtml","图片链接":"http://www.gscn.com.cn/pic/003/015/511/00301551197_f4d167aa.png","授权":"待核实","图注":"彩陶王图版，临夏州博物馆展出复刻件","页面标题":"奏响千年文明璀璨乐章——写在“文明汇聚·光耀河州——史前文化临夏论坛”开幕之际_临夏_中国甘肃网"},
-  {"藏品唯一编号":"B0063","路径":"photos/B0063-pic.png","署名":"临夏州文广旅游局 · 盆底星斗纹与内壁水波纹","来源":"https://wglj.linxia.gov.cn/wlj/xwdt/zdgz/WWBH/art/2026/art_b7f1120919104608a88c6080a6de4c16.html","图片链接":"https://wglj.linxia.gov.cn/cms_files/filemanager/1325419229/picture/202611/5491340315234c86be02f94e1929d6c0.png","授权":"待核实","图注":"盆底星斗纹与内壁水波纹","页面标题":"触摸河州文脉　读懂临夏文物"},
-  {"藏品唯一编号":"B0064","路径":"photos/B0064-pic.png","署名":"中国甘肃网 · 林家遗址出土铜刀","来源":"https://gansu.gscn.com.cn/system/2023/05/08/012954914.shtml","图片链接":"http://www.gscn.com.cn/pic/003/015/511/00301551199_43bdc299.png","授权":"待核实","图注":"林家遗址出土铜刀","页面标题":"奏响千年文明璀璨乐章——写在“文明汇聚·光耀河州——史前文化临夏论坛”开幕之际_临夏_中国甘肃网"},
-  {"藏品唯一编号":"B0068","路径":"photos/B0068-pic.jpg","署名":"甘肃馆藏精品 · 穆泰墓出土，兽面","来源":"https://www.sohu.com/a/488624849_121106869","图片链接":"https://p3.itc.cn/q_70/images03/20210908/7c4eb9f595b94f17b47d4d95f6ab8328.jpeg","授权":"待核实","图注":"穆泰墓出土，兽面","页面标题":"甘肃馆藏精品丨彩绘镇墓兽_庆城县"},
-  {"藏品唯一编号":"B0069","路径":"photos/B0069-pic.jpg","署名":"新浪收藏·甘肃庆阳的博物馆馆藏文物撷珍 · 三孔玉刀图版","来源":"https://collection.sina.com.cn/jczs/20130828/1656125386.shtml","图片链接":"http://collection.sinaimg.cn/jczs/20130828/U5566P1081T2D125386F6DT20130828165614.jpg","授权":"待核实","图注":"三孔玉刀图版","页面标题":"甘肃庆阳的博物馆馆藏文物撷珍_鉴藏知识_新浪收藏_新浪网"},
-  {"藏品唯一编号":"B0094","路径":"photos/B0094-pic.jpg","署名":"吾乡大藏·固原 · 一对武士俑中的一尊","来源":"https://gyxww.net/content/20251027/131334.html","图片链接":"https://images.shobserver.com/img/2025/10/17/l_CB20251017182747399026.jpg","授权":"待核实","图注":"一对武士俑中的一尊","页面标题":"吾乡大藏·固原丨金银壶，玻璃杯，萧关如铁月如水 - 吾乡大藏·固原丨金银壶，玻璃杯，萧关如铁月如水 - 固原新闻网"},
-  {"藏品唯一编号":"B0112","路径":"photos/B0112-pic.jpg","署名":"新华网·内蒙古日报 · 图注尺寸130×136厘米","来源":"https://nmg.news.cn//20250924/be5bbebf67f6468eb2523b9339f1c459/c.html","图片链接":"https://nmg.news.cn/20250924/be5bbebf67f6468eb2523b9339f1c459/20250924be5bbebf67f6468eb2523b9339f1c459_202509245278f15046c8493096b94cf4d4868b2a.jpg","授权":"待核实","图注":"图注尺寸130×136厘米","页面标题":"精彩的“无字史书”- 新华网内蒙古频道"},
-  {"藏品唯一编号":"B0120","路径":"photos/B0120-pic.jpg","署名":"鄂尔多斯市文化和旅游局 · 1982年出土","来源":"https://wlj.ordos.gov.cn/zyml_138809/whyc/202507/t20250717_1790162.html","图片链接":"https://wlj.ordos.gov.cn/zyml_138809/whyc/202507/W020260725629425068689.jpg","授权":"待核实","图注":"1982年出土","页面标题":"【北疆文化之文物鉴赏】西夏褐釉剔花莲花口瓷瓶_鄂尔多斯市文化和旅游局"},
-  {"藏品唯一编号":"B0123","路径":"photos/B0123-pic.png","署名":"鄂尔多斯市博物院参展报道 · 镶贝壳金冠饰，又称匈奴金凤冠","来源":"https://tech.ifeng.com/c/8PzmJfQe8d2","图片链接":"https://x0.ifengimg.com/res/2023/3357B464EE949E3653160A91D858E351859B9B56_size426_w600_h945.png","授权":"待核实","图注":"镶贝壳金冠饰，又称匈奴金凤冠","页面标题":"鄂尔多斯市博物院参与“博物馆文创新品推广周”活动，29款文创产品亮相抖音电商_凤凰网"},
-  {"藏品唯一编号":"B0127","路径":"photos/B0127-pic.jpg","署名":"内蒙古自治区人民政府 · 直径17.57厘米","来源":"https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202407/t20240729_2548303.html","图片链接":"https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202407/W020240729584885499374_ORIGIN.jpg","授权":"待核实","图注":"直径17.57厘米","页面标题":"【北疆文化·文物说】西汉瓦当韵味浓_\n        内蒙古自治区人民政府"},
-  {"藏品唯一编号":"B0176","路径":"photos/B0176-pic.png","署名":"山西博物院公众号·新浪转载 · 彩绘蟠龙盘","来源":"https://finance.sina.com.cn/jjxw/2024-07-05/doc-incazvwp7631465.shtml","图片链接":"https://n.sinaimg.cn/sinakd20240705s/265/w640h425/20240705/8c17-5deacce07608507f21e40e0aaed87c65.png","授权":"待核实","图注":"彩绘蟠龙盘","页面标题":"深度解读来了！带你认识中考题里的山西博物院藏文物_新浪财经_新浪网"},
-  {"藏品唯一编号":"B0241","路径":"photos/B0241-pic.png","署名":"北京日报客户端 · 双翼各载一壶","来源":"https://xinwen.bjd.com.cn/content/s69c15491d5dedd6a22f4a421.html","图片链接":"https://static.bjd.com.cn/dams-res/mps/image/202603/23/69c0fa55d5de1a2dcc808e50.png","授权":"待核实","图注":"双翼各载一壶","页面标题":"快上车！这列火车上的旅伴年龄高达4000岁！"},
-  {"藏品唯一编号":"B0309","路径":"photos/B0309-pic.jpg","署名":"山西省文物局 · 庞杜遗址铜方簋资料图","来源":"https://wwj.shanxi.gov.cn/gzdt/szdt/202312/t20231225_9453144.shtml","图片链接":"https://wwj.shanxi.gov.cn/gzdt/szdt/202312/W020231225749867748182.jpg","授权":"待核实","图注":"庞杜遗址铜方簋资料图","页面标题":"山西省文物局网站"},
-  {"藏品唯一编号":"B0321","路径":"photos/B0321-pic.jpg","署名":"洛阳博物馆 · 曹魏正始石经","来源":"https://www.lymuseum.cn/shike/303.html","图片链接":"https://www.lymuseum.cn/uploadfile/article/49/1_1425979813_4826660.jpg","授权":"待核实","图注":"曹魏正始石经","页面标题":"正始石经_石刻_典藏精选_洛阳博物馆"},
-  {"藏品唯一编号":"B0339","路径":"photos/B0339-pic.jpg","署名":"孔子博物馆 · 孔府五供合照，香炉位于正中","来源":"https://confuciusmuseum.cn/diancang/zhenpin/jsq/189.html","图片链接":"https://confuciusmuseum.cn/d/file/uploads/allimg/171004/1-1G004193356.jpg","授权":"待核实","图注":"孔府五供合照，香炉位于正中","页面标题":"明兽面纹掐丝法琅五供-孔子博物馆"},
-  {"藏品唯一编号":"B0346","路径":"photos/B0346-pic.jpg","署名":"读者云门户 · 清邑义和团旗帜","来源":"http://mylib.nlc.cn/allSearch/searchDetail?fid=RW0000ZZA0584&indexName=data_531&searchType=&showType=1","图片链接":"http://read.nlc.cn/doc3/data10/lzp_laozhaopian/20150804_01//2569945/0001.jpg","授权":"待核实","图注":"清邑义和团旗帜","页面标题":"读者云门户"},
-  {"藏品唯一编号":"B0349","路径":"photos/B0349.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5550","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210201/1612142219462082450.jpg","授权":"待核实"},
-  {"藏品唯一编号":"B0350","路径":"photos/B0350-pic.jpg","署名":"鸳鸯池遗址文物展报道 · 单耳单鋬彩陶筒状杯","来源":"https://i.ifeng.com/c/89tvIG7nvQj","图片链接":"https://x0.ifengimg.com/ucms/2021_40/2F38F3251B4310C55EC5B69C713608B86C0D86BC_size23_w672_h446.jpg","授权":"待核实","图注":"单耳单鋬彩陶筒状杯","页面标题":"国宝省亲！阔别金昌48年 鸳鸯池遗址出土文物首展_凤凰网"},
-  {"藏品唯一编号":"B0369","路径":"photos/B0369-pic.jpg","署名":"甘肃馆藏精品 · 穆泰墓出土，人面","来源":"https://www.sohu.com/a/488624849_121106869","图片链接":"https://p1.itc.cn/q_70/images03/20210908/efd5baf991b94e5e81cb6fb42f7f8896.jpeg","授权":"待核实","图注":"穆泰墓出土，人面","页面标题":"甘肃馆藏精品丨彩绘镇墓兽_庆城县"},
-  {"藏品唯一编号":"B0380","路径":"photos/B0380-pic.jpg","署名":"经济观察网 · 红砂岩石雕力士志文支座展柜合照","来源":"https://www.eeo.com.cn/2025/0625/734408.shtml","图片链接":"https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/EB501C7EAFBA890DC4CC018BA0D94728.jpeg","授权":"待核实","图注":"红砂岩石雕力士志文支座展柜合照","页面标题":"存在了189年的西夏王朝，留下了哪些珍宝？｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"},
-  {"藏品唯一编号":"B0384","路径":"photos/B0384-pic.png","署名":"文物说话·韵味韩城 · 木山子雕刻局部","来源":"http://pahcw.wnzfw.gov.cn/c/2024/1025/889491.shtml","图片链接":"http://pahcw.wnzfw.gov.cn/upload/resources/image/2024/10/25/304753_700x700.png","授权":"待核实","图注":"木山子雕刻局部","页面标题":"【文物说话·韵味韩城】工匠级文物作品——木山子根雕 - 文化旅游 - 韩城政法网"},
-  {"藏品唯一编号":"B0397","路径":"photos/B0397-pic.png","署名":"列备五都·洛阳博物馆 · 三人倒立杂技俑","来源":"https://cdmuseum.com/xinwen/202103/2234.html","图片链接":"https://cdmuseum.com/public/uploads/ueditor/images/20210330/1617072343410237.png","授权":"待核实","图注":"三人倒立杂技俑","页面标题":"列备五都丨假如生活在汉代：洛阳城里看花灯 - 成都博物馆"},
-  {"藏品唯一编号":"B0399","路径":"photos/B0399-pic.png","署名":"济宁市文化和旅游局 · 龙泉青瓷荷叶形盘","来源":"https://whlyj.jining.gov.cn/art/2020/12/1/art_65778_2705571.html","图片链接":"https://whlyj.jining.gov.cn/picture/-1/2dd9e92edec54ae29280607e64d4aab5.png","授权":"待核实","图注":"龙泉青瓷荷叶形盘","页面标题":"济宁市文化和旅游局 馆藏精品 元龙泉青瓷荷叶形盘"},
-  {"藏品唯一编号":"B0423","路径":"photos/B0423.webp","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=5832","图片链接":"https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210419/1618795129042075783.jpg","授权":"待核实"},
-  {"藏品唯一编号":"B0432","路径":"photos/B0432-pic.jpg","署名":"镇馆之宝专题报道 · 西周铜簋，口径19.6厘米","来源":"https://www.peopleapp.com/rmharticle/30010144244","图片链接":"https://rmrbcmsonline.peopleapp.com/upload/zw/bjh_image/1558173087_ef007467c4514a1cca4004c789df5aaa.jpeg","授权":"待核实","图注":"西周铜簋，口径19.6厘米","页面标题":"综合广播｜三位美女带你从远古走来，博物馆里还有……_山西广播电视台融媒体"},
-  {"藏品唯一编号":"B0469","路径":"photos/B0469-pic.jpg","署名":"新浪新闻·源磨耶墓志介绍 · 墓志图版","来源":"https://www.sina.cn/news/detail/5325932912705826.html","图片链接":"http://wx3.sinaimg.cn/middle/9c5225b4ly1ifi8e2e3ykj225v22s1kz.jpg","授权":"待核实","图注":"墓志图版","页面标题":"源磨耶墓志介绍_新浪新闻"},
-  {"藏品唯一编号":"B0473","路径":"photos/B0473-pic.jpg","署名":"上海博物馆 · 图四，左为李贤墓执团扇侍女","来源":"https://m.thepaper.cn/newsDetail_forward_31900508","图片链接":"https://imgpai.thepaper.cn/pphimage/20251105/745ebf63-1ebc-498e-8c87-ac771da7c7ef.jpg","授权":"待核实","图注":"图四，左为李贤墓执团扇侍女","页面标题":"特展细读丨固原北周李贤墓、隋代史射勿墓壁画_澎湃号·湃客_澎湃新闻-The Paper"},
-  {"藏品唯一编号":"B0481","路径":"photos/B0481-pic.jpg","署名":"大河网 · 三彩抱鸭女俑瓶","来源":"https://news.qq.com/rain/a/20250509A03OSB00","图片链接":"https://inews.gtimg.com/om_bt/OKv9PB8YWXJ6-w2dfrjRM7DRpbI5aRC182yxWUQowlR7YAA/641","授权":"待核实","图注":"三彩抱鸭女俑瓶","页面标题":"闪耀吧！中华宝藏丨​大唐少女的抱鸭Plog_腾讯新闻"},
-  {"藏品唯一编号":"B0484","路径":"photos/B0484-pic.png","署名":"齐鲁瑰宝专题报道 · 济南市博物馆藏","来源":"https://ql1d.com/general/23019434.html","图片链接":"https://img.qiluyidian.net/202411625df9c8ca6c69bb0aa280d60343944ae.jpg","授权":"待核实","图注":"济南市博物馆藏","页面标题":"寻龙记 | 龍、龖、龘……齐鲁瑰宝中藏着这么多“中国龙”？-齐鲁晚报·齐鲁壹点"},
-  {"藏品唯一编号":"B0499","路径":"photos/B0499-pic.jpg","署名":"香港古物古迹办事处 · 穆泰墓陶俑合照，左为滑稽戏俑","来源":"https://www.amo.gov.hk/sc/about-us/online-articles/20250807/index.html","图片链接":"https://www.amo.gov.hk/filemanager/amo/en/content_2105/79-2.jpg","授权":"待核实","图注":"穆泰墓陶俑合照，左为滑稽戏俑","页面标题":"古物古蹟办事处 - 网上文章 (2105)"},
-  {"藏品唯一编号":"B0002","署名":"青海新闻网·西海都市报","来源":"https://www.qhnews.com/newscenter/system/2021/11/30/013487808.shtml","图注":"黄河磬王图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0024","署名":"四川博物院 · Google 艺术与文化","来源":"https://artsandculture.google.com/asset/the-portrait-brick-of-queen-mother-of-the-west-unknown/KQE-cApRfah60A?hl=zh-cn","图注":"馆藏图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0059","署名":"《秦州区志》","来源":"https://www.gsdfszw.org.cn/gsxz/tss_270/qzq/201912/P020191223593271978604.pdf#page=57","图注":"图版左侧中部","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0113","署名":"掌上巴彦淖尔","来源":"https://www.sohu.com/a/233402198_201317","图注":"文章同时介绍两件岩画，请按图注区分","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0114","署名":"《内蒙古日报》","来源":"https://m.nmgnews.com.cn/bjwh/system/2025/04/01/030124838.shtml","图注":"彩绘车马龙纹骨尺图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0119","署名":"鄂尔多斯市文化和旅游局（供稿：鄂尔多斯博物馆）","来源":"https://wlj.ordos.gov.cn/zyml_138809/whyc/202511/t20251105_1790170.html","图注":"战国镂空虎形金饰牌图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0122","署名":"鄂尔多斯市文化和旅游局（供稿：鄂尔多斯博物馆）","来源":"https://wlj.ordos.gov.cn/zyml_138809/whyc/202506/t20250627_1790161.html","图注":"战国虎咬鹿形银饰牌图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0162","署名":"光明网","来源":"https://politics.neamco.com/2025-10/21/content_38355928.htm","图注":"黑玉祥获奖纺车报道及图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0235","署名":"山东宣传网","来源":"https://www.sdxc.gov.cn/whql/whcc/202412/t20241206_15213136.htm","图注":"银雀山《孙子兵法》竹简展览报道","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0334","署名":"临夏州博物馆","来源":"https://www.lxzbwg.cn/Article/Content?ItemID=c4307834-5f9e-4621-ba85-56317c0856eb","图注":"东汉镇墓朱书罐馆藏图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0345","署名":"百度百科（引录图版）","来源":"https://bkso.baidu.com/item/%E5%85%83%E9%A2%9C%E8%BE%89%E5%B1%B1%E6%B0%B4%E6%A5%BC%E9%98%81%E4%BA%BA%E7%89%A9%E4%B8%AD%E5%A0%82/64924591","图注":"元颜辉山水楼阁人物中堂图版","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0356","署名":"郑州博物馆","来源":"https://wap.hnzzmuseum.com/collection/42.html","图注":"弥勒菩萨石造像馆藏页","授权":"待核实","展示方式":"来源页"},
-  {"藏品唯一编号":"B0601","署名":"青海省博物馆供图／中国新闻社","来源":"http://epaperres.chinanews.com/epms/article/html/2026/06/09/1513861188172255232.html","授权":"待核实","图注":"已核对原页面图注或图片在藏品条目中的位置","展示方式":"来源页","图片链接":"http://epaperpt.chinanews.com/res/zgxwb/epms/article/image/2026/06/09/1513862915235647488.jpg"},
-  {"藏品唯一编号":"B0602","署名":"成都博物馆官网","来源":"https://cdmuseum.com/xianqin/201901/42.html","授权":"待核实","图注":"按照片图注辨认","展示方式":"来源页","图片链接":"https://cdmuseum.com/public/uploads/ueditor/images/20190124/1548321895153335.jpg"},
-  {"藏品唯一编号":"B0603","署名":"甘肃日报","来源":"http://szb.gansudaily.com.cn/gsrb/pad/con/202408/14/c176676.html","授权":"待核实","图注":"已核对原页面图注或图片在藏品条目中的位置","展示方式":"来源页","图片链接":"https://szb.gansudaily.com.cn/gsrb/pad/pic/202408/14/150a1954-2cc1-47b7-9635-fb9ecc90cc51.jpg.1"},
-  {"藏品唯一编号":"B0604","署名":"中国甘肃网藏品报道","来源":"https://gansu.gscn.com.cn/system/2016/07/19/011430105.shtml","授权":"待核实","图注":"按照片图注辨认","展示方式":"来源页","图片链接":"https://www.gscn.com.cn/pic/0/11/14/26/11142635_928192.jpg"},
-  {"藏品唯一编号":"B0605","署名":"《人民日报海外版》","来源":"https://paper.people.com.cn/rmrbhwb/html/2015-12/05/content_1638655.htm","授权":"待核实","图注":"按照片图注辨认","展示方式":"来源页","图片链接":"https://paper.people.com.cn/rmrbhwb/res/1/20151205/1449261238328_1.jpg"},
-  {"藏品唯一编号":"B0606","署名":"《秦州区志》","来源":"https://www.gsdfszw.org.cn/gsxz/tss_270/qzq/201912/P020191223593271978604.pdf#page=57","授权":"待核实","图注":"图版左上，按标题辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0607","署名":"庆城博物馆线上展览／澎湃号·政务","来源":"https://www.thepaper.cn/newsDetail_forward_6501923","授权":"待核实","图注":"馆方线上展览图注为唐开元十八年彩绘灰陶牵驼俑，出土于庆城镇封家洞穆泰墓。","展示方式":"来源页","图片链接":"https://imagepphcloud.thepaper.cn/pph/image/57/16/333.jpg"},
-  {"藏品唯一编号":"B0608","署名":"甘肃省文物局／澎湃号","来源":"https://m.thepaper.cn/wap/resource/v3/jsp/newsDetail_forward_8532636","授权":"待核实","图注":"已按藏品条目、图片内容及发布来源核对。","展示方式":"来源页","图片链接":"https://imagepphcloud.thepaper.cn/pph/image/80/790/291.jpg"},
-  {"藏品唯一编号":"B0609","署名":"上海博物馆展览图册","来源":"https://www.shanghaimuseum.net/mu/upload/202507/a3b19ac0-29c1-42a1-847b-5ff7bd506e7e.pdf#page=2","授权":"待核实","图注":"图册第2页，图版标注为宁夏固原博物馆藏。","展示方式":"来源页"},
-  {"藏品唯一编号":"B0610","署名":"宁夏固原博物馆供图，《人民日报海外版》刊载","来源":"https://paper.people.com.cn/rmrbhwb/html/2019-03/12/content_1913194.htm","授权":"待核实","图注":"图注为北魏漆棺画。","展示方式":"来源页","图片链接":"https://paper.people.com.cn/rmrbhwb/res/2019-03/12/11/rmrbhwb2019031211p32_b.jpg"},
-  {"藏品唯一编号":"B0611","署名":"陕西历史博物馆官网","来源":"https://www.sxhm.com/index.html","授权":"待核实","图注":"馆方首页使用鎏金鎏银铜竹节熏炉。","路径":"photos/B0611.png","图片链接":"https://www.sxhm.com/Public/static/themes_main/image/png5_2.png"},
-  {"藏品唯一编号":"B0612","署名":"秦始皇帝陵博物院官网","来源":"https://www.bmy.com.cn/impor_collections/432.html","授权":"待核实","图注":"馆方代表性藏品页，参见页内图版","路径":"photos/B0612.png","图片链接":"https://www.bmy.com.cn/Uploads/Picture/2023/05/06/s64561ac29926c.png"},
-  {"藏品唯一编号":"B0613","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=147&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6014420352.jpg"},
-  {"藏品唯一编号":"B0614","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=148&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6014130F8.jpg"},
-  {"藏品唯一编号":"B0615","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2578&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://beilin-museum.com/uploads/ueditor/20200826/2-200R60130533G.jpg"},
-  {"藏品唯一编号":"B0616","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=224&c=View&m=home","授权":"待核实","图注":"馆方《风追大夏》正文实物图。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200714/2-200G4095912M7.png"},
-  {"藏品唯一编号":"B0617","署名":"西安碑林博物馆","来源":"https://beilin-museum.com/index.php?a=index&aid=2580&c=View&m=home","授权":"待核实","图注":"馆方图注为石台孝经。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R600413K02.jpg"},
-  {"藏品唯一编号":"B0618","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2583&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://beilin-museum.com/uploads/ueditor/20200826/2-200R6004A34b.jpg"},
-  {"藏品唯一编号":"B0619","署名":"宝鸡市文物局","来源":"https://wwj.baoji.gov.cn/col1892/col17273/202505/t20250516_1149164.html","授权":"待核实","图注":"按照片图注辨认","展示方式":"来源页","图片链接":"https://wwj.baoji.gov.cn/col1892/col17273/202505/W020250516355920994330_ORIGIN.png"},
-  {"藏品唯一编号":"B0620","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=145&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://beilin-museum.com/uploads/ueditor/20200826/2-200R601460WP.jpg"},
-  {"藏品唯一编号":"B0621","署名":"洛阳博物馆官网","来源":"https://www.lymuseum.cn/lbmoment/1975.html","授权":"待核实","图注":"宋代三彩牡丹纹枕，1955年洛阳白马寺出土。","展示方式":"来源页","图片链接":"https://www.lymuseum.cn/uploadfile/article/81/1_1650009093_2644532.png"},
-  {"藏品唯一编号":"B0622","署名":"河南博物院展览页","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/jxysyhjsqjytzgygbz/ljcc/article244d3b41d1af474c89c587f41b423f9c.html","授权":"待核实","图注":"展方题名为错金团花纹铜流鼎，洛阳博物馆藏。","展示方式":"来源页","图片链接":"https://www.chnmus.net/sitesources/20220121144900952.jpg"},
-  {"藏品唯一编号":"B0623","署名":"洛阳博物馆官网","来源":"https://www.lymuseum.cn/qingtongqi/13392.html","授权":"待核实","图注":"按照片图注辨认","展示方式":"来源页","图片链接":"https://www.lymuseum.cn/uploadfile/202512/241b672e9e3a4b.jpg"},
-  {"藏品唯一编号":"B0624","署名":"洛阳博物馆官网","来源":"https://www.lymuseum.cn/qingtongqi/45.html","授权":"待核实","图注":"馆方典藏图录。","展示方式":"来源页","图片链接":"https://www.lymuseum.cn/uploadfile/202512/ef5a236b588452b.jpg"},
-  {"藏品唯一编号":"B0625","署名":"河南省文化和旅游厅图文，映象网转载","来源":"https://yuqing.hnr.cn/yxwjcsy/article/1/2033448021199777793","授权":"待核实","图注":"唐黄釉绞胎瓷枕专题图版。","展示方式":"来源页"},
-  {"藏品唯一编号":"B0626","署名":"兰州新区政府网站转载文章","来源":"https://www.lzxq.gov.cn/system/2018/02/05/000111152.shtml","授权":"待核实","图注":"北宋开封府题名记碑专题图版。","展示方式":"来源页"},
-  {"藏品唯一编号":"B0628","署名":"西安本地宝","来源":"https://m.xa.bendibao.com/tour/117722.shtm","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0629","署名":"西安本地宝","来源":"https://m.xa.bendibao.com/tour/117722.shtm","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0630","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/10026.html","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0631","署名":"西安本地宝","来源":"https://m.xa.bendibao.com/tour/117722.shtm","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0632","署名":"西安本地宝","来源":"https://m.xa.bendibao.com/tour/117722.shtm","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0633","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/466.html","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0634","署名":"河南博物院","来源":"https://www.chnmus.net/ch/collection/appraise/details.html?id=512155915905499136","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0635","署名":"中国新闻网·大同市博物馆馆长访谈","来源":"https://www.chinanews.com/m/dxw/2026/04-28/10612666.shtml","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0636","署名":"大同市博物馆展陈图版","来源":"https://www.zxxmr.com/dtbwgwdpcs.html","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0637","署名":"经济观察网","来源":"https://www.eeo.com.cn/2026/0630/936271.shtml","授权":"待核实","图注":"来源页内按文物图注辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0429","署名":"郑州文物局三维藏品库","来源":"https://zzww.org.cn/Subject/ThreedImage/ThreedModel/9eaf8b9c445623f4844be7437aa98dc3","授权":"待核实","图注":"来源页为馆藏三维模型","展示方式":"来源页"},
-  {"藏品唯一编号":"B0495","署名":"天水晚报专题","来源":"https://www.sohu.com/a/244037513_669078","授权":"待核实","图注":"见报道所列陶碑实物图","展示方式":"来源页"},
-  {"藏品唯一编号":"B0643","署名":"《艺术设计研究》论文","来源":"https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/s/s2020/2006pdf/200604.pdf#page=1","授权":"待核实","图注":"参见来源页所列图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0657","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/518.html","授权":"待核实","图注":"参见来源页所列图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0658","署名":"西安碑林博物馆","来源":"https://beilin-museum.com/INDEX.PHP?a=index&aid=2611&c=View&m=home","授权":"待核实","图注":"参见来源页所列图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0701","署名":"成都博物馆","来源":"https://cdmuseum.com/xinwen/202204/2708.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0702","署名":"济南市博物馆供稿／澎湃号·政务","来源":"https://www.thepaper.cn/newsDetail_forward_29692711","授权":"待核实","图注":"已按藏品条目、图片内容及发布来源核对。","展示方式":"来源页","图片链接":"https://imgpai.thepaper.cn/newpai/image/20241219/fa368db7-0071-42c2-af00-12505f15ed3d.jpg"},
-  {"藏品唯一编号":"B0703","署名":"腾讯新闻馆藏展品报道","来源":"https://news.qq.com/rain/a/20230824A08FHB00","授权":"待核实","图注":"出处页面的图注或藏品题名与核对表条目对应。","图片链接":"https://inews.gtimg.com/om_bt/OXncqeaOLte5j9uqOtBkS8iYsnz953zEeMqqf6z_PzHlwAA/641","路径":"photos/B0703.jpg"},
-  {"藏品唯一编号":"B0704","署名":"成都方志","来源":"https://m.thepaper.cn/newsDetail_forward_33156027","授权":"待核实","图注":"图注为南齐永明无量寿佛石造像碑。","展示方式":"来源页","图片链接":"https://imgpai.thepaper.cn/pph/newpai/image/20260511/e466d1ca-f945-4016-b77d-ee878ce2f15f.jpg"},
-  {"藏品唯一编号":"B0705","署名":"甘孜州民族博物馆馆藏报道／腾讯新闻","来源":"https://news.qq.com/rain/a/20200321A0MJ6X00","授权":"待核实","图注":"出处页面的图注或藏品题名与核对表条目对应。","展示方式":"来源页","图片链接":"https://inews.gtimg.com/newsapp_bt/0/11480784973/641"},
-  {"藏品唯一编号":"B0706","署名":"中央纪委网站《走进博物馆》","来源":"https://m.ccdi.gov.cn/content/d0/4d/3539.html","授权":"待核实","图注":"图注为青铜大立人像","展示方式":"来源页","图片链接":"https://upload.m.ccdi.gov.cn/2015/0526/1432631755661.jpg"},
-  {"藏品唯一编号":"B0707","署名":"中国非物质文化遗产数字博物馆","来源":"https://www.ihchina.cn/project_details/24568.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0708","署名":"四川画报·轩视界","来源":"https://sj.scpo.cn/detail/615665","授权":"待核实","图注":"图片页面题为《商青铜太阳形器》","展示方式":"来源页"},
-  {"藏品唯一编号":"B0710","署名":"甘肃省文物局","来源":"https://www.gswbj.gov.cn/a/2024/11/05/23093.html","授权":"待核实","图注":"报道同时展示多件石塔，按高善穆名称辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0711","署名":"甘肃省文物局","来源":"https://www.gswbj.gov.cn/a/2022/08/09/14678.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0712","署名":"中国甘肃网","来源":"https://gansu.gscn.com.cn/system/2024/04/14/013127951.shtml","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0713","署名":"天水市博物馆官网","来源":"http://tssbwg.com.cn/","授权":"待核实","图注":"馆方题为辛店文化双耳彩陶罐，实物图可辨双耳、双钩和动物纹。","图片链接":"http://tssbwg.com.cn/static/upload/image/20230725/1690270892154121.jpg","路径":"photos/B0713.jpg"},
-  {"藏品唯一编号":"B0714","署名":"天水市博物馆官网","来源":"http://tssbwg.com.cn/","授权":"待核实","图注":"馆方照片题为刘海戏金蟾铜熏炉。","图片链接":"http://tssbwg.com.cn/static/upload/image/20230620/1687224613381561.jpg","路径":"photos/B0714.jpg"},
-  {"藏品唯一编号":"B0715","署名":"甘肃经济日报／人民日报客户端","来源":"https://www.peopleapp.com/rmharticle/30019675764","授权":"待核实","图注":"出处页面的图注或藏品题名与核对表条目对应。","图片链接":"https://rmrbcmsonline.peopleapp.com/rb_recsys/img/2020/1017/14be37a9ed6621f7c2c73ad9a54517f9_501871357965889536.jpeg","路径":"photos/B0715.jpg"},
-  {"藏品唯一编号":"B0716","署名":"经济观察报展厅实拍","来源":"https://www.eeo.com.cn/2025/0625/734408.shtml","授权":"待核实","图注":"已核对原页面图注或图片在藏品条目中的位置","图片链接":"https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/CBA81DD3FD4015EEF7B26E1E9D5AB251.jpeg","路径":"photos/B0716.jpg"},
-  {"藏品唯一编号":"B0717","署名":"《文物天地》署名文章","来源":"https://www.sohu.com/a/870968254_121107011","授权":"待核实","图注":"图一为固原博物馆藏朝那铭文铜鼎。","展示方式":"来源页","图片链接":"https://q6.itc.cn/q_70/images03/20250314/327b90560724476b93ec120450b588cf.jpeg"},
-  {"藏品唯一编号":"B0718","署名":"上海博物馆","来源":"https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004219","授权":"待核实","图注":"展文称鎏金银壶，与正式名录的“鎏金银瓶”对应","展示方式":"来源页"},
-  {"藏品唯一编号":"B0719","署名":"宁夏文旅","来源":"https://www.sohu.com/a/682183088_121703544","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0720","署名":"宝鸡市文物局","来源":"https://wwj.baoji.gov.cn/zzzb/wbwy/202505/t20250520_1150056.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页","图片链接":"https://wwj.baoji.gov.cn/zzzb/wbwy/202505/W020250520325799554875_ORIGIN.png"},
-  {"藏品唯一编号":"B0721","署名":"新华社图片，国家民委网站发布","来源":"https://www.neac.gov.cn/seac/c103391/202301/1160455.shtml","授权":"待核实","图注":"1959年西安中堡村唐墓出土","展示方式":"来源页","图片链接":"https://www.neac.gov.cn/seac/c103391/202301/1160455/images/a5b586d62aa64a1a9ad234d6b713e97c.png"},
-  {"藏品唯一编号":"B0722","署名":"陕西历史博物馆","来源":"https://www.sxhm.com/collections/detail/10010.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0723","署名":"公开展陈摄影","来源":"https://www.sina.cn/news/detail/5120675902392333.html","授权":"待核实","图注":"图14为葡萄花鸟纹银香囊","展示方式":"来源页"},
-  {"藏品唯一编号":"B0724","署名":"中央纪委国家监委网站","来源":"https://m.ccdi.gov.cn/content/8a/7a/3824.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0725","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2581&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6004314443.jpg"},
-  {"藏品唯一编号":"B0726","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&c=View&m=home&aid=139","授权":"待核实","图注":"馆方石椁专题图","展示方式":"来源页"},
-  {"藏品唯一编号":"B0729","署名":"西安碑林博物馆","来源":"https://www.beilin-museum.com/index.php?a=index&aid=2615&c=View&m=home","授权":"待核实","图注":"馆方藏品页面图1。","展示方式":"来源页","图片链接":"https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6164225A8.jpg"},
-  {"藏品唯一编号":"B0730","署名":"书法道","来源":"https://www.shufadao.com/artworks/yuan-zhen-mu-zhi-k55/editions/481/","授权":"待核实","图注":"这里只链接墓志拓本，实物信息见一级备案名录","展示方式":"来源页"},
-  {"藏品唯一编号":"B0731","署名":"大同市博物馆供图／光明日报","来源":"https://epaper.gmw.cn/gmrb/html/content/202609/06/content_24122.html","授权":"待核实","图注":"出处页面的图注或藏品题名与核对表条目对应。","展示方式":"来源页","图片链接":"https://epaper.gmw.cn/gmrb/html/pic/202609/06/4858b00f-5fa2-46eb-a7fc-ac8a1b1f167d.jpg.2"},
-  {"藏品唯一编号":"B0732","署名":"大同市博物馆供图／人民日报海外版","来源":"https://paper.people.com.cn/rmrbhwb/html/2024-05/21/content_26058931.htm","授权":"待核实","图注":"汉代“平城”瓦当。","展示方式":"来源页","图片链接":"https://paper.people.com.cn/rmrbhwb/images/1/20240521/1716233530297_1.jpg"},
-  {"藏品唯一编号":"B0733","署名":"河南博物院","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/dzjp/zpjc/qtq/article8da1c12c64e045a587d0f6dd4ae96f34.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0734","署名":"河南博物院","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/yyhxzzjd/cpsx/article7386afa1d17d4054a0a3f5850441c2a4.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0735","署名":"河南博物院","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/yyhxzzjd/cpsx/article6e6b7926420e452c924a40e97584043c.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0736","署名":"河南博物院","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/dzjp/mzyp/articlee3aeb9be829e4b229c91c8be7ac2ce3c.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0737","署名":"河南博物院","来源":"https://www.chnmus.net/sitesources/hnsbwy/page_pc/dzjp/zpjc/qtq/articleb127340af0cb446e9662d60a5e94d551.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0738","署名":"河南博物院","来源":"https://www.chnmus.net/ch/collection/appraise/details.html?id=512154985453423215","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0739","署名":"河南博物院","来源":"https://www.chnmus.net/ch/collection/appraise/details.html?id=512159706293817761","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0740","署名":"洛阳博物馆","来源":"https://www.lymuseum.cn/qingtongqi/43.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0741","署名":"洛阳博物馆","来源":"https://www.lymuseum.cn/qingtongqi/13386.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0742","署名":"洛阳博物馆","来源":"https://www.lymuseum.cn/yuqi/301.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0743","署名":"洛阳博物馆供图","来源":"https://www.lymuseum.cn/lbnews/8708.html","授权":"待核实","图注":"洛阳博物馆展陈的唐代金银平脱花鸟纹铜镜。","展示方式":"来源页","图片链接":"https://www.lymuseum.cn/uploadfile/old/article/82/1_1753684861_2124193.png"},
-  {"藏品唯一编号":"B0744","署名":"洛阳博物馆","来源":"https://www.lymuseum.cn/taoqiciqi/13363.html","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0745","署名":"山东博物馆馆藏书法活动","来源":"https://www.sohu.com/a/683687933_121124336","授权":"待核实","图注":"文章介绍多件碑刻，按刁遵题名辨认","展示方式":"来源页"},
-  {"藏品唯一编号":"B0746","署名":"青海省博物馆发布","来源":"https://www.sohu.com/a/621312627_121107011","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0747","署名":"济宁市博物馆","来源":"https://www.jiningmuseum.com/list/article_details.do?articleId=3556","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"},
-  {"藏品唯一编号":"B0748","署名":"新浪收藏","来源":"https://collection.sina.com.cn/jczs/2018-08-31/doc-ihiixzkm2955970.shtml","授权":"待核实","图注":"参见来源页中的实物图版","展示方式":"来源页"}
+ {
+  "藏品唯一编号": "B0001",
+  "路径": "photos/B0001.webp",
+  "署名": "中新网（新浪转载）",
+  "来源": "https://k.sina.com.cn/article_1784473157_6a5ce64501902noy9.html",
+  "图片链接": "https://k.sinaimg.cn/n/sinakd20230101s/697/w900h597/20230101/2929-a9688282a2f29c7357a4d75058822ebf.jpg/w700d1q75cms.jpg?by=cms_fixed_width",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0003",
+  "路径": "photos/B0003.webp",
+  "署名": "北京日报客户端／腾讯新闻",
+  "来源": "https://news.qq.com/rain/a/20260623A05BWP00",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0004",
+  "路径": "photos/B0004.webp",
+  "署名": "新华网",
+  "来源": "https://www.xinhuanet.com/2022-05/18/c_1128660289.htm",
+  "图片链接": "https://www.xinhuanet.com/2022-05/18/1128660289_16528370982521n.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0007",
+  "路径": "photos/B0007.webp",
+  "署名": "四川省文物局转载川观新闻",
+  "来源": "https://wwj.sc.gov.cn/scwwj/mtgz/2023/3/23/9c7d624a917a40718509e9c7dadd9f26.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0018",
+  "路径": "photos/B0018.webp",
+  "署名": "成都方志",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_33156027",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0019",
+  "路径": "photos/B0019.webp",
+  "署名": "澎湃新闻",
+  "来源": "https://www.thepaper.cn/newsdetail_forward_33156027",
+  "图片链接": "https://imgpai.thepaper.cn/pph/newpai/image/20260511/d8a05b58-b3ac-4555-b3f7-c88a2a9f9c07.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0020",
+  "路径": "photos/B0020.webp",
+  "署名": "澎湃新闻",
+  "来源": "https://www.thepaper.cn/newsdetail_forward_33156027",
+  "图片链接": "https://imgpai.thepaper.cn/pph/newpai/image/20260511/5bc1a459-c40f-466c-9360-004bf7c5198c.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0021",
+  "路径": "photos/B0021.webp",
+  "署名": "澎湃新闻",
+  "来源": "https://www.thepaper.cn/newsdetail_forward_33156027",
+  "图片链接": "https://imgpai.thepaper.cn/pph/newpai/image/20260511/867e38df-65bc-4112-b6f1-c6a5500c784b.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0022",
+  "路径": "photos/B0022.webp",
+  "署名": "成都方志",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_33156027",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0025",
+  "路径": "photos/B0025.webp",
+  "署名": "成都方志",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_34489883",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0026",
+  "路径": "photos/B0026.webp",
+  "署名": "成都方志",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_33156027",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0027",
+  "路径": "photos/B0027.webp",
+  "署名": "腾讯新闻转载四川博物院馆藏资料",
+  "来源": "https://news.qq.com/rain/a/20260511A05QOU00",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0028",
+  "路径": "photos/B0028.webp",
+  "署名": "成都博物馆",
+  "来源": "https://www.cdmuseum.com/xianqin/201909/991.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0030",
+  "路径": "photos/B0030.webp",
+  "署名": "成都博物馆官网",
+  "来源": "https://cdmuseum.com/bixuan/202304/3152.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0031",
+  "路径": "photos/B0031.webp",
+  "署名": "宝鸡市文物局",
+  "来源": "https://wwj.baoji.gov.cn/zzzb/wbwy/202504/t20250407_1136602.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0032",
+  "路径": "photos/B0032.webp",
+  "署名": "央视网央博",
+  "来源": "https://yangbo.cctv.cn/2023/11/15/ARTIY73MXR3G9ZnVXnQb0lMV231115.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0033",
+  "路径": "photos/B0033.jpg",
+  "署名": "新华社 · 新华网",
+  "来源": "https://www.xinhuanet.com/photo/2021-03/31/c_1127279352_12.htm",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0036",
+  "路径": "photos/B0036.webp",
+  "署名": "甘孜州民族博物馆馆藏报道／腾讯新闻",
+  "来源": "https://news.qq.com/rain/a/20200321A0MJ6X00",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0037",
+  "路径": "photos/B0037.webp",
+  "署名": "甘孜日报",
+  "来源": "http://paper.kbcmw.com/pc/202603/25/content_96910.html",
+  "图片链接": "http://paper.kbcmw.com/pc/202603/25/8627775b-9e0f-42a8-a347-da70ad96a2c7.jpg.1",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0041",
+  "路径": "photos/B0041.webp",
+  "署名": "川观新闻",
+  "来源": "https://cbgc.scol.com.cn/news/8114283",
+  "图片链接": "https://cbgccdn.thecover.cn/@/catchimages/20261104/1793787411339032828.jpg-cgwapimg.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0046",
+  "路径": "photos/B0046.webp",
+  "署名": "新华社记者王毓国摄，甘肃文旅版面发布",
+  "来源": "https://www.gswbj.gov.cn/a/2024/01/04/19571.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0047",
+  "路径": "photos/B0047.webp",
+  "署名": "甘肃省博物馆资料，中国甘肃网发布",
+  "来源": "https://www.gscn.com.cn/culture/system/2026/01/04/013438092.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0057",
+  "路径": "photos/B0057.webp",
+  "署名": "天水市博物馆官网",
+  "来源": "http://tssbwg.com.cn/",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0058",
+  "路径": "photos/B0058.webp",
+  "署名": "新甘肃·天水市融媒体中心",
+  "来源": "https://xgs.newgscloud.com/pages/2024/03/25/99feccfa261b458fb6db6c38d9bab4c5.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0070",
+  "路径": "photos/B0070.webp",
+  "署名": "甘肃经济日报／人民日报客户端",
+  "来源": "https://www.peopleapp.com/rmharticle/30019675764",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0071",
+  "路径": "photos/B0071.webp",
+  "署名": "中国甘肃网馆藏文物图注",
+  "来源": "https://gansu.gscn.com.cn/system/2016/05/03/011362678.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0074",
+  "路径": "photos/B0074.webp",
+  "署名": "甘肃日报／甘肃省文物局",
+  "来源": "https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0079",
+  "路径": "photos/B0079.webp",
+  "署名": "人民日报客户端宁夏频道",
+  "来源": "https://www.peopleapp.com/column/30044908141-500005409175",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0082",
+  "路径": "photos/B0082.webp",
+  "署名": "宁夏博物馆供图，《人民日报海外版》刊发",
+  "来源": "https://paper.people.com.cn/rmrbhwb/pad/content/202507/01/content_30083646.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0084",
+  "路径": "photos/B0084.webp",
+  "署名": "经济观察报展厅实拍",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0102",
+  "路径": "photos/B0102.webp",
+  "署名": "内蒙古博物院供图／央视网转载",
+  "来源": "https://news.cctv.cn/2025/12/16/ARTI9WyzlJIvdWjoJCOH9tOm251216.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0103",
+  "路径": "photos/B0103.jpg",
+  "署名": "新华网 · 新浪转载",
+  "来源": "https://k.sina.cn/article_2810373291_a782e4ab02001osla.html",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0107",
+  "路径": "photos/B0107.webp",
+  "署名": "呼和浩特博物馆",
+  "来源": "http://hhhtbwg.cn/shjy/info/383.html",
+  "图片链接": "http://hhhtbwg.cn/upload/EditorGF/6375062052581788166520422.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0108",
+  "路径": "photos/B0108.webp",
+  "署名": "草原全媒《北疆文化·馆长荐宝》",
+  "来源": "https://m.northnews.cn/p/2301486.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0110",
+  "路径": "photos/B0110.webp",
+  "署名": "呼和浩特博物馆",
+  "来源": "http://hhhtbwg.cn/clzl/info/344.html",
+  "图片链接": "http://hhhtbwg.cn/Upload/20210127/big_202101270958131695.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0111",
+  "路径": "photos/B0111.webp",
+  "署名": "呼和浩特博物馆",
+  "来源": "http://hhhtbwg.cn/clzl/info/14959.html",
+  "图片链接": "http://hhhtbwg.cn/Upload/EditorGF/202401121743253141585.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0118",
+  "路径": "photos/B0118.webp",
+  "署名": "内蒙古自治区人民政府网站",
+  "来源": "https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202511/t20251125_2822593.html",
+  "图片链接": "https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202511/W020251125356730605609_ORIGIN.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0125",
+  "路径": "photos/B0125.webp",
+  "署名": "雅道陶瓷青花专题",
+  "来源": "https://www.yadao8.com/qinghua/4029.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0126",
+  "路径": "photos/B0126.webp",
+  "署名": "内蒙古新闻网包头馆藏报道",
+  "来源": "https://jswm.nmgnews.com.cn/system/2024/07/02/030014958.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0132",
+  "路径": "photos/B0132.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/9975.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0134",
+  "路径": "photos/B0134.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/510.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2026/06/04/s6a20e279684ac.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0136",
+  "路径": "photos/B0136.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/508.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618bcebe45d34.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0147",
+  "路径": "photos/B0147.webp",
+  "署名": "新华社记者李一博摄",
+  "来源": "https://www.news.cn/photo/20240909/1a4c3126e55f4a3699793b0672095370/c.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0151",
+  "路径": "photos/B0151.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2579&c=View&m=home",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0155",
+  "路径": "photos/B0155.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2529&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200825/2-200R5115110R3.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0157",
+  "路径": "photos/B0157.webp",
+  "署名": "人民网白雪摄／央广网",
+  "来源": "https://news.cnr.cn/native/gd/20210808/t20210808_525556304.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0158",
+  "路径": "photos/B0158.webp",
+  "署名": "延安革命纪念地管理局",
+  "来源": "http://yagmjnd.gov.cn/wwzy/wwjs/1557553319629578242.html",
+  "图片链接": "http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023199335139.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0159",
+  "路径": "photos/B0159.webp",
+  "署名": "延安革命纪念地管理局",
+  "来源": "http://yagmjnd.gov.cn/wwzy/wwjs/1557553316492238849.html",
+  "图片链接": "http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023199079532.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0160",
+  "路径": "photos/B0160.webp",
+  "署名": "延安革命纪念地管理局",
+  "来源": "http://yagmjnd.gov.cn/wwzy/wwjs/1557553313254236162.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0161",
+  "路径": "photos/B0161.webp",
+  "署名": "延安革命纪念地管理局",
+  "来源": "http://yagmjnd.gov.cn/wwzy/wwjs/1557553310137868289.html",
+  "图片链接": "http://yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023198800746.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0163",
+  "路径": "photos/B0163.webp",
+  "署名": "渭南新闻网",
+  "来源": "https://www.wnnews.cn/2026/0106/211762.html",
+  "图片链接": "https://image.wnnews.cn/20260106/20260106100413944-41-9351c.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0167",
+  "路径": "photos/B0167.webp",
+  "署名": "济宁博物馆转载山西古代文明展览资料",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=6443",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0168",
+  "路径": "photos/B0168.webp",
+  "署名": "Underbar dk／Wikimedia Commons／CC BY-SA 4.0",
+  "来源": "https://commons.wikimedia.org/wiki/File:Shanxi_Museum_-_dragon-shaped_gong.jpg",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0169",
+  "路径": "photos/B0169.webp",
+  "署名": "济宁博物馆转载山西古代文明展览资料",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=6443",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0170",
+  "路径": "photos/B0170.webp",
+  "署名": "人民日报（人民网刊载）",
+  "来源": "https://cpc.people.com.cn/n/2013/0216/c83083-20492570.html",
+  "图片链接": "http://paper.people.com.cn/rmrb/res/1/20130216/1360954316031_1.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0172",
+  "路径": "photos/B0172.webp",
+  "署名": "山西省文物局",
+  "来源": "https://wwj.shanxi.gov.cn/gzdt/szdt/202303/t20230327_8229401.shtml",
+  "图片链接": "https://wwj.shanxi.gov.cn/gzdt/szdt/202303/W020230327379357501506.jpeg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0173",
+  "路径": "photos/B0173.webp",
+  "署名": "山西省文物局",
+  "来源": "https://wwj.shanxi.gov.cn/gzdt/szdt/202303/t20230327_8229401.shtml",
+  "图片链接": "https://wwj.shanxi.gov.cn/gzdt/szdt/202303/W020230327379357576623.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0174",
+  "路径": "photos/B0174.webp",
+  "署名": "山西文博展览报道／腾讯新闻",
+  "来源": "https://news.qq.com/rain/a/20240613A053DX00",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0177",
+  "路径": "photos/B0177.webp",
+  "署名": "iMuseum 展览资料",
+  "来源": "https://art.icity.ly/museums/l4h13l5",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0178",
+  "路径": "photos/B0178.webp",
+  "署名": "宝鸡市文物局",
+  "来源": "https://wwj.baoji.gov.cn/col1892/col17273/202502/t20250218_1119641.html",
+  "图片链接": "https://wwj.baoji.gov.cn/col1892/col17273/202502/W020250218411606419027.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0190",
+  "路径": "photos/B0190.webp",
+  "署名": "大同日报社与大同市博物馆联合发布",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_8553425",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0191",
+  "路径": "photos/B0191.webp",
+  "署名": "大同市博物馆供图／光明日报",
+  "来源": "https://epaper.gmw.cn/gmrb/html/content/202609/06/content_24122.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0202",
+  "路径": "photos/B0202.webp",
+  "署名": "河南博物院官网",
+  "来源": "https://www.chnmus.net/ch/collection/treasure/details.html?id=508163196212274341",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0203",
+  "路径": "photos/B0203.webp",
+  "署名": "河南博物院官网首页藏品图",
+  "来源": "https://www.chnmus.net/ch/index.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0204",
+  "路径": "photos/B0204.webp",
+  "署名": "河南博物院官网",
+  "来源": "https://www.chnmus.net/ch/collection/treasure/details.html?id=508162565626657246",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0205",
+  "路径": "photos/B0205.webp",
+  "署名": "河南博物院官网",
+  "来源": "https://www.chnmus.net/ch/collection/treasure/details.html?id=508168229516397923",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0207",
+  "路径": "photos/B0207.webp",
+  "署名": "河南博物院官网首页藏品图",
+  "来源": "https://www.chnmus.net/ch/index.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0208",
+  "路径": "photos/B0208.webp",
+  "署名": "河南博物院官网",
+  "来源": "https://www.chnmus.net/ch/collection/treasure/details.html?id=508161635059344379",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0210",
+  "路径": "photos/B0210.webp",
+  "署名": "郑州博物馆",
+  "来源": "https://www.hnzzmuseum.com/html/web/wenwu/guancangjingpin/zhenguanzhibao/1869929028783067137.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0213",
+  "路径": "photos/B0213.webp",
+  "署名": "郑州博物馆官网",
+  "来源": "https://www.hnzzmuseum.com/",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0214",
+  "路径": "photos/B0214.webp",
+  "署名": "郑州博物馆官网",
+  "来源": "https://www.hnzzmuseum.com/",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0217",
+  "路径": "photos/B0217.webp",
+  "署名": "郑州博物馆官网",
+  "来源": "https://www.hnzzmuseum.com/",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0218",
+  "路径": "photos/B0218.webp",
+  "署名": "郑州市文物局转载《郑州日报》",
+  "来源": "https://wwj.zhengzhou.gov.cn/tpxw/9598374.jhtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0220",
+  "路径": "photos/B0220.webp",
+  "署名": "河南省文物局",
+  "来源": "https://wwj.henan.gov.cn/2022/10-27/2629414.html",
+  "图片链接": "https://img.henan.gov.cn/e532ef32336ea9dceb429ac9c32e6324?p=0",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0223",
+  "路径": "photos/B0223.webp",
+  "署名": "洛阳博物馆",
+  "来源": "https://www.lymuseum.cn/shike/96.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0227",
+  "路径": "photos/B0227.webp",
+  "署名": "国际在线转载《大河报》",
+  "来源": "https://hn.cri.cn/20190327/49ce6550-72e9-2cac-7e17-571fd700232b.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0228",
+  "路径": "photos/B0228.webp",
+  "署名": "国际在线转载《大河报》",
+  "来源": "https://hn.cri.cn/20190327/49ce6550-72e9-2cac-7e17-571fd700232b.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0230",
+  "路径": "photos/B0230.webp",
+  "署名": "山东省书画学会专题",
+  "来源": "https://shxh.cn/Ho_d_gci_48_id_1548.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0232",
+  "路径": "photos/B0232.webp",
+  "署名": "上观新闻原文图注",
+  "来源": "https://www.shobserver.cn/wx/detail.do?id=1113526",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0233",
+  "路径": "photos/B0233.webp",
+  "署名": "山东省书画学会专题",
+  "来源": "https://shxh.cn/Ho_d_gci_48_id_1548.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0238",
+  "路径": "photos/B0238.webp",
+  "署名": "山东博物馆资料，新浪山东发布",
+  "来源": "https://sd.sina.com.cn/edu/2022-03-04/detail-imcwiwss4214197.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0240",
+  "路径": "photos/B0240.webp",
+  "署名": "《人民日报海外版》济南馆藏报道",
+  "来源": "https://paper.people.com.cn/hwbwap/html/2023-06/20/content_25999343.htm",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0242",
+  "路径": "photos/B0242.webp",
+  "署名": "济南宣传网",
+  "来源": "http://www.jnxc.gov.cn/show-78-7676-1.html",
+  "图片链接": "http://www.jnxc.gov.cn/uploadfile/2025/0522/20250522042555476.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0243",
+  "路径": "photos/B0243.webp",
+  "署名": "《人民日报海外版》济南馆藏报道",
+  "来源": "https://paper.people.com.cn/hwbwap/html/2023-06/20/content_25999343.htm",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0244",
+  "路径": "photos/B0244.webp",
+  "署名": "人民日报海外版／央视网转载",
+  "来源": "https://news.cctv.com/2023/06/20/ARTIQWOESacr929MxEn8wIEZ230620.shtml",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0247",
+  "路径": "photos/B0247.webp",
+  "署名": "孔子博物馆官网",
+  "来源": "https://www.kzbwg.cn/news/my/768.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0252",
+  "路径": "photos/B0252.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5648",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210301/1614561369247018636.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0253",
+  "路径": "photos/B0253.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5966",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210525/1621905094310087917.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0254",
+  "路径": "photos/B0254.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=7434",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20240624/1719192541986087043.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0255",
+  "路径": "photos/B0255.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=6195",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210726/1627261758422050273.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0256",
+  "路径": "photos/B0256.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5441",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210104/1609730845106081470.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0257",
+  "路径": "photos/B0257.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=7291",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20231031/1698717285504066254.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0259",
+  "路径": "photos/B0259.webp",
+  "署名": "菏泽市博物馆官网",
+  "来源": "http://www.hzsmuseum.com/collection/show-10365.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0311",
+  "路径": "photos/B0311.webp",
+  "署名": "山西日报/山西新闻网",
+  "来源": "https://news.sxrb.com/GB/315075/10343481.html",
+  "图片链接": "https://news.sxrb.com/NMediaFile/2025/0627/MAIN202506270553356035367807814.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0312",
+  "路径": "photos/B0312.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/256.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690271889102596.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0323",
+  "路径": "photos/B0323.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=6708",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20220106/1641461433171045406.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0326",
+  "路径": "photos/B0326.webp",
+  "署名": "甘肃省文物局/红军长征胜利纪念馆",
+  "来源": "https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20200409/1586398663409193.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0327",
+  "路径": "photos/B0327.webp",
+  "署名": "菏泽市博物馆",
+  "来源": "http://www.hzsmuseum.com/collection/0-0-0-2.html",
+  "图片链接": "http://www.hzsmuseum.com/upload/202111/16/202111161707129218.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0328",
+  "路径": "photos/B0328.webp",
+  "署名": "探元/西夏陵博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/379796678015713280_%E8%A5%BF%E5%A4%8F%E5%BD%A9%E7%BB%98%E6%B3%A5%E5%A1%91%E7%BD%97%E6%B1%89%E5%83%8F.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2025-07-04/1ba97c96-9118-46d0-8199-5f453f1a3368.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0332",
+  "路径": "photos/B0332.webp",
+  "署名": "探元数字文物库/韩城市博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/300381890899083264_%E6%B1%89%E9%87%89%E9%99%B6%E4%BB%93.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/e15564c7-692b-4213-a747-fc793435bd32.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0333",
+  "路径": "photos/B0333.webp",
+  "署名": "黄河博物馆",
+  "来源": "http://www.yellowrivermuseum.com/mtscp/mzhww/201707/11/89410014361.html",
+  "图片链接": "http://www.yellowrivermuseum.com/files/headimg/W020180504532689976558.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0337",
+  "路径": "photos/B0337.webp",
+  "署名": "山西省文物局/大同市博物馆",
+  "来源": "https://wwj.shanxi.gov.cn/gzdt/sxxx/202212/t20221222_7656648.shtml",
+  "图片链接": "https://wwj.shanxi.gov.cn/gzdt/sxxx/202212/W020221222453110674421.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0338",
+  "路径": "photos/B0338.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn/?gcjinping/255.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690271746311298.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0341",
+  "路径": "photos/B0341.webp",
+  "署名": "山东博物馆",
+  "来源": "https://www.sdmuseum.com/art/2024/11/13/art_353162_961.html",
+  "图片链接": "https://www.sdmuseum.com/picture/0/a2d8b4aa96bc40d0a704f02ef719fa4c.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0352",
+  "路径": "photos/B0076.webp",
+  "署名": "甘肃日报／甘肃省文物局网站",
+  "来源": "https://www.gswbj.gov.cn/a/2020/04/09/4672.html",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0353",
+  "路径": "photos/B0353.webp",
+  "署名": "菏泽市博物馆",
+  "来源": "http://www.hzsmuseum.com/collection/0-0-0-2.html",
+  "图片链接": "http://www.hzsmuseum.com/upload/202111/16/202111161659277923.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0354",
+  "路径": "photos/B0354.webp",
+  "署名": "新华社/银川西夏陵区管理处",
+  "来源": "https://www.news.cn/ci/20260216/2ee44b433e66416aa07ec110b23dc334/c.html",
+  "图片链接": "https://www.news.cn/ci/20260216/2ee44b433e66416aa07ec110b23dc334/202602162ee44b433e66416aa07ec110b23dc334_XxjdzbC000066_20260215_CBMFN0A001.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0358",
+  "路径": "photos/B0358.webp",
+  "署名": "探元/韩城市博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/300385318282985472_%E6%B1%89%E5%BA%84%E5%9B%AD%E9%99%B6%E6%9C%9B%E6%A5%BC.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/a2111b8c-f5eb-4572-931a-1b7dec57fba0.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0359",
+  "路径": "photos/B0359.webp",
+  "署名": "黄河博物馆",
+  "来源": "http://www.yellowrivermuseum.com/mtscp/mzhww/201707/11/89410014356.html",
+  "图片链接": "http://www.yellowrivermuseum.com/files/headimg/2d68b812-7451-41ba-9cca-0fe04680a911.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0360",
+  "路径": "photos/B0360.webp",
+  "署名": "临夏州博物馆",
+  "来源": "https://www.lxzbwg.cn/Article/Content?ItemID=38c3d617-448a-4a95-a4fb-644b15b6d23c",
+  "图片链接": "https://www.lxzbwg.cn/Images/Upload/Image/20240102/6383978553817816104221846.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0362",
+  "路径": "photos/B0362.webp",
+  "署名": "固原博物馆",
+  "来源": "https://nxgybwg.com/list/cul/1663088288218148866/306",
+  "图片链接": "https://nxgybwg.com/attach/2018/12-10/small071a1b7cc208f2125e30a8cdebe59c841544449062.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0364",
+  "路径": "photos/B0364.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/257.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690271952767196.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0365",
+  "路径": "photos/B0365.webp",
+  "署名": "孔子博物馆",
+  "来源": "https://www.kzbwg.cn/diancang/zhenpin/zmyd/1062.html",
+  "图片链接": "https://www.kzbwg.cn/d/file/uploads/allimg/200522/2-2005221422345V.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0367",
+  "路径": "photos/B0367.webp",
+  "署名": "山东省委宣传部/山东博物馆",
+  "来源": "https://www.sdxc.gov.cn/sy/xcdt/202110/t20211011_9268864.htm",
+  "图片链接": "https://region-shandong-resource.xuexi.cn/image/1006/upload/202110/5e73606dacba4d1e8729da113a1320cf.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0373",
+  "路径": "photos/B0373.webp",
+  "署名": "洛阳博物馆/成都博物馆提供",
+  "来源": "https://www.lymuseum.cn/lbmoment/1637.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/article/81/1_1612944235_6007334.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0375",
+  "路径": "photos/B0375.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=3549",
+  "图片链接": "http://www.jiningmuseum.com/upload/2020/7/27/92b2d3fa-e7d0-4799-bc0c-f84de9b2cb9d.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0379",
+  "路径": "photos/B0379.webp",
+  "署名": "菏泽市博物馆",
+  "来源": "http://www.hzsmuseum.com/collection/0-0-0-2.html",
+  "图片链接": "http://www.hzsmuseum.com/upload/202111/16/202111161710381870.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0381",
+  "路径": "photos/B0381.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=189",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200713/2-200G3163IU00.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0383",
+  "路径": "photos/B0383.webp",
+  "署名": "西部网/陕西历史博物馆",
+  "来源": "https://qidian.sxtvs.com/timing/share/content/10514539",
+  "图片链接": "https://assets.qidian.sxtvs.com/data/img/2024/06/27/4YlJ9tacOYrhjx17If1F605629.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0385",
+  "路径": "photos/B0385.webp",
+  "署名": "临夏州博物馆",
+  "来源": "https://www.lxzbwg.cn/Article/Content?ItemID=a022fbca-b659-4912-b255-afb3c6031d7e",
+  "图片链接": "https://www.lxzbwg.cn/Images/Upload/Image/20240106/6384015190650815695442721.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0388",
+  "路径": "photos/B0388.webp",
+  "署名": "山西大同大学/大同市博物馆",
+  "来源": "http://lswhyc.sxdtdx.edu.cn/news-show-456.html",
+  "图片链接": "http://lswhyc.sxdtdx.edu.cn/uploadfile/95/Attachment/73e2af2f3d.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0389",
+  "路径": "photos/B0389.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn/?gcjinping/254.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690271504847141.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0391",
+  "路径": "photos/B0391.webp",
+  "署名": "山东博物馆",
+  "来源": "https://www.sdmuseum.com/art/2024/11/12/art_353162_950.html",
+  "图片链接": "https://www.sdmuseum.com/picture/0/97032db53ff24a4488362d91570a238a.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0394",
+  "路径": "photos/B0394.webp",
+  "署名": "延安革命纪念馆",
+  "来源": "http://www.yagmjnd.gov.cn/wwzy/wwjs/1557553289808076802.html",
+  "图片链接": "http://www.yagmjnd.gov.cn/upload/jnd/2022/08/11/202208111023197792522.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0395",
+  "路径": "photos/B0395.webp",
+  "署名": "开封网/开封市博物馆",
+  "来源": "https://www.kf.cn/c/2024-05-17/885586.shtml",
+  "图片链接": "https://www.kf.cn/upload/resources/image/2024/05/17/533571_700x4096.jpeg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0401",
+  "路径": "photos/B0401.webp",
+  "署名": "秦始皇帝陵博物院",
+  "来源": "https://www.bmy.com.cn/news/news/425.html",
+  "图片链接": "https://www.bmy.com.cn/Uploads/Picture/2023/05/06/s64561926c868c.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0402",
+  "路径": "photos/B0402.webp",
+  "署名": "甘肃省文物局/红军长征胜利纪念馆",
+  "来源": "https://www.gswbj.gov.cn/a/2020/04/09/4672_2.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20200409/1586398606405128.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0403",
+  "路径": "photos/B0403.webp",
+  "署名": "探元数字文物库/菏泽市博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/287464201230745600_%E5%85%83%E9%BE%99%E6%B3%89%E7%AA%91%E9%9D%92%E9%87%89%E5%A6%82%E6%84%8F%E4%BA%91%E6%8A%8A%E6%9D%AF.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2024-10-28/396de2a5-2e5c-411e-b3ea-8e462a24127a.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0405",
+  "路径": "photos/B0405.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://beilin-museum.com/index.php?m=home&c=View&a=index&aid=3379",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20220428/2-22042P9462U23.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0408",
+  "路径": "photos/B0408.webp",
+  "署名": "探元/韩城市博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/300385945348210688_%E8%A5%BF%E5%91%A8%E5%8F%94%E5%85%83%E7%88%B6%E7%9B%A8.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2024-12-02/6d249904-e5f4-42c4-9132-0d5436ecf3f4.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0410",
+  "路径": "photos/B0410.webp",
+  "署名": "临汾日报/临汾市博物馆",
+  "来源": "https://finance.sina.com.cn/wm/2026-06-15/doc-inicpewh9847284.shtml",
+  "图片链接": "https://n.sinaimg.cn/spider20260615/667/w395h272/20260615/5e9a-e74f2fa0cdf53cb6aaed0ae792edee10.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0411",
+  "路径": "photos/B0411.webp",
+  "署名": "河南博物院/固原博物馆",
+  "来源": "https://www.chnmus.net/clzl/2012-12/19/content_131291.htm",
+  "图片链接": "https://www.chnmus.net/images/attachement/jpg/site2/20121219/00248121d8eb123bbaa314.JPG",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0413",
+  "路径": "photos/B0413.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/252.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690270710111128.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0415",
+  "路径": "photos/B0415.webp",
+  "署名": "山东博物馆",
+  "来源": "https://www.sdmuseum.com/art/2024/11/12/art_353162_949.html",
+  "图片链接": "https://www.sdmuseum.com/picture/0/e200e7414ab24203b865e8f9a97c390e.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0417",
+  "路径": "photos/B0417.webp",
+  "署名": "甘肃省文物局/庆城县博物馆",
+  "来源": "https://www.gswbj.gov.cn/a/2024/06/28/20966.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20240628/1719534830995383.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0422",
+  "路径": "photos/B0422.webp",
+  "署名": "齐鲁壹点/济南市博物馆",
+  "来源": "https://www.ql1d.com/general/26142257.html",
+  "图片链接": "https://video.qiluyidian.net/17482646677378239_web.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0425",
+  "路径": "photos/B0425.webp",
+  "署名": "秦始皇帝陵博物院",
+  "来源": "https://bmy.com.cn/news/news/420.html",
+  "图片链接": "https://bmy.com.cn/Uploads/Picture/2023/05/06/s64561792b66bc.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0426",
+  "路径": "photos/B0426.webp",
+  "署名": "菏泽市博物馆",
+  "来源": "http://www.hzsmuseum.com/collection.html",
+  "图片链接": "http://www.hzsmuseum.com/upload/202111/16/202111161552437069.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0430",
+  "路径": "photos/B0430.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/detail/417.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618b9811f090d.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0433",
+  "路径": "photos/B0433.webp",
+  "署名": "澎湃新闻/腾讯新闻",
+  "来源": "https://news.qq.com/rain/a/20251027A01VIJ00",
+  "图片链接": "https://images.shobserver.com/img/2025/10/27/l_CB20251027090658936069.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0435",
+  "路径": "photos/B0435.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/568.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230814/1691996833875032.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0444",
+  "路径": "photos/B0444.webp",
+  "署名": "探元/济南市博物馆",
+  "来源": "https://tanyuan.qq.com/relic/wechat/225493217628389377_%E5%85%83%E4%BB%A3%E7%9B%9B%E6%87%8B%E7%A7%8B%E6%BA%AA%E5%9E%82%E9%92%93%E5%9B%BE%E8%BD%B4.html",
+  "图片链接": "https://static.tanyuan.qq.com/public/assets/cover/2024-03-12/a514f84e-dd2c-4719-9e2e-42d74b9ec3f9.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0445",
+  "路径": "photos/B0445.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=7508",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20241028/1730096464932007408.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0446",
+  "路径": "photos/B0446.webp",
+  "署名": "甘肃省文物局/甘肃省博物馆",
+  "来源": "https://www.gswbj.gov.cn/a/2021/04/29/8848.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20210429/1619660141537790.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0452",
+  "路径": "photos/B0452.webp",
+  "署名": "临夏州博物馆",
+  "来源": "https://www.lxzbwg.cn/Article/Content?ItemID=9376ae30-f774-432a-9a19-5251bea18e38",
+  "图片链接": "https://www.lxzbwg.cn/Images/Upload/Image/20240102/6383978777545121842157657.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0453",
+  "路径": "photos/B0453.webp",
+  "署名": "澎湃新闻/腾讯新闻",
+  "来源": "https://news.qq.com/rain/a/20251027A01VIJ00",
+  "图片链接": "https://images.shobserver.com/img/2025/10/27/l_CB20251027085813617098.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0455",
+  "路径": "photos/B0455.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/236.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230724/1690190623820325.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0456",
+  "路径": "photos/B0456.webp",
+  "署名": "宁夏博物馆",
+  "来源": "https://www.nxbwg.com/engine2/d/26983584/5772983/0/4782190",
+  "图片链接": "https://p.ananas.chaoxing.com/star3/origin/0e164a152de42bb2bccf8adbbe93654a.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0459",
+  "路径": "photos/B0459.webp",
+  "署名": "甘肃省文物局",
+  "来源": "https://www.gswbj.gov.cn/a/2024/06/28/20966.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20240628/1719534841328630.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0460",
+  "路径": "photos/B0460.webp",
+  "署名": "西部网/延安革命纪念馆",
+  "来源": "https://toutiao.cnwest.com/data/sxtt/share/news/2021/05/01/content_1564691.html",
+  "图片链接": "http://img.cnwest.com/a/10001/202105/01/9a725c6ac3a64cc60eaea05014b02667.jpeg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0463",
+  "路径": "photos/B0463.webp",
+  "署名": "洛阳博物馆/成都博物馆提供",
+  "来源": "https://www.lymuseum.cn/lbmoment/1637.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/article/81/1_1612944513_583391.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0465",
+  "路径": "photos/B0465.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5886",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210506/1620262777746030404.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0466",
+  "路径": "photos/B0466.webp",
+  "署名": "中国网记者郑伟",
+  "来源": "https://www.gswbj.gov.cn/a/2023/08/08/18071.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20230808/1691462961421099.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0467",
+  "路径": "photos/B0467.webp",
+  "署名": "秦始皇帝陵博物院",
+  "来源": "https://bmy.com.cn/news/news/417.html",
+  "图片链接": "https://bmy.com.cn/Uploads/Picture/2023/05/06/s6456127ea0719.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0472",
+  "路径": "photos/B0472.webp",
+  "署名": "临夏州博物馆",
+  "来源": "https://www.lxzbwg.cn/Article/Content?ItemID=7a2e2325-7a8e-46e5-b30d-e4bea1550b8c",
+  "图片链接": "https://www.lxzbwg.cn/Images/Upload/Image/20240106/6384015055549441395067192.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0475",
+  "路径": "photos/B0475.webp",
+  "署名": "天水市博物馆",
+  "来源": "http://tssbwg.com.cn?gcjinping/229.html",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230724/1690189833208192.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0487",
+  "路径": "photos/B0487.webp",
+  "署名": "秦始皇帝陵博物院",
+  "来源": "https://bmy.com.cn/news/news/383.html",
+  "图片链接": "https://bmy.com.cn/Uploads/Picture/2023/05/06/s6455d3a6625ed.png",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0489",
+  "路径": "photos/B0489.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://beilin-museum.com/index.php?m=home&c=View&a=index&aid=2590",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20210903/2-210Z30942134M.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0493",
+  "路径": "photos/B0493.webp",
+  "署名": "固原博物馆",
+  "来源": "https://nxgybwg.com/list/cul/1663088288218148866/265",
+  "图片链接": "https://nxgybwg.com/attach/2018/11-22/small6da7f406aead619b52c5733b63e34a981544448802.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0500",
+  "路径": "photos/B0500.webp",
+  "署名": "延安革命纪念馆/印记·革命文物",
+  "来源": "https://www.hsjycc.com/c/2021/0517/2062770.shtml",
+  "图片链接": "https://www.hsjycc.com/upload/resources/image/2021/05/17/474676.jpg",
+  "授权": "未核实"
+ },
+ {
+  "藏品唯一编号": "B0062",
+  "路径": "photos/B0062-pic.png",
+  "署名": "中国甘肃网 · 彩陶王图版，临夏州博物馆展出复刻件",
+  "来源": "https://gansu.gscn.com.cn/system/2023/05/08/012954914.shtml",
+  "图片链接": "http://www.gscn.com.cn/pic/003/015/511/00301551197_f4d167aa.png",
+  "授权": "待核实",
+  "图注": "彩陶王图版，临夏州博物馆展出复刻件",
+  "页面标题": "奏响千年文明璀璨乐章——写在“文明汇聚·光耀河州——史前文化临夏论坛”开幕之际_临夏_中国甘肃网"
+ },
+ {
+  "藏品唯一编号": "B0063",
+  "路径": "photos/B0063-pic.png",
+  "署名": "临夏州文广旅游局 · 盆底星斗纹与内壁水波纹",
+  "来源": "https://wglj.linxia.gov.cn/wlj/xwdt/zdgz/WWBH/art/2026/art_b7f1120919104608a88c6080a6de4c16.html",
+  "图片链接": "https://wglj.linxia.gov.cn/cms_files/filemanager/1325419229/picture/202611/5491340315234c86be02f94e1929d6c0.png",
+  "授权": "待核实",
+  "图注": "盆底星斗纹与内壁水波纹",
+  "页面标题": "触摸河州文脉　读懂临夏文物"
+ },
+ {
+  "藏品唯一编号": "B0064",
+  "路径": "photos/B0064-pic.png",
+  "署名": "中国甘肃网 · 林家遗址出土铜刀",
+  "来源": "https://gansu.gscn.com.cn/system/2023/05/08/012954914.shtml",
+  "图片链接": "http://www.gscn.com.cn/pic/003/015/511/00301551199_43bdc299.png",
+  "授权": "待核实",
+  "图注": "林家遗址出土铜刀",
+  "页面标题": "奏响千年文明璀璨乐章——写在“文明汇聚·光耀河州——史前文化临夏论坛”开幕之际_临夏_中国甘肃网"
+ },
+ {
+  "藏品唯一编号": "B0068",
+  "路径": "photos/B0068-pic.jpg",
+  "署名": "甘肃馆藏精品 · 穆泰墓出土，兽面",
+  "来源": "https://www.sohu.com/a/488624849_121106869",
+  "图片链接": "https://p3.itc.cn/q_70/images03/20210908/7c4eb9f595b94f17b47d4d95f6ab8328.jpeg",
+  "授权": "待核实",
+  "图注": "穆泰墓出土，兽面",
+  "页面标题": "甘肃馆藏精品丨彩绘镇墓兽_庆城县"
+ },
+ {
+  "藏品唯一编号": "B0069",
+  "路径": "photos/B0069-pic.jpg",
+  "署名": "新浪收藏·甘肃庆阳的博物馆馆藏文物撷珍 · 三孔玉刀图版",
+  "来源": "https://collection.sina.com.cn/jczs/20130828/1656125386.shtml",
+  "图片链接": "http://collection.sinaimg.cn/jczs/20130828/U5566P1081T2D125386F6DT20130828165614.jpg",
+  "授权": "待核实",
+  "图注": "三孔玉刀图版",
+  "页面标题": "甘肃庆阳的博物馆馆藏文物撷珍_鉴藏知识_新浪收藏_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0094",
+  "路径": "photos/B0094-pic.jpg",
+  "署名": "吾乡大藏·固原 · 一对武士俑中的一尊",
+  "来源": "https://gyxww.net/content/20251027/131334.html",
+  "图片链接": "https://images.shobserver.com/img/2025/10/17/l_CB20251017182747399026.jpg",
+  "授权": "待核实",
+  "图注": "一对武士俑中的一尊",
+  "页面标题": "吾乡大藏·固原丨金银壶，玻璃杯，萧关如铁月如水 - 吾乡大藏·固原丨金银壶，玻璃杯，萧关如铁月如水 - 固原新闻网"
+ },
+ {
+  "藏品唯一编号": "B0112",
+  "路径": "photos/B0112-pic.jpg",
+  "署名": "新华网·内蒙古日报 · 图注尺寸130×136厘米",
+  "来源": "https://nmg.news.cn//20250924/be5bbebf67f6468eb2523b9339f1c459/c.html",
+  "图片链接": "https://nmg.news.cn/20250924/be5bbebf67f6468eb2523b9339f1c459/20250924be5bbebf67f6468eb2523b9339f1c459_202509245278f15046c8493096b94cf4d4868b2a.jpg",
+  "授权": "待核实",
+  "图注": "图注尺寸130×136厘米",
+  "页面标题": "精彩的“无字史书”- 新华网内蒙古频道"
+ },
+ {
+  "藏品唯一编号": "B0120",
+  "路径": "photos/B0120-pic.jpg",
+  "署名": "鄂尔多斯市文化和旅游局 · 1982年出土",
+  "来源": "https://wlj.ordos.gov.cn/zyml_138809/whyc/202507/t20250717_1790162.html",
+  "图片链接": "https://wlj.ordos.gov.cn/zyml_138809/whyc/202507/W020260725629425068689.jpg",
+  "授权": "待核实",
+  "图注": "1982年出土",
+  "页面标题": "【北疆文化之文物鉴赏】西夏褐釉剔花莲花口瓷瓶_鄂尔多斯市文化和旅游局"
+ },
+ {
+  "藏品唯一编号": "B0123",
+  "路径": "photos/B0123-pic.png",
+  "署名": "鄂尔多斯市博物院参展报道 · 镶贝壳金冠饰，又称匈奴金凤冠",
+  "来源": "https://tech.ifeng.com/c/8PzmJfQe8d2",
+  "图片链接": "https://x0.ifengimg.com/res/2023/3357B464EE949E3653160A91D858E351859B9B56_size426_w600_h945.png",
+  "授权": "待核实",
+  "图注": "镶贝壳金冠饰，又称匈奴金凤冠",
+  "页面标题": "鄂尔多斯市博物院参与“博物馆文创新品推广周”活动，29款文创产品亮相抖音电商_凤凰网"
+ },
+ {
+  "藏品唯一编号": "B0127",
+  "路径": "photos/B0127-pic.jpg",
+  "署名": "内蒙古自治区人民政府 · 直径17.57厘米",
+  "来源": "https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202407/t20240729_2548303.html",
+  "图片链接": "https://www.nmg.gov.cn/asnmg/yxnmg/lsrw/rwls/202407/W020240729584885499374_ORIGIN.jpg",
+  "授权": "待核实",
+  "图注": "直径17.57厘米",
+  "页面标题": "【北疆文化·文物说】西汉瓦当韵味浓_\n        内蒙古自治区人民政府"
+ },
+ {
+  "藏品唯一编号": "B0176",
+  "路径": "photos/B0176-pic.png",
+  "署名": "山西博物院公众号·新浪转载 · 彩绘蟠龙盘",
+  "来源": "https://finance.sina.com.cn/jjxw/2024-07-05/doc-incazvwp7631465.shtml",
+  "图片链接": "https://n.sinaimg.cn/sinakd20240705s/265/w640h425/20240705/8c17-5deacce07608507f21e40e0aaed87c65.png",
+  "授权": "待核实",
+  "图注": "彩绘蟠龙盘",
+  "页面标题": "深度解读来了！带你认识中考题里的山西博物院藏文物_新浪财经_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0241",
+  "路径": "photos/B0241-pic.png",
+  "署名": "北京日报客户端 · 双翼各载一壶",
+  "来源": "https://xinwen.bjd.com.cn/content/s69c15491d5dedd6a22f4a421.html",
+  "图片链接": "https://static.bjd.com.cn/dams-res/mps/image/202603/23/69c0fa55d5de1a2dcc808e50.png",
+  "授权": "待核实",
+  "图注": "双翼各载一壶",
+  "页面标题": "快上车！这列火车上的旅伴年龄高达4000岁！"
+ },
+ {
+  "藏品唯一编号": "B0309",
+  "路径": "photos/B0309-pic.jpg",
+  "署名": "山西省文物局 · 庞杜遗址铜方簋资料图",
+  "来源": "https://wwj.shanxi.gov.cn/gzdt/szdt/202312/t20231225_9453144.shtml",
+  "图片链接": "https://wwj.shanxi.gov.cn/gzdt/szdt/202312/W020231225749867748182.jpg",
+  "授权": "待核实",
+  "图注": "庞杜遗址铜方簋资料图",
+  "页面标题": "山西省文物局网站"
+ },
+ {
+  "藏品唯一编号": "B0321",
+  "路径": "photos/B0321-pic.jpg",
+  "署名": "洛阳博物馆 · 曹魏正始石经",
+  "来源": "https://www.lymuseum.cn/shike/303.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/article/49/1_1425979813_4826660.jpg",
+  "授权": "待核实",
+  "图注": "曹魏正始石经",
+  "页面标题": "正始石经_石刻_典藏精选_洛阳博物馆"
+ },
+ {
+  "藏品唯一编号": "B0339",
+  "路径": "photos/B0339-pic.jpg",
+  "署名": "孔子博物馆 · 孔府五供合照，香炉位于正中",
+  "来源": "https://confuciusmuseum.cn/diancang/zhenpin/jsq/189.html",
+  "图片链接": "https://confuciusmuseum.cn/d/file/uploads/allimg/171004/1-1G004193356.jpg",
+  "授权": "待核实",
+  "图注": "孔府五供合照，香炉位于正中",
+  "页面标题": "明兽面纹掐丝法琅五供-孔子博物馆"
+ },
+ {
+  "藏品唯一编号": "B0346",
+  "路径": "photos/B0346-pic.jpg",
+  "署名": "读者云门户 · 清邑义和团旗帜",
+  "来源": "http://mylib.nlc.cn/allSearch/searchDetail?fid=RW0000ZZA0584&indexName=data_531&searchType=&showType=1",
+  "图片链接": "http://read.nlc.cn/doc3/data10/lzp_laozhaopian/20150804_01//2569945/0001.jpg",
+  "授权": "待核实",
+  "图注": "清邑义和团旗帜",
+  "页面标题": "读者云门户"
+ },
+ {
+  "藏品唯一编号": "B0349",
+  "路径": "photos/B0349.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5550",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210201/1612142219462082450.jpg",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0350",
+  "路径": "photos/B0350-pic.jpg",
+  "署名": "鸳鸯池遗址文物展报道 · 单耳单鋬彩陶筒状杯",
+  "来源": "https://i.ifeng.com/c/89tvIG7nvQj",
+  "图片链接": "https://x0.ifengimg.com/ucms/2021_40/2F38F3251B4310C55EC5B69C713608B86C0D86BC_size23_w672_h446.jpg",
+  "授权": "待核实",
+  "图注": "单耳单鋬彩陶筒状杯",
+  "页面标题": "国宝省亲！阔别金昌48年 鸳鸯池遗址出土文物首展_凤凰网"
+ },
+ {
+  "藏品唯一编号": "B0369",
+  "路径": "photos/B0369-pic.jpg",
+  "署名": "甘肃馆藏精品 · 穆泰墓出土，人面",
+  "来源": "https://www.sohu.com/a/488624849_121106869",
+  "图片链接": "https://p1.itc.cn/q_70/images03/20210908/efd5baf991b94e5e81cb6fb42f7f8896.jpeg",
+  "授权": "待核实",
+  "图注": "穆泰墓出土，人面",
+  "页面标题": "甘肃馆藏精品丨彩绘镇墓兽_庆城县"
+ },
+ {
+  "藏品唯一编号": "B0380",
+  "路径": "photos/B0380-pic.jpg",
+  "署名": "经济观察网 · 红砂岩石雕力士志文支座展柜合照",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/EB501C7EAFBA890DC4CC018BA0D94728.jpeg",
+  "授权": "待核实",
+  "图注": "红砂岩石雕力士志文支座展柜合照",
+  "页面标题": "存在了189年的西夏王朝，留下了哪些珍宝？｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0384",
+  "路径": "photos/B0384-pic.png",
+  "署名": "文物说话·韵味韩城 · 木山子雕刻局部",
+  "来源": "http://pahcw.wnzfw.gov.cn/c/2024/1025/889491.shtml",
+  "图片链接": "http://pahcw.wnzfw.gov.cn/upload/resources/image/2024/10/25/304753_700x700.png",
+  "授权": "待核实",
+  "图注": "木山子雕刻局部",
+  "页面标题": "【文物说话·韵味韩城】工匠级文物作品——木山子根雕 - 文化旅游 - 韩城政法网"
+ },
+ {
+  "藏品唯一编号": "B0397",
+  "路径": "photos/B0397-pic.png",
+  "署名": "列备五都·洛阳博物馆 · 三人倒立杂技俑",
+  "来源": "https://cdmuseum.com/xinwen/202103/2234.html",
+  "图片链接": "https://cdmuseum.com/public/uploads/ueditor/images/20210330/1617072343410237.png",
+  "授权": "待核实",
+  "图注": "三人倒立杂技俑",
+  "页面标题": "列备五都丨假如生活在汉代：洛阳城里看花灯 - 成都博物馆"
+ },
+ {
+  "藏品唯一编号": "B0399",
+  "路径": "photos/B0399-pic.png",
+  "署名": "济宁市文化和旅游局 · 龙泉青瓷荷叶形盘",
+  "来源": "https://whlyj.jining.gov.cn/art/2020/12/1/art_65778_2705571.html",
+  "图片链接": "https://whlyj.jining.gov.cn/picture/-1/2dd9e92edec54ae29280607e64d4aab5.png",
+  "授权": "待核实",
+  "图注": "龙泉青瓷荷叶形盘",
+  "页面标题": "济宁市文化和旅游局 馆藏精品 元龙泉青瓷荷叶形盘"
+ },
+ {
+  "藏品唯一编号": "B0423",
+  "路径": "photos/B0423.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=5832",
+  "图片链接": "https://www.jiningmuseum.com/uploadimg/jsp/upload/image/20210419/1618795129042075783.jpg",
+  "授权": "待核实"
+ },
+ {
+  "藏品唯一编号": "B0432",
+  "路径": "photos/B0432-pic.jpg",
+  "署名": "镇馆之宝专题报道 · 西周铜簋，口径19.6厘米",
+  "来源": "https://www.peopleapp.com/rmharticle/30010144244",
+  "图片链接": "https://rmrbcmsonline.peopleapp.com/upload/zw/bjh_image/1558173087_ef007467c4514a1cca4004c789df5aaa.jpeg",
+  "授权": "待核实",
+  "图注": "西周铜簋，口径19.6厘米",
+  "页面标题": "综合广播｜三位美女带你从远古走来，博物馆里还有……_山西广播电视台融媒体"
+ },
+ {
+  "藏品唯一编号": "B0469",
+  "路径": "photos/B0469-pic.jpg",
+  "署名": "新浪新闻·源磨耶墓志介绍 · 墓志图版",
+  "来源": "https://www.sina.cn/news/detail/5325932912705826.html",
+  "图片链接": "http://wx3.sinaimg.cn/middle/9c5225b4ly1ifi8e2e3ykj225v22s1kz.jpg",
+  "授权": "待核实",
+  "图注": "墓志图版",
+  "页面标题": "源磨耶墓志介绍_新浪新闻"
+ },
+ {
+  "藏品唯一编号": "B0473",
+  "路径": "photos/B0473-pic.jpg",
+  "署名": "上海博物馆 · 图四，左为李贤墓执团扇侍女",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_31900508",
+  "图片链接": "https://imgpai.thepaper.cn/pphimage/20251105/745ebf63-1ebc-498e-8c87-ac771da7c7ef.jpg",
+  "授权": "待核实",
+  "图注": "图四，左为李贤墓执团扇侍女",
+  "页面标题": "特展细读丨固原北周李贤墓、隋代史射勿墓壁画_澎湃号·湃客_澎湃新闻-The Paper"
+ },
+ {
+  "藏品唯一编号": "B0481",
+  "路径": "photos/B0481-pic.jpg",
+  "署名": "大河网 · 三彩抱鸭女俑瓶",
+  "来源": "https://news.qq.com/rain/a/20250509A03OSB00",
+  "图片链接": "https://inews.gtimg.com/om_bt/OKv9PB8YWXJ6-w2dfrjRM7DRpbI5aRC182yxWUQowlR7YAA/641",
+  "授权": "待核实",
+  "图注": "三彩抱鸭女俑瓶",
+  "页面标题": "闪耀吧！中华宝藏丨​大唐少女的抱鸭Plog_腾讯新闻"
+ },
+ {
+  "藏品唯一编号": "B0484",
+  "路径": "photos/B0484-pic.png",
+  "署名": "齐鲁瑰宝专题报道 · 济南市博物馆藏",
+  "来源": "https://ql1d.com/general/23019434.html",
+  "图片链接": "https://img.qiluyidian.net/202411625df9c8ca6c69bb0aa280d60343944ae.jpg",
+  "授权": "待核实",
+  "图注": "济南市博物馆藏",
+  "页面标题": "寻龙记 | 龍、龖、龘……齐鲁瑰宝中藏着这么多“中国龙”？-齐鲁晚报·齐鲁壹点"
+ },
+ {
+  "藏品唯一编号": "B0499",
+  "路径": "photos/B0499-pic.jpg",
+  "署名": "香港古物古迹办事处 · 穆泰墓陶俑合照，左为滑稽戏俑",
+  "来源": "https://www.amo.gov.hk/sc/about-us/online-articles/20250807/index.html",
+  "图片链接": "https://www.amo.gov.hk/filemanager/amo/en/content_2105/79-2.jpg",
+  "授权": "待核实",
+  "图注": "穆泰墓陶俑合照，左为滑稽戏俑",
+  "页面标题": "古物古蹟办事处 - 网上文章 (2105)"
+ },
+ {
+  "藏品唯一编号": "B0002",
+  "路径": "photos/B0002.jpg",
+  "署名": "m.gmw.cn",
+  "来源": "https://m.gmw.cn/2023-08/31/content_1303500235.htm",
+  "图片链接": "https://imgm.gmw.cn/attachement/jpg/site215/20230831/5563119346890881005.jpg",
+  "授权": "未核实",
+  "图注": "喇家遗址出土的黄河磬王。照片摄于青海省博物馆，图注注明青海省文物考古研究院藏，项目馆名为展出单位。",
+  "页面标题": "青海之美 探宝之旅 | 四千年前这碗面，背后的信息量有点大！"
+ },
+ {
+  "藏品唯一编号": "B0024",
+  "路径": "photos/B0024.webp",
+  "署名": "四川博物院 · Google 艺术与文化",
+  "来源": "https://artsandculture.google.com/asset/the-portrait-brick-of-queen-mother-of-the-west-unknown/KQE-cApRfah60A?hl=zh-cn",
+  "图片链接": "https://lh3.googleusercontent.com/ci/ACXH6OMmHi93jJpIAvlkdXgHg-cMcGRtIbla2Vt0NuRALRTq-7-yrR1megPMGI6Um6F2dDzHobwPww",
+  "授权": "未核实",
+  "图注": "四川博物院在 Google 艺术与文化发布的西王母画像砖。",
+  "页面标题": "西王母画像砖 - 不详 — Google 艺术与文化"
+ },
+ {
+  "藏品唯一编号": "B0038",
+  "路径": "photos/B0038.webp",
+  "署名": "www.ganzitv.com",
+  "来源": "https://www.ganzitv.com/cms/a/13390913/content",
+  "图片链接": "https://alifile.ganzitv.com/20190517/b15a36f49ef3c5e80c201d222a6fcf02/b15a36f49ef3c5e80c201d222a6fcf02.png",
+  "授权": "未核实",
+  "图注": "圣洁甘孜2019年现场报道，明确列出1985年新龙县古日乡出土的蛇纹铜镜，年代及题名与本项目原资料一致。另一来源对年代有不同说法。",
+  "页面标题": "圣洁甘孜"
+ },
+ {
+  "藏品唯一编号": "B0039",
+  "路径": "photos/B0039.webp",
+  "署名": "www.ganzitv.com",
+  "来源": "https://www.ganzitv.com/cms/a/13390913/content",
+  "图片链接": "https://alifile.ganzitv.com/20190517/e385c872a0e6b8b7b1b2ec15c808d59e/e385c872a0e6b8b7b1b2ec15c808d59e.png",
+  "授权": "未核实",
+  "图注": "圣洁甘孜同篇报道的格山铜剑，含展签、剑身和剑柄细节。为四格拼图。",
+  "页面标题": "圣洁甘孜"
+ },
+ {
+  "藏品唯一编号": "B0059",
+  "路径": "photos/B0059.jpg",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/museums/4w18aku",
+  "图片链接": "https://pic.yupoo.com/fotomag/5b07ec91/35c28d19.jpg",
+  "授权": "未核实",
+  "图注": "天水市博物馆专题，宋磁州窑珍珠地刻牡丹纹瓷枕。",
+  "页面标题": "天水市博物馆 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0067",
+  "路径": "photos/B0067.webp",
+  "署名": "m.sohu.com",
+  "来源": "https://m.sohu.com/a/926083714_120684009/",
+  "图片链接": "https://q1.itc.cn/q_70/images03/20250820/24ec99b2930c45cca057b32cc932aeec.jpeg",
+  "授权": "未核实",
+  "图注": "庆城县博物馆专题介绍的正方形新莽铜诏版，版面长宽各25厘米，篆文九行。",
+  "页面标题": "【文博庆阳】庆城县博物馆：千年文物在时代浪潮中焕发生机_活动_文化_展厅"
+ },
+ {
+  "藏品唯一编号": "B0113",
+  "路径": "photos/B0113.jpg",
+  "署名": "掌上巴彦淖尔",
+  "来源": "https://www.sohu.com/a/233402198_201317",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180530/1fcf3f8a7a71478789bd9756044594ac.jpeg",
+  "授权": "未核实",
+  "图注": "同页两件岩画中，另一件与原库B0112太阳神岩画一致。本件为横向岩面，四个人面特征与白齐沟人面天神岩画相符。",
+  "页面标题": "河套文化博物院竟藏有这些国宝！背后的故事同样精彩"
+ },
+ {
+  "藏品唯一编号": "B0114",
+  "路径": "photos/B0114.webp",
+  "署名": "《内蒙古日报》",
+  "来源": "https://m.nmgnews.com.cn/bjwh/system/2025/04/01/030124838.shtml",
+  "图片链接": "http://pic1.nmgnews.com.cn/003/008/526/00300852687_46d2590a.jpg",
+  "授权": "未核实",
+  "图注": "内蒙古新闻网的骨尺专题图版，含版面文字。",
+  "页面标题": "北疆文化·文物说丨测古量今汉骨尺-文化-内蒙古新闻网"
+ },
+ {
+  "藏品唯一编号": "B0802",
+  "路径": "photos/B0802.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/be35fa4023574d10aeaab12e0bbbea9fsoi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "展览图中两柄短剑并列，展签题为双兽首铜短剑。",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0803",
+  "路径": "photos/B0803.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/408ca07c60b94663b8abe8f8a9e119c8.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏黑釉剔刻牡丹花纹瓷经瓶",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0804",
+  "路径": "photos/B0804.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/fad73a9f04d9410ea61dd7cf6dab5488.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 战国带盖铜鍪",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0162",
+  "路径": "photos/B0162.jpg",
+  "署名": "www.thepaper.cn",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_12513482",
+  "图片链接": "https://imagepphcloud.thepaper.cn/pph/image/129/735/514.jpg",
+  "授权": "未核实",
+  "图注": "报道图注明确为陕甘宁边区奖给黑玉祥的纺车。",
+  "页面标题": "女劳动英雄黑玉祥，这是给你的挑战书！_澎湃号·政务_澎湃新闻-The Paper"
+ },
+ {
+  "藏品唯一编号": "B0198",
+  "路径": "photos/B0198.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/389619598_526303",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20200420/0b69993c852142d9b44431398b616f00.jpeg",
+  "授权": "未核实",
+  "图注": "原图注为大同市博物馆藏司马金龙墓铭原石，铭文以“之铭”结尾。",
+  "页面标题": "拍案 | 司马金龙墓里，何止木板漆画屏风，这组刻石也了不起！_墓表"
+ },
+ {
+  "藏品唯一编号": "B0235",
+  "路径": "photos/B0235.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/383055663_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20200325/9a56f030dab0483da2343fa042606354.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆专题图录所载西汉《孙子兵法》《孙膑兵法》竹简，图为其中部分简牍。",
+  "页面标题": "一周一馆——山东博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_山东省"
+ },
+ {
+  "藏品唯一编号": "B0806",
+  "路径": "photos/B0806.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/d011e9fbe62e4ee4a610b6e4774eadfdsoi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "固原博物馆 · 新石器时代双耳偏口彩陶壶",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0807",
+  "路径": "photos/B0807.webp",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/events/66bshl1",
+  "图片链接": "https://pic.yupoo.com/fotomag/294db07e/2dbb8600.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆 · 唐长沙窑犀牛瓷枕",
+  "页面标题": "「瓷意万象」济南市博物馆藏瓷器展 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0808",
+  "路径": "photos/B0808.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/5ade349e988448569a74c3b7d27f78f5.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏铜鎏金卧牛",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0809",
+  "路径": "photos/B0809.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/683687933_121124336",
+  "图片链接": "https://p2.itc.cn/q_70/images03/20230609/331047e9d8d349949aa54b916331b56a.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 元赵孟頫雪赋卷",
+  "页面标题": "第三届“文物墨影 纸上春秋”行走的思政课山东博物馆经典馆藏书法文物志愿服务校园行活动——文物介绍_史晨_黄庭_王羲之"
+ },
+ {
+  "藏品唯一编号": "B0810",
+  "路径": "photos/B0810.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/c440a880c8cc4f54bce6f66508cb6b63.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 元王渊桃竹锦鸡图轴",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0317",
+  "路径": "photos/B0317.jpg",
+  "署名": "www.thepaper.cn",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_8131330",
+  "图片链接": "https://imagepphcloud.thepaper.cn/pph/image/76/19/109.jpg",
+  "授权": "未核实",
+  "图注": "庆城县博物馆线上展览。陇东分区政府于1943年颁给张振财的“劳动英雄”木奖匾。",
+  "页面标题": "庆城县博物馆线上展览｜劳动英雄木奖匾_澎湃号·政务_澎湃新闻-The Paper"
+ },
+ {
+  "藏品唯一编号": "B0319",
+  "路径": "photos/B0319.webp",
+  "署名": "www.leitao.cn",
+  "来源": "https://www.leitao.cn/10062.html",
+  "图片链接": "https://www.leitao.cn/wp-content/uploads/2026/04/元雕饰狮龙纹青玉盖盒.webp",
+  "授权": "未核实",
+  "图注": "开封博物馆展厅实拍，图注为元雕饰狮龙纹青玉盖盒。另一角度可见盒盖上的狮形雕饰。",
+  "页面标题": "开封博物馆 – 水拍石"
+ },
+ {
+  "藏品唯一编号": "B0322",
+  "路径": "photos/B0322.webp",
+  "署名": "jnrb.e23.cn",
+  "来源": "http://jnrb.e23.cn/jnrb/html/2026/20260217/20260217_003/jnrb_20260217_00000_003_2023452632171491359.html",
+  "图片链接": "http://jnimgjnrb.e23.cn:8888/group1/M00/0D/01/wKgK_mmTVr6AeqqwAAd4HoenVAQ104.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆藏徐悲鸿奔马图轴。款识“丁亥仲夏”与档案所载1947年相合，报道未另列公历年份。",
+  "页面标题": "马年珍赏济南的马文物"
+ },
+ {
+  "藏品唯一编号": "B0815",
+  "路径": "photos/B0815.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/539xvr3t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/20325267/096d4080-06ef-11ef-b29d-c9fbb0aa661e__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 唐伎乐纹八棱金杯",
+  "页面标题": "走进陕西历史博物馆 寻访古都明珠华夏宝库"
+ },
+ {
+  "藏品唯一编号": "B0334",
+  "路径": "photos/B0334.jpg",
+  "署名": "gansu.gscn.com.cn",
+  "来源": "https://gansu.gscn.com.cn/system/2024/09/23/013206460.shtml",
+  "图片链接": "http://www.gscn.com.cn/pic/003/018/676/00301867695_1701cd70.jpg",
+  "授权": "未核实",
+  "图注": "中国甘肃网刊载的广河县阿力麻土出土朱书陶罐。出土地及光和三年纪年均与临夏州博物馆馆藏记录相符。",
+  "页面标题": "近代考古学视野下的地方考古史——1924年至2024年临夏州广河地区文物考古百年回顾_临夏_中国甘肃网"
+ },
+ {
+  "藏品唯一编号": "B0817",
+  "路径": "photos/B0817.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/8fcab2c8518d4cc88ea46b34024f96e2soi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "固原博物馆 · 西周铜簋",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0818",
+  "路径": "photos/B0818.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/578cede7c93f41b18035d90e8db3c0f8.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏文大号字木雕版",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0819",
+  "路径": "photos/B0819.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/e24cabbb86fd4dcc8427a1037280fb8f.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 清黄慎苏武牧羊图轴",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0821",
+  "路径": "photos/B0821.jpg",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=2539",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200825/2-200R5123S1K7.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 唐石灯",
+  "页面标题": "西安碑林博物馆 · 石灯"
+ },
+ {
+  "藏品唯一编号": "B0345",
+  "路径": "photos/B0345.webp",
+  "署名": "百度百科（引录图版）",
+  "来源": "https://bkso.baidu.com/item/%E5%85%83%E9%A2%9C%E8%BE%89%E5%B1%B1%E6%B0%B4%E6%A5%BC%E9%98%81%E4%BA%BA%E7%89%A9%E4%B8%AD%E5%A0%82/64924591",
+  "图片链接": "https://bkimg.cdn.bcebos.com/smart/80cb39dbb6fd5266d01686239f41802bd40735fa98c9-bkimg-process,v_1,rw_189,rh_303,maxl_607?x-bce-process=image/format,f_auto",
+  "授权": "未核实",
+  "图注": "开封市博物馆藏元颜辉山水楼阁人物中堂，采用原作图。",
+  "页面标题": "元颜辉山水楼阁人物中堂_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0355",
+  "路径": "photos/B0355.jpg",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=189",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200713/2-200G3163I14Z.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆《郭稚文墓文字刻石》题记局部。与 B0381 可能是同一对门柱，原名录分列两条，保留两个编号。",
+  "页面标题": "西安碑林博物馆 · 郭稚文墓文字刻石"
+ },
+ {
+  "藏品唯一编号": "B0822",
+  "路径": "photos/B0822.jpg",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E9%83%91%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86/783622",
+  "图片链接": "https://bkimg.cdn.bcebos.com/pic/11385343fbf2b211756fc66cc28065380cd78e4b?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_440",
+  "授权": "未核实",
+  "图注": "郑州博物馆 · 唐弥勒佛石造像",
+  "页面标题": "郑州博物馆（河南省郑州市的一所综合性城市博物馆）_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0823",
+  "路径": "photos/B0823.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/1xouvznh",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/773295/d1302c13b3d44177bb40c8d812b4814c__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 唐鎏金铁芯铜龙",
+  "页面标题": "陕西历史博物馆"
+ },
+ {
+  "藏品唯一编号": "B0826",
+  "路径": "photos/B0826.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/bebdcd59480f4b968af12b91cf5e5486.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏刻西夏文首领铜印",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0827",
+  "路径": "photos/B0827.webp",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/395a761cca3b4430a9f5d1fce1c41b9b.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 清罗聘得子图轴",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0828",
+  "路径": "photos/B0828.png",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=2617",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200826/2-200R6164I5X5.png",
+  "授权": "未核实",
+  "图注": "图为碑首局部。",
+  "页面标题": "西安碑林博物馆 · 慧坚禅师碑"
+ },
+ {
+  "藏品唯一编号": "B0374",
+  "路径": "photos/B0374.jpg",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/events/hpuzsnl",
+  "图片链接": "https://pic.yupoo.com/fotomag/43b2b6ad/3d2123b6.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆“血铸丰碑”展品。黑色双筒望远镜，展览页标明王建安于1948年济南战役中使用。",
+  "页面标题": "血铸丰碑：馆藏革命英雄人物主题文物展 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0830",
+  "路径": "photos/B0830.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/558c280505694ee292f7e5a2119ca61c.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 鼎形铜行灯",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0378",
+  "路径": "photos/B0378.jpg",
+  "署名": "www.d-arts.cn",
+  "来源": "https://www.d-arts.cn/article/article_info/key/MTIwMjA5NDkzMDKDz3llsXbKcw.html",
+  "图片链接": "https://img.d-arts.cn/grab_img/d51c97c76fde1e406d57ba280b52b94b1652931351.jpeg",
+  "授权": "未核实",
+  "图注": "会宁大会师微信公众号供图，报道明确标注木牌名称及1936年会师背景。",
+  "页面标题": "庆祝国际博物馆日 | 用来铭记：长征路上的博物馆-数艺网"
+ },
+ {
+  "藏品唯一编号": "B0831",
+  "路径": "photos/B0831.jpg",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E9%83%91%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86/783622",
+  "图片链接": "https://bkimg.cdn.bcebos.com/pic/e1fe9925bc315c602f3d26cd85b1cb1349547763?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_440",
+  "授权": "未核实",
+  "图注": "郑州博物馆 · 明沈周深山策杖图轴",
+  "页面标题": "郑州博物馆（河南省郑州市的一所综合性城市博物馆）_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0832",
+  "路径": "photos/B0832.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/64678f5de3b14a8bb042fa4654c3bf52.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 商凤首笄形铜器",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0833",
+  "路径": "photos/B0833.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/71e4506565b24a52a642b7f299557cadsoi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "固原博物馆 · 北魏铜灶",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0834",
+  "路径": "photos/B0834.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/e3ea2860cebb46e2b15e7ae925857ab0.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏嵌松石银菊花饰",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0392",
+  "路径": "photos/B0392.jpg",
+  "署名": "www.chinawriter.com.cn",
+  "来源": "https://www.chinawriter.com.cn/n1/2021/0521/c404063-32109776.html",
+  "图片链接": "https://www.chinawriter.com.cn/NMediaFile/2021/0521/MAIN202105210947000092162459870.jpg",
+  "授权": "未核实",
+  "图注": "中国作家网所刊高君宇致石评梅信，图注明确写有1923年4月16日。手迹图版未注明原件收藏单位。",
+  "页面标题": "“我愿替你完成这金坚玉洁的信念”--文史--中国作家网"
+ },
+ {
+  "藏品唯一编号": "B0393",
+  "路径": "photos/B0393.webp",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/520765004_772510",
+  "图片链接": "https://p8.itc.cn/images01/20220205/88e9f3e9ac584ac6aea99f56c7776a91.jpeg",
+  "授权": "未核实",
+  "图注": "穆泰墓彩绘灰陶仕女俑，按墓葬和题名配图。图录中有两尊同名俑，未核对单件登记号。",
+  "页面标题": "大唐表情：朱浒分享唐代穆泰墓造型艺术特赏合集_彩绘_庆城_赵子沟"
+ },
+ {
+  "藏品唯一编号": "B0398",
+  "路径": "photos/B0398.webp",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/events/uxffqdv",
+  "图片链接": "https://pic.yupoo.com/fotomag/fbc192d5/647ed0b1.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆“承古启新”展览图录列为元代倪瓒《墨竹坡石图轴》。",
+  "页面标题": "承古启新：中华优秀传统文化中的造物与传心 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0836",
+  "路径": "photos/B0836.webp",
+  "署名": "gansu.gansudaily.com.cn",
+  "来源": "https://gansu.gansudaily.com.cn/system/2024/02/08/030952870.shtml",
+  "图片链接": "https://pic.gansudaily.com.cn/003/018/645/00301864515_8c957803.jpg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 累丝金龙",
+  "页面标题": "【文化】走进甘博看“西北第一龙”"
+ },
+ {
+  "藏品唯一编号": "B0837",
+  "路径": "photos/B0837.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/623D833C7482C1915E1D0A8697E850CD.jpeg",
+  "授权": "未核实",
+  "图注": "西夏博物馆 · 西夏彩绘泥塑佛头像",
+  "页面标题": "存在了189年的西夏王朝，留下了哪些珍宝？｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0839",
+  "路径": "photos/B0839.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/539xvr3t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/20325267/127dfc70-06f7-11ef-b29d-c9fbb0aa661e__jpg.heic",
+  "授权": "未核实",
+  "图注": "图为同组赤金走龙。同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "走进陕西历史博物馆 寻访古都明珠华夏宝库"
+ },
+ {
+  "藏品唯一编号": "B0842",
+  "路径": "photos/B0842.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/8faa1cc5aa5042c2900a523e7b29fda5.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏荔枝纹金带饰",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0845",
+  "路径": "photos/B0845.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/57oycwba",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/3041803/origin63014817afdc8ba5bc27d039861a60e3mpand__jpg.heic",
+  "授权": "未核实",
+  "图注": "开封市博物馆 · 辽绿釉荷叶口瓷缸",
+  "页面标题": "2024-10-18 开封博物馆新馆"
+ },
+ {
+  "藏品唯一编号": "B0424",
+  "路径": "photos/B0424.webp",
+  "署名": "gs.ifeng.com",
+  "来源": "https://gs.ifeng.com/c/8VmdZb6ugtQ",
+  "图片链接": "https://x0.ifengimg.com/ucms/2023_52/EA0FF826857CF73662F3E891BE39AFDFDADCA268_size121_w1180_h664.jpg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆介绍武威磨嘴子出土的“史虎作”毛笔，画面带节目字幕。",
+  "页面标题": "以书为路通千年　甘肃这个古籍展“牍”一份_凤凰网"
+ },
+ {
+  "藏品唯一编号": "B0848",
+  "路径": "photos/B0848.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/30DA5AD6EBE7C8D46CA588CD0508EDC7.jpeg",
+  "授权": "未核实",
+  "图注": "西夏博物馆 · 西夏彩绘泥塑佛面像",
+  "页面标题": "存在了189年的西夏王朝，留下了哪些珍宝？｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0849",
+  "路径": "photos/B0849.jpg",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=3384",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20210901/2-210Z1144R2928.jpg",
+  "授权": "未核实",
+  "图注": "图为墓志文字局部。",
+  "页面标题": "西安碑林博物馆 · 张去逸墓志"
+ },
+ {
+  "藏品唯一编号": "B0852",
+  "路径": "photos/B0852.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/d04cab9cfcec4944b4ffcd9dfc2da1a1.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏双龙钮八卦铜钟",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0855",
+  "路径": "photos/B0855.webp",
+  "署名": "maliyana.com",
+  "来源": "https://maliyana.com/2018/11866.html?PageSpeed=noscript",
+  "图片链接": "https://static.maliyana.com/uploads/2018/02/P1310871_9712_CsyN-1200x900.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 隋李静训石棺",
+  "页面标题": "西安碑林博物馆 – 木瓜园"
+ },
+ {
+  "藏品唯一编号": "B0441",
+  "路径": "photos/B0441.webp",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E5%8C%97%E9%AD%8F%E7%BA%BF%E5%88%BB%E5%8D%87%E4%BB%99%E5%9B%BE%E7%9F%B3%E6%A3%BA/64924464?fromModule=lemma_inlink",
+  "图片链接": "https://bkimg.cdn.bcebos.com/smart/0d338744ebf81a4c510fa561607d7759252dd42a0859-bkimg-process,v_1,rw_252,rh_252,maxl_504?x-bce-process=image/format,f_auto",
+  "授权": "未核实",
+  "图注": "开封市博物馆藏北魏线刻升仙图石棺，采用整体照。",
+  "页面标题": "北魏线刻升仙图石棺_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0857",
+  "路径": "photos/B0857.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/150A66DFC2397A930C4D8DE51CBC3F29.jpeg",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "存在了189年的西夏王朝，留下了哪些珍宝？｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0858",
+  "路径": "photos/B0858.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=2854",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200827/2-200RG20253I4.png",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 北魏穆亮妻尉太妃墓志",
+  "页面标题": "西安碑林博物馆 · 穆亮妻尉太妃墓志"
+ },
+ {
+  "藏品唯一编号": "B0461",
+  "路径": "photos/B0461.png",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E5%8C%97%E9%AD%8F%E9%83%91%E8%83%A1%E5%A2%93%E5%BF%97%E7%A0%96/61789588",
+  "图片链接": "https://bkimg.cdn.bcebos.com/smart/21a4462309f7905298222828c6a5c0ca7bcb0a467fd4-bkimg-process,v_1,rw_800,rh_800,maxl_284?x-bce-process=image/format,f_auto",
+  "授权": "未核实",
+  "图注": "开封市博物馆藏北魏郑胡墓志砖，正文另附正反面铭文。",
+  "页面标题": "北魏郑胡墓志砖_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0862",
+  "路径": "photos/B0862.webp",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/events/hpuzsnl",
+  "图片链接": "https://pic.yupoo.com/fotomag/704683c4/69f8449c.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆 · 1948年9月1日济南战役中“滕元兴请战决心书”",
+  "页面标题": "血铸丰碑：馆藏革命英雄人物主题文物展 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0863",
+  "路径": "photos/B0863.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/f1c52f191f174041819aea8d521f1c7f.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏绢本彩绘《阿弥陀佛坐像》唐卡",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0865",
+  "路径": "photos/B0865.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/539xvr3t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/20325267/550359f0-06f2-11ef-b29d-c9fbb0aa661e__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 唐九环白玉蹀躞带銙",
+  "页面标题": "走进陕西历史博物馆 寻访古都明珠华夏宝库"
+ },
+ {
+  "藏品唯一编号": "B0867",
+  "路径": "photos/B0867.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/ee0d3c2389a0485585ee09ff73e0c79c.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏普贤菩萨鎏金铜造像",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0479",
+  "路径": "photos/B0479.jpg",
+  "署名": "www.ystm.com",
+  "来源": "https://www.ystm.com/news/5413.html",
+  "图片链接": "https://www.ystm.com/wp-content/uploads/2024/01/unnamed-file-270.jpg",
+  "授权": "未核实",
+  "图注": "“驼铃声响”丝绸之路艺术大展图注明列唐代彩绘灰陶武夫俑，庆城县博物馆藏。",
+  "页面标题": "置身当代丝路时空 “驼铃声响——丝绸之路艺术大展”在京呈现400余组珍贵文物 | 艺术同盟"
+ },
+ {
+  "藏品唯一编号": "B0870",
+  "路径": "photos/B0870.webp",
+  "署名": "maliyana.com",
+  "来源": "https://maliyana.com/2018/11866.html?PageSpeed=noscript",
+  "图片链接": "https://static.maliyana.com/uploads/2018/02/P1310861_5930_AnXH-1200x900.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 唐石犀",
+  "页面标题": "西安碑林博物馆 – 木瓜园"
+ },
+ {
+  "藏品唯一编号": "B0485",
+  "路径": "photos/B0485.webp",
+  "署名": "www.jiningmuseum.com",
+  "来源": "https://www.jiningmuseum.com/list/article_list.do?channelId=210&pageno=110",
+  "图片链接": "http://www.jiningmuseum.com/upload/2020/7/29/d8858d30-e6ef-40c5-a906-6415c044d3a5.jpg",
+  "授权": "未核实",
+  "图注": "济宁市博物馆官网图注为唐“咸亨四年”路瓒仁青石阿弥陀造像，高27.4厘米，底座长14.9厘米。",
+  "页面标题": "文物精品欣赏  - 济宁市博物馆"
+ },
+ {
+  "藏品唯一编号": "B0486",
+  "路径": "photos/B0486.jpg",
+  "署名": "collection.sina.cn",
+  "来源": "https://collection.sina.cn/exhibit/2019-05-16/detail-ihvhiqax9030520.d.html?wm=3049_0015",
+  "图片链接": "https://k.sinaimg.cn/n/collect/crawl/166/w466h500/20190516/6fea-hwzkfpu5250544.jpg/w700d1q75cms.jpg?by=cms_fixed_width",
+  "授权": "未核实",
+  "图注": "“丝路孔道”甘肃文物展图录，西周徙遽（仆）铜盉，甘肃省博物馆藏。",
+  "页面标题": "丝路孔道—甘肃文物菁华展亮相国博_手机新浪网"
+ },
+ {
+  "藏品唯一编号": "B0488",
+  "路径": "photos/B0488.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/646061671_772510",
+  "图片链接": "https://p7.itc.cn/images01/20230225/212d2c4d98924ef881beb9527e3b2854.jpeg",
+  "授权": "未核实",
+  "图注": "乐艺会刊载的西夏《玄武大帝图》，图注标明宁夏贺兰宏佛塔出土。与宁夏考古研究所的出土记录相符，原画残损。",
+  "页面标题": "老赵闲聊一枚二郎残钱中篇：关于真武的执旗_旗帜_下图_一面"
+ },
+ {
+  "藏品唯一编号": "B0874",
+  "路径": "photos/B0874.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/1xouvznh",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/773295/203f5d4339104dd082e20553f5fc4b60__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 唐摩羯纹金长杯",
+  "页面标题": "陕西历史博物馆"
+ },
+ {
+  "藏品唯一编号": "B0494",
+  "路径": "photos/B0494.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/389619598_526303",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20200420/af5f435a51e142a996b7f5bb59cdcfe1.jpeg",
+  "授权": "未核实",
+  "图注": "司马金龙墓表拓片，破禅室藏。原石照片与墓铭易混，保留拓片供辨认。",
+  "页面标题": "拍案 | 司马金龙墓里，何止木板漆画屏风，这组刻石也了不起！_墓表"
+ },
+ {
+  "藏品唯一编号": "B0601",
+  "路径": "photos/B0601.webp",
+  "署名": "青海省博物馆供图／中国新闻社",
+  "来源": "http://epaperres.chinanews.com/epms/article/html/2026/06/09/1513861188172255232.html",
+  "图片链接": "http://epaperpt.chinanews.com/res/zgxwb/epms/article/image/2026/06/09/1513862915235647488.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0602",
+  "路径": "photos/B0602.webp",
+  "署名": "成都博物馆官网",
+  "来源": "https://cdmuseum.com/xianqin/201901/42.html",
+  "图片链接": "https://cdmuseum.com/public/uploads/ueditor/images/20190124/1548321895153335.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0603",
+  "路径": "photos/B0603.jpg",
+  "署名": "wxy.sdut.edu.cn",
+  "来源": "https://wxy.sdut.edu.cn/2023/1005/c8806a498211/page.htm",
+  "图片链接": "https://wxy.sdut.edu.cn/_upload/article/images/30/f4/c5a36fe94aeda18c301c1ed59bc2/3ab5cf50-7d5e-4f99-a535-9bc553b0c688.png",
+  "授权": "未核实",
+  "图注": "山东理工大学文物介绍页，甘肃省博物馆藏莲花形玻璃托盏。",
+  "页面标题": "文物有声|莲花形玻璃托盏"
+ },
+ {
+  "藏品唯一编号": "B0604",
+  "路径": "photos/B0604.jpg",
+  "署名": "中国甘肃网藏品报道",
+  "来源": "https://gansu.gscn.com.cn/system/2016/07/19/011430105.shtml",
+  "图片链接": "https://www.gscn.com.cn/pic/0/11/14/26/11142635_928192.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0605",
+  "路径": "photos/B0605.webp",
+  "署名": "《人民日报海外版》",
+  "来源": "https://paper.people.com.cn/rmrbhwb/html/2015-12/05/content_1638655.htm",
+  "图片链接": "https://paper.people.com.cn/rmrbhwb/res/1/20151205/1449261238328_1.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0606",
+  "路径": "photos/B0606.webp",
+  "署名": "tssbwg.com.cn",
+  "来源": "http://tssbwg.com.cn/",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230404/1680577832154624.jpg",
+  "授权": "未核实",
+  "图注": "天水市博物馆图录，耀州窑青釉十三瓜棱瓷执壶。",
+  "页面标题": "天水市博物馆"
+ },
+ {
+  "藏品唯一编号": "B0607",
+  "路径": "photos/B0607.webp",
+  "署名": "庆城博物馆线上展览／澎湃号·政务",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_6501923",
+  "图片链接": "https://imagepphcloud.thepaper.cn/pph/image/57/16/333.jpg",
+  "授权": "未核实",
+  "图注": "馆方线上展览图注为唐开元十八年彩绘灰陶牵驼俑，出土于庆城镇封家洞穆泰墓。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0608",
+  "路径": "photos/B0608.jpg",
+  "署名": "甘肃省文物局／澎湃号",
+  "来源": "https://m.thepaper.cn/wap/resource/v3/jsp/newsDetail_forward_8532636",
+  "图片链接": "https://imagepphcloud.thepaper.cn/pph/image/80/790/291.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0609",
+  "路径": "photos/B0609.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/904d2af2b3b04c38976636f6c51c82b0soi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "固原文物展金戒指现场照片。上海博物馆展品页确认北周天和四年、李贤夫妇合葬墓出土，戒面为蓝色青金石。 展览照片由 HEIC 转为 JPEG。",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0610",
+  "路径": "photos/B0610.jpg",
+  "署名": "宁夏固原博物馆供图，《人民日报海外版》刊载",
+  "来源": "https://paper.people.com.cn/rmrbhwb/html/2019-03/12/content_1913194.htm",
+  "图片链接": "https://paper.people.com.cn/rmrbhwb/res/2019-03/12/11/rmrbhwb2019031211p32_b.jpg",
+  "授权": "未核实",
+  "图注": "北魏漆棺画整棺照。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0611",
+  "署名": "陕西历史博物馆官网",
+  "来源": "https://www.sxhm.com/index.html",
+  "授权": "待核实",
+  "图注": "馆方首页使用鎏金鎏银铜竹节熏炉。",
+  "路径": "photos/B0611.png",
+  "图片链接": "https://www.sxhm.com/Public/static/themes_main/image/png5_2.png"
+ },
+ {
+  "藏品唯一编号": "B0612",
+  "署名": "秦始皇帝陵博物院官网",
+  "来源": "https://www.bmy.com.cn/impor_collections/432.html",
+  "授权": "待核实",
+  "图注": "馆方代表性藏品页，参见页内图版",
+  "路径": "photos/B0612.png",
+  "图片链接": "https://www.bmy.com.cn/Uploads/Picture/2023/05/06/s64561ac29926c.png"
+ },
+ {
+  "藏品唯一编号": "B0613",
+  "路径": "photos/B0613.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=147&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6014420352.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0614",
+  "路径": "photos/B0614.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=148&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6014130F8.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0615",
+  "路径": "photos/B0615.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2578&c=View&m=home",
+  "图片链接": "https://beilin-museum.com/uploads/ueditor/20200826/2-200R60130533G.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0616",
+  "路径": "photos/B0616.jpg",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=224&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200714/2-200G4095912M7.png",
+  "授权": "未核实",
+  "图注": "馆方《风追大夏》正文实物图。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0617",
+  "路径": "photos/B0617.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://beilin-museum.com/index.php?a=index&aid=2580&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R600413K02.jpg",
+  "授权": "未核实",
+  "图注": "馆方图注为石台孝经。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0618",
+  "路径": "photos/B0618.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2583&c=View&m=home",
+  "图片链接": "https://beilin-museum.com/uploads/ueditor/20200826/2-200R6004A34b.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆开成石经展厅全景。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0619",
+  "路径": "photos/B0619.webp",
+  "署名": "宝鸡市文物局",
+  "来源": "https://wwj.baoji.gov.cn/col1892/col17273/202505/t20250516_1149164.html",
+  "图片链接": "https://wwj.baoji.gov.cn/col1892/col17273/202505/W020250516355920994330_ORIGIN.png",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0620",
+  "路径": "photos/B0620.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=145&c=View&m=home",
+  "图片链接": "https://beilin-museum.com/uploads/ueditor/20200826/2-200R601460WP.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0621",
+  "路径": "photos/B0621.webp",
+  "署名": "洛阳博物馆官网",
+  "来源": "https://www.lymuseum.cn/lbmoment/1975.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/article/81/1_1650009093_2644532.png",
+  "授权": "未核实",
+  "图注": "宋代三彩牡丹纹枕，1955年洛阳白马寺出土。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0622",
+  "路径": "photos/B0622.webp",
+  "署名": "河南博物院展览页",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/jxysyhjsqjytzgygbz/ljcc/article244d3b41d1af474c89c587f41b423f9c.html",
+  "图片链接": "https://www.chnmus.net/sitesources/20220121144900952.jpg",
+  "授权": "未核实",
+  "图注": "展方题名为错金团花纹铜流鼎，洛阳博物馆藏。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0623",
+  "路径": "photos/B0623.webp",
+  "署名": "洛阳博物馆官网",
+  "来源": "https://www.lymuseum.cn/qingtongqi/13392.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/202512/241b672e9e3a4b.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0624",
+  "路径": "photos/B0624.jpg",
+  "署名": "洛阳博物馆官网",
+  "来源": "https://www.lymuseum.cn/qingtongqi/45.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/202512/ef5a236b588452b.jpg",
+  "授权": "未核实",
+  "图注": "馆方典藏图录。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0625",
+  "路径": "photos/B0625.webp",
+  "署名": "河南省文化和旅游厅图文，映象网转载",
+  "来源": "https://yuqing.hnr.cn/yxwjcsy/article/1/2033448021199777793",
+  "图片链接": "https://new-file.hntv.tv/editor_attachment/1175969043077795840/2026-03-16/32ab25308ecbed850bc713c4ef4e7655.png.60.jpg",
+  "授权": "未核实",
+  "图注": "开封博物馆专题中的唐黄釉绞胎瓷枕。",
+  "页面标题": "八朝古都“时光收纳盒”，等你“开封”"
+ },
+ {
+  "藏品唯一编号": "B0626",
+  "路径": "photos/B0626.webp",
+  "署名": "yuqing.hnr.cn",
+  "来源": "https://yuqing.hnr.cn/yxwjcsy/article/1/2033448021199777793",
+  "图片链接": "https://new-file.hntv.tv/editor_attachment/1175969043077795840/2026-03-16/e5b3b0d1969681fa197e40e2b52ba060.png.60.jpg",
+  "授权": "未核实",
+  "图注": "开封府题名记碑专题图版，含文字。",
+  "页面标题": "八朝古都“时光收纳盒”，等你“开封”"
+ },
+ {
+  "藏品唯一编号": "B0628",
+  "路径": "photos/B0628.webp",
+  "署名": "www.sxhm.com",
+  "来源": "https://www.sxhm.com/collections/detail/511.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618bd16723a30.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆藏品页，题为五祀卫鼎。",
+  "页面标题": "五祀卫鼎_陕西历史博物馆_五,祀,卫鼎"
+ },
+ {
+  "藏品唯一编号": "B0881",
+  "路径": "photos/B0881.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/539xvr3t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/20325267/00dedd50-06ce-11ef-8ac3-3344127a711f__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 汉彩绘雁鱼铜灯",
+  "页面标题": "走进陕西历史博物馆 寻访古都明珠华夏宝库"
+ },
+ {
+  "藏品唯一编号": "B0630",
+  "路径": "photos/B0630.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/10026.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s6401a5cb70718.JPG",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆藏品页，鎏金鹦鹉纹提梁银盖罐。",
+  "页面标题": "唐鎏金鹦鹉纹提梁银盖罐_陕西历史博物馆_唐,鎏金,鹦鹉,纹,提梁,银,盖,罐"
+ },
+ {
+  "藏品唯一编号": "B0631",
+  "路径": "photos/B0631.webp",
+  "署名": "www.sxhm.com",
+  "来源": "https://www.sxhm.com/collections/detail/468.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba9b14aa6d.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆藏品页，客使图。",
+  "页面标题": "客使图_陕西历史博物馆_客,使,图"
+ },
+ {
+  "藏品唯一编号": "B0632",
+  "路径": "photos/B0632.webp",
+  "署名": "www.sxhm.com",
+  "来源": "https://www.sxhm.com/en/detail/469.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba98fcbe8b.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆藏品页，鎏金舞马衔杯纹皮囊式银壶。",
+  "页面标题": "鎏金舞马衔杯纹皮囊式银壶_陕西历史博物馆_鎏金,舞,马,衔,杯,纹,皮囊,式,银,壶"
+ },
+ {
+  "藏品唯一编号": "B0633",
+  "路径": "photos/B0633.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/466.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba90851f52.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆藏品页，皇后玉玺。",
+  "页面标题": "皇后玉玺_陕西历史博物馆_皇后,玉,玺"
+ },
+ {
+  "藏品唯一编号": "B0634",
+  "路径": "photos/B0634.webp",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/ch/collection/appraise/details.html?id=512155915905499136",
+  "图片链接": "https://www.chnmus.net/webfile/images/attachement/jpg/site2/20120912/2c4138aa3db611ba905201.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院夔纹扁足方鼎专题主图，正文列有“妇好”铭文。",
+  "页面标题": "夔纹扁足方鼎 - 河南博物院"
+ },
+ {
+  "藏品唯一编号": "B0635",
+  "路径": "photos/B0635.jpg",
+  "署名": "中国新闻网·大同市博物馆馆长访谈",
+  "来源": "https://www.chinanews.com/m/dxw/2026/04-28/10612666.shtml",
+  "图片链接": "http://i2.chinanews.com.cn/simg/cmshd/2026/04/28/6b29376f98064bd7a263fde13925b1d9.jpg",
+  "授权": "未核实",
+  "图注": "大同市博物馆供图，司马金龙墓石雕棺床细节。",
+  "页面标题": "东西问丨段晓莉：北魏琅琊王墓印证千年中外交流-中国新闻网"
+ },
+ {
+  "藏品唯一编号": "B0636",
+  "路径": "photos/B0636.webp",
+  "署名": "finance.sina.com.cn",
+  "来源": "https://finance.sina.com.cn/jjxw/2023-03-07/doc-imykacst3780431.shtml",
+  "图片链接": "https://n.sinaimg.cn/sinakd20230307s/462/w1080h2582/20230307/0e8f-4b3d90dee05487bfbc0b1bf1b7be04b2.jpg",
+  "授权": "未核实",
+  "图注": "大同市博物馆供图，梁拔胡墓西壁劳作图全景。原报道提示横屏欣赏。",
+  "页面标题": "北魏梁拔胡：朱墨斑驳，彩画如生|壁画_新浪财经_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0637",
+  "路径": "photos/B0637.webp",
+  "署名": "经济观察网",
+  "来源": "https://www.eeo.com.cn/2026/0630/936271.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/png/3D512E4A948B151112DA0720886E1899.png",
+  "授权": "未核实",
+  "图注": "洛阳博物馆专题第四件，东汉鎏金铜羽人。",
+  "页面标题": "洛阳博物馆：完整呈现十三朝古都的兴衰更替 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0639",
+  "路径": "photos/B0639.webp",
+  "署名": "beilin-museum.com",
+  "来源": "https://beilin-museum.com/index.php?a=index&aid=2620&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6135100645.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆峄山刻石专题，局部文字图。",
+  "页面标题": "西安碑林博物馆"
+ },
+ {
+  "藏品唯一编号": "B0801",
+  "路径": "photos/B0801.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/217176129_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180117/cf65c0db8ac249c38817a6ccd12c5bf9.jpeg",
+  "授权": "未核实",
+  "图注": "青海省博物馆 · 明永乐款铜鎏金文殊菩萨像",
+  "页面标题": "一周一馆——青海省博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0805",
+  "路径": "photos/B0805.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/b12989ce29ad46408fc6e2542705ccb4.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 绿釉陶楼院",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0811",
+  "路径": "photos/B0811.png",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=2598",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200826/2-200R6162544202.png",
+  "授权": "未核实",
+  "图注": "图为碑首局部。",
+  "页面标题": "西安碑林博物馆 · 道因法师碑"
+ },
+ {
+  "藏品唯一编号": "B0812",
+  "路径": "photos/B0812.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i1.read01.com/CKqGsMcYeNUaWLppo9liuOo/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 汉绿釉三层陶水榭",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0813",
+  "路径": "photos/B0813.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/d307dbb2f544453d9489c5ef56778b44.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 猪面纹细颈彩陶壶",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0814",
+  "路径": "photos/B0814.png",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=2619",
+  "图片链接": "https://www.beilin-museum.com/uploads/allimg/20200826/2-200R61A024600.png",
+  "授权": "未核实",
+  "图注": "图为《仙人唐公房碑》上部。",
+  "页面标题": "西安碑林博物馆 · 仙人唐公房碑"
+ },
+ {
+  "藏品唯一编号": "B0816",
+  "路径": "photos/B0816.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/2955a42202a042cea91f3afb9a272ddb.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 商兽面纹龙首提梁铜卣",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0820",
+  "路径": "photos/B0820.webp",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/520765004_772510",
+  "图片链接": "https://p2.itc.cn/images01/20220205/909cc4b4c08345978afdf1c73d98918b.jpeg",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "大唐表情：朱浒分享唐代穆泰墓造型艺术特赏合集_彩绘_庆城_赵子沟"
+ },
+ {
+  "藏品唯一编号": "B0824",
+  "路径": "photos/B0824.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/99666ef7a0e8411386ca6b2c7f826342.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 商铃首铜剑",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0825",
+  "路径": "photos/B0825.webp",
+  "署名": "www.zxxmr.com",
+  "来源": "https://www.zxxmr.com/dtbwgwdpcs.html",
+  "图片链接": "https://hi.zxxmr.com/202512/datong/DT105.jpg",
+  "授权": "未核实",
+  "图注": "大同市博物馆 · 北魏石雕供养龛",
+  "页面标题": "大同博物馆：魏都平城（上）-  在下厦门人"
+ },
+ {
+  "藏品唯一编号": "B0829",
+  "路径": "photos/B0829.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i3.read01.com/mGD-SNP-G_fFck3mmohDEyk/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 东汉绿釉陶六博俑",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0377",
+  "路径": "photos/B0377.webp",
+  "署名": "www.fdgwz.org.cn",
+  "来源": "https://www.fdgwz.org.cn/forum2/forum.php?mod=viewthread&tid=4642",
+  "图片链接": "https://www.fdgwz.org.cn/forum2/UpFile/UpAttachment/2011-5/201152715342r9ntpx1@opwa1j9lzvn@efeh.jpg",
+  "授权": "未核实",
+  "图注": "《考古与文物》2011年第2期漆豆考释图版十六，展示秦东陵漆豆全器、底部及刻文。文章释文与名录相合。",
+  "页面标题": "八年相邦薛君丞相殳漆豆 -  Powered by Discuz!"
+ },
+ {
+  "藏品唯一编号": "B0835",
+  "路径": "photos/B0835.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i1.read01.com/ejUF0XCNUne3yIiXSfeYghE/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 隋白釉围棋盘",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0838",
+  "路径": "photos/B0838.jpg",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E9%83%91%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86/783622",
+  "图片链接": "https://bkimg.cdn.bcebos.com/pic/5882b2b7d0a20cf431addba93e505c36acaf2edd3336?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_372",
+  "授权": "未核实",
+  "图注": "郑州博物馆 · 民国徐悲鸿雄狮图轴",
+  "页面标题": "郑州博物馆（河南省郑州市的一所综合性城市博物馆）_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0840",
+  "路径": "photos/B0840.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/8634201533574354921702e0f5daa03c.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 旋涡纹彩陶罐",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0841",
+  "路径": "photos/B0841.webp",
+  "署名": "www.zxxmr.com",
+  "来源": "https://www.zxxmr.com/dtbwgwdpcs.html",
+  "图片链接": "https://hi.zxxmr.com/202512/datong/DT071.jpg",
+  "授权": "未核实",
+  "图注": "大同市博物馆 · 北魏姬辰石墓铭",
+  "页面标题": "大同博物馆：魏都平城（上）-  在下厦门人"
+ },
+ {
+  "藏品唯一编号": "B0843",
+  "路径": "photos/B0843.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/c4eb3082a39745198389723bf68eed45.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 西周玉鼓",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0844",
+  "路径": "photos/B0844.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=3375",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20220428/2-22042P93F5Y4.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 北齐法懃禅师墓志",
+  "页面标题": "西安碑林博物馆 · 法懃禅师墓志"
+ },
+ {
+  "藏品唯一编号": "B0846",
+  "路径": "photos/B0846.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i3.read01.com/HVpsTzQnBG9fUa996u27VwA/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 宋钧窑天兰釉瓷炉",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0850",
+  "路径": "photos/B0850.jpg",
+  "署名": "www.chnmus.net",
+  "来源": "https://www.chnmus.net/clzl/201811/20/content_416407.html",
+  "图片链接": "http://www.chnmus.net/images/201811/20/3ca5881f-7850-404b-b34f-c86a838bd654.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 商兽面纹铜斝",
+  "页面标题": "河南博物院"
+ },
+ {
+  "藏品唯一编号": "B0851",
+  "路径": "photos/B0851.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/f3e1f86bc6e0489baee231956cfe3b23.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 涡纹彩陶瓮",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0434",
+  "路径": "photos/B0434.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/255382648_651622",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180922/e5a7ff8fb9a44013a210b1bdab1cece0.jpeg",
+  "授权": "未核实",
+  "图注": "大同市博物馆瓷器图录，元钧窑月白釉玉壶春瓶，冯道真墓出土。",
+  "页面标题": "馆藏  |  山西大同博物馆馆藏元、明、清三代瓷器精品_青花"
+ },
+ {
+  "藏品唯一编号": "B0853",
+  "路径": "photos/B0853.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/683687933_121124336",
+  "图片链接": "https://p4.itc.cn/q_70/images03/20230609/71dd8eec5acd4f1ba5c352a91c4cefdc.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 北魏李璧墓志",
+  "页面标题": "第三届“文物墨影 纸上春秋”行走的思政课山东博物馆经典馆藏书法文物志愿服务校园行活动——文物介绍_史晨_黄庭_王羲之"
+ },
+ {
+  "藏品唯一编号": "B0854",
+  "路径": "photos/B0854.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/10f3fbabb048476a8a8c1441f57aadf0.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 西周玉鹿",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0856",
+  "路径": "photos/B0856.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/3a8y011t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/3137892/e7906575-836a-4cc7-a363-f99b9d235d72__jpg.heic",
+  "授权": "未核实",
+  "图注": "河南博物院 · 东汉袁安碑",
+  "页面标题": "在河南博物院喜看镇院之宝"
+ },
+ {
+  "藏品唯一编号": "B0859",
+  "路径": "photos/B0859.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2026/0618/920138.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/png/E48CF25E3F9D91C268779C0F73942B4C.png",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "在大同市博物馆，穿越北魏平城时代 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0860",
+  "路径": "photos/B0860.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/383055663_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20200325/d7ee04747c1847199e2c9c88d6ae8fa1.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 新石器时代大汶口文化涡纹彩陶壶",
+  "页面标题": "一周一馆——山东博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_山东省"
+ },
+ {
+  "藏品唯一编号": "B0861",
+  "路径": "photos/B0861.jpg",
+  "署名": "www.chnmuseum.cn",
+  "来源": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/",
+  "图片链接": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/img/2/thumbs/15.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 春秋鸟兽纹贯耳铜壶",
+  "页面标题": "大象中原——河南历史文化展"
+ },
+ {
+  "藏品唯一编号": "B0864",
+  "路径": "photos/B0864.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i3.read01.com/NvpAmmeKxI882xVmnOQrIH8/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 商玉璋",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0866",
+  "路径": "photos/B0866.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/483046320_121124385",
+  "图片链接": "https://p2.itc.cn/q_70/images03/20210812/d6bbfbefe4074705a0f1456983f0eaf2.jpeg",
+  "授权": "未核实",
+  "图注": "大同市博物馆 · 北魏嵌宝石人面龙纹金耳饰",
+  "页面标题": "七夕来了｜北魏首饰：穿越1500年，古代情人们说的最高级情话是这些…_大同市"
+ },
+ {
+  "藏品唯一编号": "B0868",
+  "路径": "photos/B0868.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/383055663_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20200325/8958dccd30484343bc451ed3e0f662e9.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 新石器时代龙山文化蛋壳黑陶杯",
+  "页面标题": "一周一馆——山东博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_山东省"
+ },
+ {
+  "藏品唯一编号": "B0869",
+  "路径": "photos/B0869.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/9ef8b9396552421a93ab8cdac85bb2a9.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 西周铜鸟盖人足盉",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0871",
+  "路径": "photos/B0871.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i1.read01.com/NgSUNnLwBHKN9rthF4jrN90/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 西周七璜联珠组玉佩",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0873",
+  "路径": "photos/B0873.jpg",
+  "署名": "www.chnmuseum.cn",
+  "来源": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/",
+  "图片链接": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/img/3/thumbs/23.jpg",
+  "授权": "未核实",
+  "图注": "图为成对展出的玉饰。",
+  "页面标题": "大象中原——河南历史文化展"
+ },
+ {
+  "藏品唯一编号": "B0492",
+  "路径": "photos/B0492.webp",
+  "署名": "www.lxzbwg.cn",
+  "来源": "https://www.lxzbwg.cn/Article/Content?ItemID=14a7ece8-e74c-412d-8531-baa8cf1da1d6",
+  "图片链接": "https://www.lxzbwg.cn/Images/Upload/Image/20190408/6369033140474459406060362.png",
+  "授权": "未核实",
+  "图注": "临夏州博物馆寺洼文化图录照4，器高42.8厘米，颈腹有双鋬，1976年康乐县收集。 原图尺寸较小，仅建议用于核对。",
+  "页面标题": "临夏州博物馆"
+ },
+ {
+  "藏品唯一编号": "B0495",
+  "路径": "photos/B0495.jpg",
+  "署名": "天水晚报专题",
+  "来源": "https://www.sohu.com/a/244037513_669078",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180729/07ac9df9405d43d1851c6db09d8dba3c.jpeg",
+  "授权": "未核实",
+  "图注": "天水市博物馆展柜内的陶舍利塔碑，居中，两侧为石像。",
+  "页面标题": "【文物】地宫、舍利塔、永安寺，这件天水宝藏带你穿越到唐代！"
+ },
+ {
+  "藏品唯一编号": "B0875",
+  "路径": "photos/B0875.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/10e6ecd376e94d9aa4a8935538b242a8.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏天王鎏金铜造像",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0876",
+  "路径": "photos/B0876.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/328130340_698119",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190720/718dc07e058448829392dfa984d11634.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 明洪武青白釉云龙纹盖罐",
+  "页面标题": "山东博物馆：26件馆藏精品瓷器！|古董我看鉴_葫芦"
+ },
+ {
+  "藏品唯一编号": "B0877",
+  "路径": "photos/B0877.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/c58a7db01dac4edc80b3226483729d5b.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 春秋虎形铜灶",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0878",
+  "路径": "photos/B0878.webp",
+  "署名": "www.leitao.cn",
+  "来源": "https://www.leitao.cn/10062.html",
+  "图片链接": "https://www.leitao.cn/wp-content/uploads/2026/04/清白玉双猴捧桃白玉摆件.webp",
+  "授权": "未核实",
+  "图注": "开封市博物馆 · 清双猴捧桃白玉摆件",
+  "页面标题": "开封博物馆 – 水拍石"
+ },
+ {
+  "藏品唯一编号": "B0879",
+  "路径": "photos/B0879.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i1.read01.com/DJgeOf3tGgAiC__n-wI5Qvo/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 商青玉鸟形佩",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0882",
+  "路径": "photos/B0882.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/b26d93992e8346b281fc8693845a7de5.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 战国带鞘铜双剑",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0883",
+  "路径": "photos/B0883.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/c4d97b57eec04df0b4c84466389637cf.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 明周臣风雨归舟图扇面",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0884",
+  "路径": "photos/B0884.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/4dc0d3e2e5c0445f8f277efec1039f40.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 元佚名林原双羊图页",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0643",
+  "路径": "photos/B0643.webp",
+  "署名": "ygx.sxu.edu.cn",
+  "来源": "https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/s/s2020/2006pdf/200604.pdf#page=2",
+  "图片链接": "https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/s/s2020/2006pdf/200604.pdf#page=2",
+  "授权": "未核实",
+  "图注": "邵军《宏佛塔出土〈千佛像〉及其塔龛样式初探》第21页图1。原图题《千佛图》，论文将其解释为三十五佛题材，标明宁夏西夏博物馆藏。 本地文件为论文图版截取。",
+  "页面标题": "邵军《宏佛塔出土〈千佛像〉及其塔龛样式初探》，《艺术设计研究》2020年第6期"
+ },
+ {
+  "藏品唯一编号": "B0885",
+  "路径": "photos/B0885.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/d916de9160fe47db870c7c8957add63f.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏麻布彩绘上师图唐卡",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0886",
+  "路径": "photos/B0886.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/46cd39ba4f854c88823995069db6f438.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏彩绘木雕上乐金刚像",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0646",
+  "路径": "photos/B0646.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/637827062_121106869",
+  "图片链接": "https://p4.itc.cn/q_70/images03/20230206/097272a5c8034d70a5723f8bb254e9d4.jpeg",
+  "授权": "未核实",
+  "图注": "西夏博物馆展厅照片，展签为文臣头像。红砂岩，残长31厘米，面阔17厘米。",
+  "页面标题": "爱上银川丨云游西夏博物馆 开启一场历史文化之旅_西夏陵_建筑用_陵园"
+ },
+ {
+  "藏品唯一编号": "B0647",
+  "路径": "photos/B0647.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/883912664_121107011",
+  "图片链接": "https://q0.itc.cn/q_70/images03/20250414/f7d0638aed3f4bad9befa177f173a4e1.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏固原博物馆藏牌饰专题图三，1980年固原县三营乡出土。",
+  "页面标题": "固原北方系青铜器——宁夏固原博物馆藏青铜牌饰_装饰_文化_动物"
+ },
+ {
+  "藏品唯一编号": "B0648",
+  "路径": "photos/B0648.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/9cfc4455a36d444bacb6ce785914148esoi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "上海博物馆“华彩六盘”展出的梁元珍墓牵马图壁画，马首向右。名录未指明甬道哪一壁。",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0649",
+  "路径": "photos/B0649.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/ee273b6efc3a42a0a3a7fca99f08e568__jpeg.heic",
+  "授权": "未核实",
+  "图注": "“华彩六盘”展览现场照片，图注注明白瓷钵、隋大业五年（609年）、宁夏固原博物馆藏。 展览照片由 HEIC 转为 JPEG。",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0650",
+  "路径": "photos/B0650.jpg",
+  "署名": "www.nxkg.org.cn",
+  "来源": "https://www.nxkg.org.cn/silukaogu/535.html",
+  "图片链接": "https://www.nxkg.org.cn/uploadfile/2019/0107/20190107093103960.jpg",
+  "授权": "未核实",
+  "图注": "宁夏文物考古研究所刊载的李锦绣研究文章配图，史诃耽墓志志石拓片。",
+  "页面标题": "李锦绣：史诃耽与隋末唐初政治——固原出土史诃耽墓志研究之一 - 宁夏回族自治区文物考古研究所"
+ },
+ {
+  "藏品唯一编号": "B0651",
+  "路径": "photos/B0651.webp",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/714276492_121106869",
+  "图片链接": "https://p1.itc.cn/q_70/images03/20230823/5a4f9d650737408f8857b592adbb5884.png",
+  "授权": "未核实",
+  "图注": "宁夏考古百年专题标明史索岩墓过洞口上方朱雀图。",
+  "页面标题": "宁夏考古百年丨​十大考古发现遴选活动推荐展示（六）_墓葬_吴忠_北魏"
+ },
+ {
+  "藏品唯一编号": "B0652",
+  "路径": "photos/B0652.webp",
+  "署名": "m.thepaper.cn",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_31016062",
+  "图片链接": "https://image.thepaper.cn/image/350/729/700.jpg",
+  "授权": "未核实",
+  "图注": "上海博物馆“华彩六盘”展出神人驭龙铜铺首衔环的上部铺首。1981年固原雷祖庙村北魏墓出土，固原新闻网也记录了该墓出土的透雕铜铺首。",
+  "页面标题": "上博新展预告丨华彩六盘：宁夏固原文物精品展_澎湃号·湃客_澎湃新闻-The Paper"
+ },
+ {
+  "藏品唯一编号": "B0653",
+  "路径": "photos/B0653.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5evl49tt",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/2902860/0c9a2288fe504a8aa00e81d8ed99f597soi__jpeg.heic",
+  "授权": "未核实",
+  "图注": "“华彩六盘”展览现场照片，图注列为仰韶文化晚期骨叉，宁夏固原博物馆藏。 展览照片由 HEIC 转为 JPEG。",
+  "页面标题": "上博华彩六盘，宁夏固原文物精品展（20250714)"
+ },
+ {
+  "藏品唯一编号": "B0887",
+  "路径": "photos/B0887.webp",
+  "署名": "gs.ctrip.com",
+  "来源": "https://gs.ctrip.com/html5/you/travels/100032/4138716.html",
+  "图片链接": "https://dimg04.c-ctrip.com/images/1mf0k12000eju52ga2908_W_640_0_Q90.jpg?proc=autoorient",
+  "授权": "未核实",
+  "图注": "青海省博物馆 · 汉狼噬牛金牌饰",
+  "页面标题": "观展寻宝系列游记之七：青海省博物馆-青海游记攻略【携程攻略】"
+ },
+ {
+  "藏品唯一编号": "B0888",
+  "路径": "photos/B0888.webp",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/59d6c34d754f432687f833556b3cd84f.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 元顾安风竹图轴",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0889",
+  "路径": "photos/B0889.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/283031772_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20181219/12458807da3c4c3aad71bde7fde23c3b.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院 · 清傅山户外一峰图轴",
+  "页面标题": "一周一馆——山西博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_酒器"
+ },
+ {
+  "藏品唯一编号": "B0657",
+  "路径": "photos/B0657.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/518.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/11/s618c855ae386e.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆错金杜虎符藏品页。",
+  "页面标题": "错金杜虎符_陕西历史博物馆_杜,虎符"
+ },
+ {
+  "藏品唯一编号": "B0658",
+  "路径": "photos/B0658.webp",
+  "署名": "www.beilin-museum.com",
+  "来源": "https://www.beilin-museum.com/?a=index&aid=2611&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6163552642.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆三坟记专题图。",
+  "页面标题": "西安碑林博物馆"
+ },
+ {
+  "藏品唯一编号": "B0659",
+  "路径": "photos/B0659.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/522351996_614377",
+  "图片链接": "https://p7.itc.cn/images01/20220212/a73dd3b833314eac9bba3f350a62c1db.jpeg",
+  "授权": "未核实",
+  "图注": "元洛神墓志拓片，可辨“穆君”“夫人讳洛神”等文字。只展示志石，不含志盖。",
+  "页面标题": "魏碑的十种美都在这了|金石契_墓志_洛阳_北魏"
+ },
+ {
+  "藏品唯一编号": "B0701",
+  "路径": "photos/B0701.webp",
+  "署名": "成都博物馆",
+  "来源": "https://cdmuseum.com/xinwen/202204/2708.html",
+  "图片链接": "https://cdmuseum.com/public/uploads/ueditor/images/20220418/1650243640617008.jpg",
+  "授权": "未核实",
+  "图注": "成都博物馆官网标为东汉弋射收获图画像砖，黑白纹样图。",
+  "页面标题": "转发丨博物馆里的春种秋收 - 成都博物馆"
+ },
+ {
+  "藏品唯一编号": "B0702",
+  "路径": "photos/B0702.jpg",
+  "署名": "济南市博物馆供稿／澎湃号·政务",
+  "来源": "https://www.thepaper.cn/newsDetail_forward_29692711",
+  "图片链接": "https://imgpai.thepaper.cn/newpai/image/20241219/fa368db7-0071-42c2-af00-12505f15ed3d.jpg",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0703",
+  "署名": "腾讯新闻馆藏展品报道",
+  "来源": "https://news.qq.com/rain/a/20230824A08FHB00",
+  "授权": "待核实",
+  "图注": "出处页面的图注或藏品题名与核对表条目对应。",
+  "图片链接": "https://inews.gtimg.com/om_bt/OXncqeaOLte5j9uqOtBkS8iYsnz953zEeMqqf6z_PzHlwAA/641",
+  "路径": "photos/B0703.jpg"
+ },
+ {
+  "藏品唯一编号": "B0704",
+  "路径": "photos/B0704.webp",
+  "署名": "成都方志",
+  "来源": "https://m.thepaper.cn/newsDetail_forward_33156027",
+  "图片链接": "https://imgpai.thepaper.cn/pph/newpai/image/20260511/e466d1ca-f945-4016-b77d-ee878ce2f15f.jpg",
+  "授权": "未核实",
+  "图注": "合照中间为无量寿佛石造像碑。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0705",
+  "路径": "photos/B0705.webp",
+  "署名": "www.ganzitv.com",
+  "来源": "https://www.ganzitv.com/cms/a/13390913/content",
+  "图片链接": "https://alifile.ganzitv.com/20190517/f00108bff7655ce62aa96d88cee46bce/f00108bff7655ce62aa96d88cee46bce.png",
+  "授权": "未核实",
+  "图注": "圣洁甘孜的黑陶双耳罐展柜图及局部。文字介绍了嵌铜泡工艺，B0036也记录了这件器物，保留两个原编号。",
+  "页面标题": "圣洁甘孜"
+ },
+ {
+  "藏品唯一编号": "B0706",
+  "路径": "photos/B0706.webp",
+  "署名": "中央纪委网站《走进博物馆》",
+  "来源": "https://m.ccdi.gov.cn/content/d0/4d/3539.html",
+  "图片链接": "https://upload.m.ccdi.gov.cn/2015/0526/1432631755661.jpg",
+  "授权": "未核实",
+  "图注": "图注为青铜大立人像",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0707",
+  "路径": "photos/B0707.webp",
+  "署名": "中国非物质文化遗产数字博物馆",
+  "来源": "https://www.ihchina.cn/project_details/24568.html",
+  "图片链接": "https://www.ihchina.cn/Uploads/Picture/2022/01/29/s61f4b38320da5.png",
+  "授权": "未核实",
+  "图注": "中国非物质文化遗产网图注为商代金箔虎形饰，三星堆博物馆藏。",
+  "页面标题": "虎·物 - 中国非物质文化遗产网·中国非物质文化遗产数字博物馆"
+ },
+ {
+  "藏品唯一编号": "B0708",
+  "路径": "photos/B0708.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2024/0921/688222.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/3E57C54F27E5DB096030ABBB1A2ED6B5.jpg",
+  "授权": "未核实",
+  "图注": "三星堆展览图录，青铜太阳形器。",
+  "页面标题": "近观三星堆文物：沉睡三千年，一醒惊天下｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0709",
+  "路径": "photos/B0709.jpg",
+  "署名": "tech.sina.com.cn",
+  "来源": "https://tech.sina.com.cn/d/2005-04-25/2103593235.shtml",
+  "图片链接": "http://image2.sina.com.cn/IT/d/2005-04-25/U68P2T1D593235F13DT20050425210348.jpg",
+  "授权": "未核实",
+  "图注": "新浪科技三星堆文物展示，题名为喇叭座顶尊跪坐人像，早期展陈照片。",
+  "页面标题": "三星堆文物展示：喇叭座顶尊跪坐人像(图)_科学探索_科技时代_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0710",
+  "路径": "photos/B0710.jpg",
+  "署名": "甘肃省文物局",
+  "来源": "https://www.gswbj.gov.cn/a/2024/11/05/23093.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20241105/1730797520594078.jpg",
+  "授权": "未核实",
+  "图注": "甘肃文物部门的高善穆石造像塔专题，选用塔身全貌。",
+  "页面标题": "流传千年的“许愿塔”，承载了多少东西方“共愿”？ - 甘肃文旅 - 丝绸之路（敦煌）国际文化博览会"
+ },
+ {
+  "藏品唯一编号": "B0711",
+  "路径": "photos/B0711.jpg",
+  "署名": "甘肃省文物局",
+  "来源": "https://www.gswbj.gov.cn/a/2022/08/09/14678.html",
+  "图片链接": "https://www.gswbj.gov.cn/uploadfile/20220809/1660007284205232.jpg",
+  "授权": "未核实",
+  "图注": "甘肃文物部门图注明列元代八思巴文虎头银符牌，甘肃省博物馆藏。",
+  "页面标题": "甘肃文物中的“虎” - 甘肃文旅 - 丝绸之路（敦煌）国际文化博览会"
+ },
+ {
+  "藏品唯一编号": "B0712",
+  "路径": "photos/B0712.webp",
+  "署名": "中国甘肃网",
+  "来源": "https://gansu.gscn.com.cn/system/2024/04/14/013127951.shtml",
+  "图片链接": "https://xgs.newgscloud.com/upload/news/image/2024/04/10/a51ac329c85149feb0205c264cc2eb21.png?h=1045&w=1903",
+  "授权": "未核实",
+  "图注": "天水市融媒体中心供图，图注为隋代贴金彩绘围屏石榻。",
+  "页面标题": "【丝路之光·说宝】天水市博物馆“镇馆之宝”——隋唐贴金彩绘围屏石榻_甘肃文化_中国甘肃网"
+ },
+ {
+  "藏品唯一编号": "B0713",
+  "署名": "天水市博物馆官网",
+  "来源": "http://tssbwg.com.cn/",
+  "授权": "待核实",
+  "图注": "馆方题为辛店文化双耳彩陶罐，实物图可辨双耳、双钩和动物纹。",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230725/1690270892154121.jpg",
+  "路径": "photos/B0713.jpg"
+ },
+ {
+  "藏品唯一编号": "B0714",
+  "署名": "天水市博物馆官网",
+  "来源": "http://tssbwg.com.cn/",
+  "授权": "待核实",
+  "图注": "馆方照片题为刘海戏金蟾铜熏炉。",
+  "图片链接": "http://tssbwg.com.cn/static/upload/image/20230620/1687224613381561.jpg",
+  "路径": "photos/B0714.jpg"
+ },
+ {
+  "藏品唯一编号": "B0715",
+  "署名": "甘肃经济日报／人民日报客户端",
+  "来源": "https://www.peopleapp.com/rmharticle/30019675764",
+  "授权": "待核实",
+  "图注": "出处页面的图注或藏品题名与核对表条目对应。",
+  "图片链接": "https://rmrbcmsonline.peopleapp.com/rb_recsys/img/2020/1017/14be37a9ed6621f7c2c73ad9a54517f9_501871357965889536.jpeg",
+  "路径": "photos/B0715.jpg"
+ },
+ {
+  "藏品唯一编号": "B0716",
+  "署名": "经济观察报展厅实拍",
+  "来源": "https://www.eeo.com.cn/2025/0625/734408.shtml",
+  "授权": "待核实",
+  "图注": "已核对原页面图注或图片在藏品条目中的位置",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpeg/CBA81DD3FD4015EEF7B26E1E9D5AB251.jpeg",
+  "路径": "photos/B0716.jpg"
+ },
+ {
+  "藏品唯一编号": "B0717",
+  "路径": "photos/B0717.jpg",
+  "署名": "《文物天地》署名文章",
+  "来源": "https://www.sohu.com/a/870968254_121107011",
+  "图片链接": "https://q6.itc.cn/q_70/images03/20250314/327b90560724476b93ec120450b588cf.jpeg",
+  "授权": "未核实",
+  "图注": "图一为固原博物馆藏朝那铭文铜鼎。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0718",
+  "路径": "photos/B0718.webp",
+  "署名": "paper.people.com.cn",
+  "来源": "https://paper.people.com.cn/rmrbhwb/html/2019-03/12/content_1913194.htm",
+  "图片链接": "https://paper.people.com.cn/rmrbhwb/res/1/20190312/1552333920482_1.jpg",
+  "授权": "未核实",
+  "图注": "宁夏固原博物馆供图，北周李贤墓出土鎏金银壶，项目名为鎏金银瓶。",
+  "页面标题": "人民日报海外版-人民网"
+ },
+ {
+  "藏品唯一编号": "B0719",
+  "路径": "photos/B0719.jpg",
+  "署名": "finance.sina.com.cn",
+  "来源": "https://finance.sina.com.cn/roll/2019-05-12/doc-ihvhiqax8093350.shtml",
+  "图片链接": "https://n.sinaimg.cn/sinacn20190512s/46/w563h283/20190512/3f15-hwsffzc5753480.jpg",
+  "授权": "未核实",
+  "图注": "西夏石狗正面与侧面对照图，报道记载1973年西夏陵区102号陪葬墓出土。",
+  "页面标题": "博物馆里,看艺术家创作的名犬|博物馆_新浪财经_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0720",
+  "路径": "photos/B0720.webp",
+  "署名": "宝鸡市文物局",
+  "来源": "https://wwj.baoji.gov.cn/zzzb/wbwy/202505/t20250520_1150056.html",
+  "图片链接": "https://wwj.baoji.gov.cn/zzzb/wbwy/202505/W020250520325799554875_ORIGIN.png",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0721",
+  "路径": "photos/B0721.webp",
+  "署名": "新华社图片，国家民委网站发布",
+  "来源": "https://www.neac.gov.cn/seac/c103391/202301/1160455.shtml",
+  "图片链接": "https://www.neac.gov.cn/seac/c103391/202301/1160455/images/a5b586d62aa64a1a9ad234d6b713e97c.png",
+  "授权": "未核实",
+  "图注": "西安中堡村唐墓出土的三彩骆驼载乐俑。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0722",
+  "路径": "photos/B0722.webp",
+  "署名": "陕西历史博物馆",
+  "来源": "https://www.sxhm.com/collections/detail/10010.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s6401a42fa6c1b.JPG",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆所列唐鎏金双狮衔枝纹银碗。",
+  "页面标题": "唐鎏金双狮衔枝纹银碗_陕西历史博物馆_唐,鎏金,双,狮,衔,枝,纹银,碗"
+ },
+ {
+  "藏品唯一编号": "B0723",
+  "路径": "photos/B0723.jpg",
+  "署名": "ilovehsiangbao.cumt.edu.cn",
+  "来源": "https://ilovehsiangbao.cumt.edu.cn/info/1013/1120.htm",
+  "图片链接": "https://ilovehsiangbao.cumt.edu.cn/__local/9/16/1C/3329499A4A255D2A87055C3F9D9_88457CB2_73A2.png",
+  "授权": "未核实",
+  "图注": "中国矿业大学香囊专题中的陕西历史博物馆葡萄花鸟纹银香囊。",
+  "页面标题": "陕西历史博物院-中国矿业大学香包中国"
+ },
+ {
+  "藏品唯一编号": "B0724",
+  "路径": "photos/B0724.webp",
+  "署名": "www.sxhm.com",
+  "来源": "https://www.sxhm.com/collections/detail/446.html",
+  "图片链接": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba93522b65.png",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆多友鼎藏品页。",
+  "页面标题": "多友鼎_陕西历史博物馆_多,友,鼎"
+ },
+ {
+  "藏品唯一编号": "B0725",
+  "路径": "photos/B0725.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2581&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6004314443.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0726",
+  "路径": "photos/B0726.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&c=View&m=home&aid=139",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200713/2-200G310141C10.png",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆李寿墓展厅合照，石椁在后方。",
+  "页面标题": "西安碑林博物馆"
+ },
+ {
+  "藏品唯一编号": "B0727",
+  "路径": "photos/B0727.webp",
+  "署名": "maliyana.com",
+  "来源": "https://maliyana.com/2018/11866.html?PageSpeed=noscript",
+  "图片链接": "https://static.maliyana.com/uploads/2018/07/P1310900_6983_iuXa-1200x900.jpg",
+  "授权": "未核实",
+  "图注": "碑林展陈记录，特写为带刻字龟甲盖的李寿墓志。",
+  "页面标题": "西安碑林博物馆 – 木瓜园"
+ },
+ {
+  "藏品唯一编号": "B0728",
+  "路径": "photos/B0728.webp",
+  "署名": "maliyana.com",
+  "来源": "https://maliyana.com/2018/11866.html?PageSpeed=noscript",
+  "图片链接": "https://static.maliyana.com/uploads/2018/07/P1310909_7323_XRFS-1200x900.jpg",
+  "授权": "未核实",
+  "图注": "碑林展陈记录，李寿墓门全貌，可见门扉、门楣和门框。",
+  "页面标题": "西安碑林博物馆 – 木瓜园"
+ },
+ {
+  "藏品唯一编号": "B0729",
+  "路径": "photos/B0729.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?a=index&aid=2615&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20200826/2-200R6164225A8.jpg",
+  "授权": "未核实",
+  "图注": "馆方藏品页面图1。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0730",
+  "路径": "photos/B0730.webp",
+  "署名": "www.beilin-museum.com",
+  "来源": "https://www.beilin-museum.com/?a=index&aid=149&c=View&m=home",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20220308/2-22030Q54152U2.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆元桢墓志专题，选用志石正面照。",
+  "页面标题": "西安碑林博物馆"
+ },
+ {
+  "藏品唯一编号": "B0731",
+  "路径": "photos/B0731.jpg",
+  "署名": "大同市博物馆供图／光明日报",
+  "来源": "https://epaper.gmw.cn/gmrb/html/content/202609/06/content_24122.html",
+  "图片链接": "https://epaper.gmw.cn/gmrb/html/pic/202609/06/4858b00f-5fa2-46eb-a7fc-ac8a1b1f167d.jpg.2",
+  "授权": "未核实",
+  "图注": "沿用项目图源，已检查图片内容。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0732",
+  "路径": "photos/B0732.webp",
+  "署名": "大同市博物馆供图／人民日报海外版",
+  "来源": "https://paper.people.com.cn/rmrbhwb/html/2024-05/21/content_26058931.htm",
+  "图片链接": "https://paper.people.com.cn/rmrbhwb/images/1/20240521/1716233530297_1.jpg",
+  "授权": "未核实",
+  "图注": "汉代“平城”瓦当。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0733",
+  "路径": "photos/B0733.webp",
+  "署名": "www.chnmus.net",
+  "来源": "https://www.chnmus.net/ch/index.html",
+  "图片链接": "https://www.chnmus.net/webfile/ch_assets/images/index/首页-藏品地点-嵌绿松石云纹方豆-新乡.png",
+  "授权": "未核实",
+  "图注": "河南博物院藏品地图嵌绿松石云纹方豆，新乡。",
+  "页面标题": "河南博物院"
+ },
+ {
+  "藏品唯一编号": "B0734",
+  "路径": "photos/B0734.jpg",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/yyhxzzjd/cpsx/article7386afa1d17d4054a0a3f5850441c2a4.html",
+  "图片链接": "https://www.chnmus.net/sitesources/20201210102754819.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院展品页，龙虎纹镂空仪仗铜戈。",
+  "页面标题": "龙虎纹镂空仪仗铜戈"
+ },
+ {
+  "藏品唯一编号": "B0735",
+  "路径": "photos/B0735.webp",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/yyhxzzjd/cpsx/article6e6b7926420e452c924a40e97584043c.html",
+  "图片链接": "https://www.chnmus.net/sitesources/20220412110539829.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院骑马狩猎纹铜镜展品页。",
+  "页面标题": "骑马狩猎纹铜镜"
+ },
+ {
+  "藏品唯一编号": "B0736",
+  "路径": "photos/B0736.jpg",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/dzjp/mzyp/articlee3aeb9be829e4b229c91c8be7ac2ce3c.html",
+  "图片链接": "https://www.chnmus.net/images/201709/22/cef0327a-e75a-49b5-bf35-1399bcc002d0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院崔暟墓志专题图一，为墓志盖单件照。",
+  "页面标题": "崔暟墓志并盖"
+ },
+ {
+  "藏品唯一编号": "B0737",
+  "路径": "photos/B0737.jpg",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/dzjp/zpjc/qtq/articleb127340af0cb446e9662d60a5e94d551.html",
+  "图片链接": "https://www.chnmus.net/sitesources/20200608110354731.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院所列五凤铜熏炉。",
+  "页面标题": "五凤铜熏炉"
+ },
+ {
+  "藏品唯一编号": "B0738",
+  "路径": "photos/B0738.jpg",
+  "署名": "河南博物院",
+  "来源": "https://www.chnmus.net/ch/collection/appraise/details.html?id=512154985453423215",
+  "图片链接": "https://www.chnmus.net/webfile/images/attachement/jpg/site2/20141121/24be050d2bed15d93abd01.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院所列跽坐人漆绘铜灯。",
+  "页面标题": "跽坐人漆绘灯 - 河南博物院"
+ },
+ {
+  "藏品唯一编号": "B0739",
+  "路径": "photos/B0739.webp",
+  "署名": "www.chnmus.net",
+  "来源": "https://www.chnmus.net/sitesources/hnsbwy/page_pc/bwzl/yyhxzzjd/cpsx/article83a08cb5b58c445d8a5fbd71bfc58e47.html",
+  "图片链接": "https://www.chnmus.net/sitesources/20201201154646347.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院灰陶院落展品页，西汉淮阳于庄汉墓出土，主体为三进院落。",
+  "页面标题": "灰陶院落"
+ },
+ {
+  "藏品唯一编号": "B0740",
+  "路径": "photos/B0740.webp",
+  "署名": "洛阳博物馆",
+  "来源": "https://www.lymuseum.cn/qingtongqi/43.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/202210/3e237018db4b2ad.png",
+  "授权": "未核实",
+  "图注": "洛阳博物馆典藏精选，叔牝方彝。",
+  "页面标题": "叔牝方彝_青铜器_典藏精选_洛阳博物馆"
+ },
+ {
+  "藏品唯一编号": "B0741",
+  "路径": "photos/B0741.webp",
+  "署名": "洛阳博物馆",
+  "来源": "https://www.lymuseum.cn/qingtongqi/13386.html",
+  "图片链接": "http://www.lymuseum.cn/uploadfile/202512/d98d820d8532e1f.jpg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆典藏精选，兽面纹铜方鼎。",
+  "页面标题": "兽面纹铜方鼎_青铜器_典藏精选_洛阳博物馆"
+ },
+ {
+  "藏品唯一编号": "B0742",
+  "路径": "photos/B0742.webp",
+  "署名": "洛阳博物馆",
+  "来源": "https://www.lymuseum.cn/yuqi/301.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile//article/45/1_1425979449_8835754.jpg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆典藏精选，透雕龙凤纹玉佩饰。",
+  "页面标题": "透雕龙凤纹玉佩饰_玉器_典藏精选_洛阳博物馆"
+ },
+ {
+  "藏品唯一编号": "B0743",
+  "路径": "photos/B0743.webp",
+  "署名": "洛阳博物馆供图",
+  "来源": "https://www.lymuseum.cn/lbnews/8708.html",
+  "图片链接": "https://www.lymuseum.cn/uploadfile/old/article/82/1_1753684861_2124193.png",
+  "授权": "未核实",
+  "图注": "洛阳博物馆展陈的唐代金银平脱花鸟纹铜镜。",
+  "页面标题": ""
+ },
+ {
+  "藏品唯一编号": "B0744",
+  "路径": "photos/B0744.webp",
+  "署名": "洛阳博物馆",
+  "来源": "https://www.lymuseum.cn/taoqiciqi/13363.html",
+  "图片链接": "http://www.lymuseum.cn/uploadfile/202512/0cc32870bb8e630.jpg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆典藏精选，绿釉载丝骆驼。",
+  "页面标题": "绿釉载丝骆驼_陶器_典藏精选_洛阳博物馆"
+ },
+ {
+  "藏品唯一编号": "B0745",
+  "路径": "photos/B0745.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/683687933_121124336",
+  "图片链接": "https://p0.itc.cn/q_70/images03/20230609/c7c1347e2e2648dcbd221c5bb9f1a74c.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆书法活动资料中的刁遵墓志拓片，右下角残缺，与“缺角碑”特征一致。",
+  "页面标题": "第三届“文物墨影 纸上春秋”行走的思政课山东博物馆经典馆藏书法文物志愿服务校园行活动——文物介绍_史晨_黄庭_王羲之"
+ },
+ {
+  "藏品唯一编号": "B0229",
+  "路径": "photos/B0229.webp",
+  "署名": "yuqing.hnr.cn",
+  "来源": "https://yuqing.hnr.cn/yxwjcsy/article/1/2033448021199777793",
+  "图片链接": "https://new-file.hntv.tv/editor_attachment/1175969043077795840/2026-03-16/b77c6e5c790c8a1412a8d93cde978b5e.png.60.jpg",
+  "授权": "未核实",
+  "图注": "开封专题图版，注明宋钧窑玫瑰紫窑变瓷碗及禹州扒村出土信息。",
+  "页面标题": "八朝古都“时光收纳盒”，等你“开封”"
+ },
+ {
+  "藏品唯一编号": "B0348",
+  "路径": "photos/B0348.webp",
+  "署名": "www.chinamuseum.org.cn",
+  "来源": "https://www.chinamuseum.org.cn/detail.html?contentId=12048&id=13",
+  "图片链接": "https://www.chinamuseum.org.cn/webfile/upload/2022/01-21/16-27-0500941660252485.jpg",
+  "授权": "未核实",
+  "图注": "中国博物馆协会刊载的济南战役“于洪铎评功原始资料”，注明济南市博物馆藏。",
+  "页面标题": "中国博物馆协会"
+ },
+ {
+  "藏品唯一编号": "B0847",
+  "路径": "photos/B0847.webp",
+  "署名": "photo.sina.cn",
+  "来源": "https://photo.sina.cn/album_61_40602_53874.htm?hd=1&vt=4",
+  "图片链接": "https://k.sinaimg.cn/www/dy/slidenews/61_img/2014_43/40602_1122271_706959.jpg/w640slw.jpg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆 · 唐三彩灯",
+  "页面标题": "河洛文明：洛阳博物馆文物珍品_新浪图片"
+ },
+ {
+  "藏品唯一编号": "B0872",
+  "路径": "photos/B0872.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/5fe2wb7j",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/1462910/origin7803078f5eb2a388d2230e4dac3256bampand__jpg.heic",
+  "授权": "未核实",
+  "图注": "洛阳博物馆 · 唐三彩武官俑",
+  "页面标题": "洛阳博物馆‌ 时光的殿堂"
+ },
+ {
+  "藏品唯一编号": "B0880",
+  "路径": "photos/B0880.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/344726804_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20191002/a3f1b6d330d04c59a02c8fd1b0a5e5e0.jpeg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆 · 唐三彩女坐俑",
+  "页面标题": "一周一馆——洛阳博物馆（博物馆标准参照物资料库必备欢迎分享、关注）_文化"
+ },
+ {
+  "藏品唯一编号": "B0746",
+  "路径": "photos/B0746.webp",
+  "署名": "青海省博物馆发布",
+  "来源": "https://www.sohu.com/a/621312627_121107011",
+  "图片链接": "https://p5.itc.cn/q_70/images03/20221226/4a4209e63b504cb5b3566bb15506fd25.png",
+  "授权": "未核实",
+  "图注": "青海省博物馆馆藏精品图版，印及印盒合照，含尺寸文字。",
+  "页面标题": "馆藏精品丨魏晋“凌江将军章”铜印（四十三）_印盒_青海_丝绸之路"
+ },
+ {
+  "藏品唯一编号": "B0747",
+  "路径": "photos/B0747.webp",
+  "署名": "济宁市博物馆",
+  "来源": "https://www.jiningmuseum.com/list/article_details.do?articleId=3556",
+  "图片链接": "http://www.jiningmuseum.com/upload/2020/7/27/b3470fcf-e631-48b6-b17e-658f43577e13.jpg",
+  "授权": "未核实",
+  "图注": "济宁市博物馆所列辽三彩龟形釉陶背壶。",
+  "页面标题": "辽三彩龟形釉陶背壶  - 济宁博物馆"
+ },
+ {
+  "藏品唯一编号": "B0748",
+  "路径": "photos/B0748.jpg",
+  "署名": "新浪收藏",
+  "来源": "https://collection.sina.com.cn/jczs/2018-08-31/doc-ihiixzkm2955970.shtml",
+  "图片链接": "http://n.sinaimg.cn/collect/crawl/666/w266h400/20180831/Z2Sm-hinpmnq7977140.jpg",
+  "授权": "未核实",
+  "图注": "济宁市博物馆文物专题，青花缠枝瓜果纹玉壶春瓶。",
+  "页面标题": "济宁市博物馆文物传奇：农民浇地发现元青花|博物馆|元青花_新浪收藏_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0890",
+  "路径": "photos/B0890.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/fdd279e31ae54e1a9e22156a7fc82b3d.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 明佚名荷塘聚禽图轴",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0750",
+  "路径": "photos/B0750.webp",
+  "署名": "i.ifeng.com",
+  "来源": "https://i.ifeng.com/c/8bCmJUr6hgu",
+  "图片链接": "https://x0.ifengimg.com/res/2024/459362409D129F786FDF04D6EBC4600DC680D6F6_size373_w1357_h683.jpg",
+  "授权": "未核实",
+  "图注": "东汉采桑画像石砖，1986年绵竹新市乡出土，展览图注明列成都博物馆藏。",
+  "页面标题": "“彼美人兮”：两汉罗马时期女性跨越时空的对话|观展_凤凰网"
+ },
+ {
+  "藏品唯一编号": "B0751",
+  "路径": "photos/B0751.jpg",
+  "署名": "finance.sina.com.cn",
+  "来源": "https://finance.sina.com.cn/tech/2021-04-07/doc-ikmyaawa8265542.shtml",
+  "图片链接": "https://n.sinaimg.cn/tech/crawl/113/w550h363/20210407/c6e9-knipfsf0239004.jpg",
+  "授权": "未核实",
+  "图注": "右侧为三星堆一号祭祀坑出土龙虎尊，左侧是中国国家博物馆藏对照器。",
+  "页面标题": "三星堆文化究竟来自何方？|三星堆|三星堆祭祀坑|三星堆研究_新浪科技_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0752",
+  "路径": "photos/B0752.jpg",
+  "署名": "www.163.com",
+  "来源": "https://www.163.com/dy/article/E5DQ3ML70512G6EA.html",
+  "图片链接": "https://nimg.ws.126.net/?url=http%3A%2F%2Fspider.ws.126.net%2Fd712e6c85792aed0de61c8832b98fe8d.jpeg&thumbnail=660x2147483647&quality=80&type=jpg",
+  "授权": "未核实",
+  "图注": "甘孜州博物馆展品，报道题为“加金银铜钹”，注明明宣德五年。图中未展示附盒。",
+  "页面标题": "甘孜州博物馆2019年开放时间来了，每周一闭馆，节假日照常开_网易订阅"
+ },
+ {
+  "藏品唯一编号": "B0753",
+  "路径": "photos/B0753.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/e97c00754b9147cb8837ea33826f7d1c.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆藏东罗马神人纹鎏金银盘，靖远县北滩出土，直径31厘米。",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0754",
+  "路径": "photos/B0754.webp",
+  "署名": "collection.sina.cn",
+  "来源": "https://collection.sina.cn/huizong/2019-09-10/detail-iicezueu4696932.d.html?vt=4",
+  "图片链接": "https://k.sinaimg.cn/n/collect/crawl/563/w550h1613/20190910/3bbd-iekuaqt1729730.jpg/w700d1q75cms.jpg?by=cms_fixed_width",
+  "授权": "未核实",
+  "图注": "《收藏》天水宋代琉璃舍利塔专题，天水市博物馆藏，高79厘米，红陶胎，施翠绿色低温铅釉。",
+  "页面标题": "天水宋代琉璃舍利塔_手机新浪网"
+ },
+ {
+  "藏品唯一编号": "B0891",
+  "路径": "photos/B0891.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/218795173_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180125/52f09c09908842caad8401c2ed72e4cd.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏回族自治区博物馆 · 西夏彩绘泥塑力士面像",
+  "页面标题": "一周一馆——宁夏回族自治区博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0756",
+  "路径": "photos/B0756.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/888391995_121107011",
+  "图片链接": "https://q6.itc.cn/q_70/images03/20250424/0d9fcaaac57645a6b442e59a121dd683.jpeg",
+  "授权": "未核实",
+  "图注": "固原金银器专题图十，北魏银耳杯残件，1981年雷祖庙村出土。",
+  "页面标题": "宁夏固原地区出土的金银器（上）_原州_时期_古文化"
+ },
+ {
+  "藏品唯一编号": "B0757",
+  "路径": "photos/B0757.webp",
+  "署名": "yjxwhy.chaoxing.com",
+  "来源": "https://yjxwhy.chaoxing.com/show/information/detail?id=219423",
+  "图片链接": "https://p.ananas.chaoxing.com/star3/origin/b51fef2fc126adf8024b7eddf605b921.png",
+  "授权": "未核实",
+  "图注": "荥经文化馆所载唐代绞胎粉盒，图注和图中署名均为陕西历史博物馆。",
+  "页面标题": "唐绞胎粉盒 · 荥经文化馆"
+ },
+ {
+  "藏品唯一编号": "B0892",
+  "路径": "photos/B0892.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2023/0930/607547.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/png/C2CAE3BDBD1BD595DCF7774DDB919E15.png",
+  "授权": "未核实",
+  "图注": "展览中的立射俑，未确认陶俑个体编号。同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "秦始皇帝陵博物院策展人：他不只是一个陶俑，更是一个人 | 对谈 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0893",
+  "路径": "photos/B0893.webp",
+  "署名": "西安碑林博物馆",
+  "来源": "https://www.beilin-museum.com/index.php?m=home&c=View&a=index&aid=3378",
+  "图片链接": "https://www.beilin-museum.com/uploads/ueditor/20220428/2-22042P9350Q47.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林博物馆 · 北魏元谭妻司马氏墓志",
+  "页面标题": "西安碑林博物馆 · 元谭妻司马氏墓志"
+ },
+ {
+  "藏品唯一编号": "B0760",
+  "路径": "photos/B0760.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/705350486_121124392",
+  "图片链接": "https://p8.itc.cn/q_70/images03/20230723/406ef132d2b6425f9ffe15bf6cfb788e.jpeg",
+  "授权": "未核实",
+  "图注": "山西博物院“佛风遗韵”展厅，北魏王黄罗等人造像碑，高平邢村出土。",
+  "页面标题": "山西博物院收藏的造像碑_北魏_菩萨_程哲"
+ },
+ {
+  "藏品唯一编号": "B0894",
+  "路径": "photos/B0894.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/483046320_121124385",
+  "图片链接": "https://p5.itc.cn/q_70/images03/20210812/d7945e82b9724392b95a2852e204c84b.jpeg",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "七夕来了｜北魏首饰：穿越1500年，古代情人们说的最高级情话是这些…_大同市"
+ },
+ {
+  "藏品唯一编号": "B0762",
+  "路径": "photos/B0762.webp",
+  "署名": "www.chnmus.net",
+  "来源": "https://www.chnmus.net/ch/index.html",
+  "图片链接": "https://www.chnmus.net/webfile/ch_assets/images/index/首页-藏品地点-银“虎牙将军章”-开封.png",
+  "授权": "未核实",
+  "图注": "河南博物院藏品地图所列银“虎牙将军章”，开封。",
+  "页面标题": "河南博物院"
+ },
+ {
+  "藏品唯一编号": "B0895",
+  "路径": "photos/B0895.jpg",
+  "署名": "read01.com",
+  "来源": "https://read01.com/zh-cn/420ea8.html",
+  "图片链接": "https://i3.read01.com/Fp_DdW2XMm83pCbQCC2PvMw/0.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 东汉石辟邪",
+  "页面标题": "一周一馆——河南博物院 - 壹读"
+ },
+ {
+  "藏品唯一编号": "B0764",
+  "路径": "photos/B0764.webp",
+  "署名": "szb.northnews.cn",
+  "来源": "https://szb.northnews.cn/bfxb/html/2024-07/26/content_48049_238013.htm",
+  "图片链接": "https://szb.northnews.cn/bfxb/resfile/2024-07-26/06/3487070_cjp_1721896798667_b.jpg",
+  "授权": "未核实",
+  "图注": "《北方新报》刊载的春秋“齐侯宝盂”铜鉴，注明洛阳博物馆藏，高43.5厘米，口径75厘米。",
+  "页面标题": "北方新报数字报-“爸”气十足的嫁妆，为女儿撑腰！"
+ },
+ {
+  "藏品唯一编号": "B0765",
+  "路径": "photos/B0765.webp",
+  "署名": "hunan.ifeng.com",
+  "来源": "https://hunan.ifeng.com/c/8AraTnpAoR5",
+  "图片链接": "https://x0.ifengimg.com/ucms/2021_45/F73D1F5843EB49136B995738A92DD342873EC833_size329_w1080_h1831.jpg",
+  "授权": "未核实",
+  "图注": "湖南凤凰网转载李兵文章，图注明列开封市博物馆藏女真进士题名碑。",
+  "页面标题": "李兵：科举实践推动中原与边疆一体化_凤凰网"
+ },
+ {
+  "藏品唯一编号": "B0896",
+  "路径": "photos/B0896.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/328130340_698119",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190720/82d6efa4ea1a435fae694b6ae6c47476.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆 · 清乾隆粉彩三孔葫芦瓶",
+  "页面标题": "山东博物馆：26件馆藏精品瓷器！|古董我看鉴_葫芦"
+ },
+ {
+  "藏品唯一编号": "B0767",
+  "路径": "photos/B0767.webp",
+  "署名": "art.icity.ly",
+  "来源": "https://art.icity.ly/events/66bshl1",
+  "图片链接": "https://pic.yupoo.com/fotomag/0fd23f63/2178f55a.jpg",
+  "授权": "未核实",
+  "图注": "济南市博物馆“瓷意万象”馆藏瓷器展的唐代青釉双龙柄瓶。馆方主题展“寻找博物馆中的龙”也展出了该器。",
+  "页面标题": "「瓷意万象」济南市博物馆藏瓷器展 - 每日环球展览 - iMuseum"
+ },
+ {
+  "藏品唯一编号": "B0897",
+  "路径": "photos/B0897.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/217176129_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180117/f88a39746f9a4a7cabb90bbfecd03764.jpeg",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "一周一馆——青海省博物馆（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）"
+ },
+ {
+  "藏品唯一编号": "B0769",
+  "路径": "photos/B0769.webp",
+  "署名": "jg-static.eeo.com.cn",
+  "来源": "https://jg-static.eeo.com.cn/article/info?channelUuid=&id=1f463d937e944945abb495218481186f",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/png/5716DA73579752E105485EB4452134F4.png",
+  "授权": "未核实",
+  "图注": "《经济观察报》图鉴所列四川博物院藏东汉宴乐画像砖，成都昭觉寺汉墓出土。",
+  "页面标题": "理解自己的文明（12）：惊鸿千年的乐舞｜图鉴"
+ },
+ {
+  "藏品唯一编号": "B0770",
+  "路径": "photos/B0770.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/532580128_121119347",
+  "图片链接": "https://p4.itc.cn/q_70/images03/20220325/1e402f97b60a4b85bf6fd96a6d5a4abf.jpeg",
+  "授权": "未核实",
+  "图注": "东汉庖厨画像砖黑白图版，图注为成都博物馆藏。左侧两人备菜，右侧一人操持灶具。",
+  "页面标题": "古代家具在不同场合的不同陈设_宴饮_雅集_生活"
+ },
+ {
+  "藏品唯一编号": "B0771",
+  "路径": "photos/B0771.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2024/0921/688222.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/4D737F421E5CD2E894A0EC4123791F74.jpg",
+  "授权": "未核实",
+  "图注": "三星堆展览图录，青铜龙柱形器全貌。",
+  "页面标题": "近观三星堆文物：沉睡三千年，一醒惊天下｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0772",
+  "路径": "photos/B0772.jpg",
+  "署名": "www.163.com",
+  "来源": "https://www.163.com/dy/article/E5DQ3ML70512G6EA.html",
+  "图片链接": "https://nimg.ws.126.net/?url=http%3A%2F%2Fspider.ws.126.net%2F42093f00709589ee03f96879df30bffb.jpeg&thumbnail=660x2147483647&quality=80&type=jpg",
+  "授权": "未核实",
+  "图注": "甘孜州博物馆展出的明宣宗朱瞻基给嘎玛巴活佛诰书。名录中“嘎玛吧”为另一种译写。",
+  "页面标题": "甘孜州博物馆2019年开放时间来了，每周一闭馆，节假日照常开_网易订阅"
+ },
+ {
+  "藏品唯一编号": "B0898",
+  "路径": "photos/B0898.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/6cc4220ec95644c9aa8bf49ff07213db.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 彩塑坐佛与胁侍菩萨",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0899",
+  "路径": "photos/B0899.webp",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E5%A4%A9%E6%B0%B4%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86/1820372?fromModule=lemma_inlink",
+  "图片链接": "https://bkimg.cdn.bcebos.com/smart/83025aafa40f4bfbfbedd3ca62166ff0f736aec3b2ae-bkimg-process,v_1,rw_950,rh_631,maxl_427?x-bce-process=image/format,f_auto",
+  "授权": "未核实",
+  "图注": "天水市博物馆 · 战国铜错银云纹承弓器",
+  "页面标题": "天水市博物馆_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0775",
+  "路径": "photos/B0775.webp",
+  "署名": "www.nxkg.org.cn",
+  "来源": "https://www.nxkg.org.cn/qingtong/754.html",
+  "图片链接": "https://www.nxkg.org.cn/uploadfile/2020/0519/20200519053248999.jpg",
+  "授权": "未核实",
+  "图注": "宁夏博物馆供图，宁夏文物考古研究所刊载。1986年银川新华街出土，文殊坐骑为狮。",
+  "页面标题": "鎏金文殊菩萨铜造像 - 宁夏回族自治区文物考古研究所"
+ },
+ {
+  "藏品唯一编号": "B0776",
+  "路径": "photos/B0776.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/883912664_121107011",
+  "图片链接": "https://q6.itc.cn/q_70/images03/20250414/4fe18345c3fd4a60b5692750907be82a.jpeg",
+  "授权": "未核实",
+  "图注": "宁夏固原博物馆藏牌饰专题图七，虎噬羊镀锡青铜饰牌，1984年彭阳白杨林村出土。",
+  "页面标题": "固原北方系青铜器——宁夏固原博物馆藏青铜牌饰_装饰_文化_动物"
+ },
+ {
+  "藏品唯一编号": "B0900",
+  "路径": "photos/B0900.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/539xvr3t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/20325267/da9d71d0-0626-11ef-b97a-8f13cac26411__jpg.heic",
+  "授权": "未核实",
+  "图注": "陕西历史博物馆 · 西周“梁其”铜壶",
+  "页面标题": "走进陕西历史博物馆 寻访古都明珠华夏宝库"
+ },
+ {
+  "藏品唯一编号": "B0778",
+  "路径": "photos/B0778.png",
+  "署名": "bmy.com.cn",
+  "来源": "https://bmy.com.cn/impor_collections/423.html",
+  "图片链接": "https://bmy.com.cn/Uploads/Picture/2023/05/06/s645618975a87d.png",
+  "授权": "未核实",
+  "图注": "秦始皇帝陵博物院官网秦乐府钟藏品图。",
+  "页面标题": "秦乐府钟_秦始皇帝陵博物院官网_秦,乐府,钟"
+ },
+ {
+  "藏品唯一编号": "B0779",
+  "路径": "photos/B0779.webp",
+  "署名": "www.sina.cn",
+  "来源": "https://www.sina.cn/news/detail/5183221400343306.html",
+  "图片链接": "http://wx4.sinaimg.cn/middle/006bvoyLly1i2x9v10xgcj30u00u0n94.jpg",
+  "授权": "未核实",
+  "图注": "西安碑林元天穆墓志拓本，右下角缺损，非原石照片。",
+  "页面标题": "#北朝考古# 欣赏 | 北魏《元天穆墓誌》http://t.cn/A6DCEviv北魏元天穆墓志为北朝重要石刻文献，1926年出土于河南省洛阳城东北营庄村，现藏西安碑林。墓志纪年为北魏普泰元"
+ },
+ {
+  "藏品唯一编号": "B0780",
+  "路径": "photos/B0780.webp",
+  "署名": "yayu.net",
+  "来源": "https://yayu.net/5407.html",
+  "图片链接": "https://yayu.net/wp-content/uploads/2025/08/2025081608105719.webp",
+  "授权": "未核实",
+  "图注": "山西博物院展陈记录，北齐释迦七尊像。",
+  "页面标题": "山西河北历史文化之旅｜山西博物院  ·  雅余  ·  茶余饭后，闲情雅致"
+ },
+ {
+  "藏品唯一编号": "B0781",
+  "路径": "photos/B0781.png",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/515484858_121188364",
+  "图片链接": "https://p6.itc.cn/images01/20220110/987963d81ed44a8d8325800719fa5ea8.png",
+  "授权": "未核实",
+  "图注": "石红《大同市博物馆藏壶式摭谭》左侧图十一为辽代定窑白釉提梁瓜棱壶，高14.5厘米。右侧图十二是另一件壶。",
+  "页面标题": "大同市博物馆藏壶式摭谭_束颈_白釉_造型"
+ },
+ {
+  "藏品唯一编号": "B0901",
+  "路径": "photos/B0901.jpg",
+  "署名": "www.chnmuseum.cn",
+  "来源": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/",
+  "图片链接": "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/img/1/thumbs/13.jpg",
+  "授权": "未核实",
+  "图注": "河南博物院 · 唐杨国忠进银铤",
+  "页面标题": "大象中原——河南历史文化展"
+ },
+ {
+  "藏品唯一编号": "B0902",
+  "路径": "photos/B0902.webp",
+  "署名": "www.meipian.cn",
+  "来源": "https://www.meipian.cn/3a8y011t",
+  "图片链接": "https://ss-mpvolc.meipian.me/users/3137892/70362c6285874c4abb05b63d30450c32__jpeg.heic",
+  "授权": "未核实",
+  "图注": "图为刘根造像碑局部。",
+  "页面标题": "在河南博物院喜看镇院之宝"
+ },
+ {
+  "藏品唯一编号": "B0784",
+  "路径": "photos/B0784.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/974322911_120128619",
+  "图片链接": "https://q6.itc.cn/images01/20260109/458e385b2b484074b4fe3a26b30a071a.jpeg",
+  "授权": "未核实",
+  "图注": "洛阳博物馆藏唐代白玉研茶钵，齐国太夫人墓出土，直径8.3厘米。",
+  "页面标题": "一件精美的唐代白玉研茶钵_cm_吴氏_洛阳"
+ },
+ {
+  "藏品唯一编号": "B0785",
+  "路径": "photos/B0785.webp",
+  "署名": "bkso.baidu.com",
+  "来源": "https://bkso.baidu.com/item/%E6%98%8E%E5%AE%A3%E5%BE%B7%E9%9D%92%E8%8A%B1%E7%93%B7%E7%9B%98/61549444?fromModule=lemma_inlink",
+  "图片链接": "https://bkimg.cdn.bcebos.com/smart/71cf3bc79f3df8dcd100482d7a46658b4710b912824d-bkimg-process,v_1,rw_252,rh_252,maxl_504?x-bce-process=image/format,f_auto",
+  "授权": "未核实",
+  "图注": "开封市博物馆藏明宣德青花瓷盘，盘心绘一束莲，图录与展陈文字相符。",
+  "页面标题": "明宣德青花瓷盘_百度百科"
+ },
+ {
+  "藏品唯一编号": "B0786",
+  "路径": "photos/B0786.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/328130340_698119",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190720/8b6d2742eae142e5a85fafc67e7dd61f.jpeg",
+  "授权": "未核实",
+  "图注": "山东博物馆馆藏瓷器图录，明宣德红釉盘，高4.2厘米，口径19.8厘米。",
+  "页面标题": "山东博物馆：26件馆藏精品瓷器！|古董我看鉴_葫芦"
+ },
+ {
+  "藏品唯一编号": "B0787",
+  "路径": "photos/B0787.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/725046836_121284943",
+  "图片链接": "https://p9.itc.cn/q_70/images03/20231001/23f0b803f8db48f4bd90b0eb096e265d.jpeg",
+  "授权": "未核实",
+  "图注": "王谔《月下吹箫图》，图注明确为济南市博物馆藏。",
+  "页面标题": "“大系”里的宁波：明代宫廷画家中的“四明天团”_吕纪_绘画_年间"
+ },
+ {
+  "藏品唯一编号": "B0903",
+  "路径": "photos/B0903.jpg",
+  "署名": "gs.ctrip.com",
+  "来源": "https://gs.ctrip.com/html5/you/travels/100032/4138716.html",
+  "图片链接": "https://dimg04.c-ctrip.com/images/1mf0f12000ejqovyk5B87_W_640_0_Q90.jpg?proc=autoorient",
+  "授权": "未核实",
+  "图注": "同馆名录有多条同名记录，图片按馆名、名称和年代匹配，未确认单件登记号。",
+  "页面标题": "观展寻宝系列游记之七：青海省博物馆-青海游记攻略【携程攻略】"
+ },
+ {
+  "藏品唯一编号": "B0904",
+  "路径": "photos/B0904.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/bb7533adeae84d38ae9577863d94f0bb.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 东汉讲经画像砖",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0905",
+  "路径": "photos/B0905.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/300878289_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20190313/5ae986fbb8784c42be68cd776f2f42d8.jpeg",
+  "授权": "未核实",
+  "图注": "四川博物院 · 东汉轺车骖驾画像砖",
+  "页面标题": "一周一馆——四川博物院（高清图片 博物馆标准参照物资料库必备 欢迎分享、关注）_青铜"
+ },
+ {
+  "藏品唯一编号": "B0906",
+  "路径": "photos/B0906.webp",
+  "署名": "www.eeo.com.cn",
+  "来源": "https://www.eeo.com.cn/2024/0921/688222.shtml",
+  "图片链接": "https://jg-app.obs.cn-north-4.myhuaweicloud.com/prod/upload/0/jpg/6CE6BE4D8B60F2B38FC314AD3471613C.jpg",
+  "授权": "未核实",
+  "图注": "三星堆博物馆 · 商青铜虎",
+  "页面标题": "近观三星堆文物：沉睡三千年，一醒惊天下｜博物馆巡游 - 经济观察网 － 专业财经新闻网站"
+ },
+ {
+  "藏品唯一编号": "B0792",
+  "路径": "photos/B0792.webp",
+  "署名": "www.ganzitv.com",
+  "来源": "https://www.ganzitv.com/cms/a/128650741/content",
+  "图片链接": "https://alifile.ganzitv.com/cms/2022-05-18/45654188/F70A82BEBDEDFE24E05B249CD748639E.png",
+  "授权": "未核实",
+  "图注": "圣洁甘孜甘孜州民族博物馆介绍，图注明列明成祖朱棣给嘎玛巴活佛的诰书，画面为展柜中的卷首部分。",
+  "页面标题": "圣洁甘孜"
+ },
+ {
+  "藏品唯一编号": "B0907",
+  "路径": "photos/B0907.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/ed38c237ed9e406aa0d36cf77d307bce.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 彩绘木独角兽",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0908",
+  "路径": "photos/B0908.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/243341499_100013415",
+  "图片链接": "http://5b0988e595225.cdn.sohucs.com/images/20180726/f05c285a443f4a3da0e402bf154c4354.jpeg",
+  "授权": "未核实",
+  "图注": "甘肃省博物馆 · 宽带纹三足彩陶钵",
+  "页面标题": "一周一馆——甘肃省博物馆"
+ },
+ {
+  "藏品唯一编号": "B0795",
+  "路径": "photos/B0795.webp",
+  "署名": "finance.sina.com.cn",
+  "来源": "https://finance.sina.com.cn/jjxw/2025-04-29/doc-ineuvtfv5040906.shtml",
+  "图片链接": "https://n.sinaimg.cn/sinakd20250429s/265/w1024h1641/20250429/fba7-8a9f4b13e4afbf603aff640232571f48.jpg",
+  "授权": "未核实",
+  "图注": "报道图注与宁夏博物馆专题图录均标为宁夏博物馆藏，报道正文另写固原博物馆。此处沿用备案名录和图注，馆藏归属仍需复核。",
+  "页面标题": "西夏文残碑等文物来沪，见证一段神秘灿烂的历史|西夏文_新浪财经_新浪网"
+ },
+ {
+  "藏品唯一编号": "B0796",
+  "路径": "photos/B0796.jpg",
+  "署名": "www.sohu.com",
+  "来源": "https://www.sohu.com/a/714276492_121106869",
+  "图片链接": "https://p7.itc.cn/q_70/images03/20230823/6ce1200199624c17b92635f2af5cd981.jpeg",
+  "授权": "未核实",
+  "图注": "史诃耽墓出土蓝宝石印章与印迹对照，左为实物。与上海博物馆固原展品相符，宁夏考古研究所资料将墓葬纪年定为唐总章二年。",
+  "页面标题": "宁夏考古百年丨​十大考古发现遴选活动推荐展示（六）_墓葬_吴忠_北魏"
+ },
+ {
+  "藏品唯一编号": "B0797",
+  "路径": "photos/B0797.webp",
+  "署名": "www.cnacs.net.cn",
+  "来源": "https://www.cnacs.net.cn/19/202211/4360.html",
+  "图片链接": "https://cmsfiles.zhongkefu.com.cn/gongyimeishu/upload/gyms/weixin/b45ed1358f6da44bd53935c35c880f53.jpg",
+  "授权": "未核实",
+  "图注": "中国工艺美术学会图注明列陕西历史博物馆藏唐彩绘象座塔式罐，高68厘米。",
+  "页面标题": "赏读｜太平有象，狮亦祥瑞_中国工艺美术学会"
+ }
 ]

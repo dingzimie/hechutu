@@ -24,7 +24,7 @@ const GRADE_SHORT = { '一级文物': '一级', '二级文物': '二级', '三�
 const GRADE_COLORS = { '一级文物': '#7fb9ff', '二级文物': '#6fd9c0', '三级文物': '#ffcb7a' };
 const GRADE_CLASS = { '一级文物': 'st-g1', '二级文物': 'st-g2', '三级文物': 'st-g3' };
 const STATUS_CLASS = { '已核实': 'st-ok', '待核实': 'st-pending', '未查到': 'st-missing', '近似值': 'st-approx' };
-const SECTION_NAMES = { home: '首页', map: '总览地图', atlas: '文化版图', timeline: '文化脉络', museum: '单馆详情', about: '数据来源' };
+const SECTION_NAMES = { home: '首页', map: '总览地图', atlas: '文化版图', timeline: '文化脉络', book: '时空穿越', museum: '单馆详情', about: '数据来源' };
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -109,12 +109,13 @@ function startLights(home) {
   }
   function update() {
     cancelAnimationFrame(frame);
-    c.hidden = reducedMotion.matches || document.hidden || !home.classList.contains('active');
+    c.hidden = reducedMotion.matches || document.hidden || !home.classList.contains('active') || document.body.classList.contains('overlay-open');
     if (!c.hidden) { size(); frame = requestAnimationFrame(paint); }
   }
   reducedMotion.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   new MutationObserver(update).observe(home, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('overlaychange',update)
   new ResizeObserver(() => { if (!c.hidden) size(); }).observe(home);
   update();
 }
@@ -173,6 +174,7 @@ function renderMap() {
 }
 function renderMuseumList(list) {
   const el = $('#museum-list');
+  const indices = new Map(list.filter(located).map((m,i)=>[m[M],i]));
   if (!list.length) { el.innerHTML = '<p class="empty">该筛选条件下没有博物馆，请更换省区或馆级。</p>'; return; }
   el.innerHTML = list.map((m) => `
     <button type="button" class="museum-item${state.mapSel === m['博物馆唯一编号'] ? ' active' : ''}" data-mid="${esc(m['博物馆唯一编号'])}">
@@ -183,7 +185,11 @@ function renderMuseumList(list) {
     </button>`).join('');
   $$('.museum-item', el).forEach((button, dataIndex) => {
     button.onclick = () => selectMapMuseum(button.dataset.mid);
-    function hl(type) { if (mapReady && located(list[dataIndex])) mapChart.dispatchAction({ type, seriesId: 'museum-points', dataIndex:list.filter(located).indexOf(list[dataIndex]) }); }
+    function hl(type) {
+      if (!mapReady || state.space==='shade' || !indices.has(button.dataset.mid)) return;
+      const pointIndex=state.space==='bubble'?bubbleIndices.get(button.dataset.mid):indices.get(button.dataset.mid)
+      if(pointIndex!=null)mapChart.dispatchAction({type,seriesId:'museum-points',dataIndex:pointIndex})
+    }
     button.addEventListener('pointerenter', () => hl('highlight'));
     button.addEventListener('pointerleave', () => hl('downplay'));
     button.addEventListener('focus', () => hl('highlight'));
@@ -191,7 +197,7 @@ function renderMuseumList(list) {
   });
 }
 
-let yellowRiverCoordinates = DB.river.coordinates;
+let yellowRiverCoordinates = DB.river.coordinates, bubbleIndices=new Map();
 const RIVER_FALLBACK = [[96.0, 35.1], [99.6, 33.8], [102.1, 34.0], [103.8, 36.06], [105.2, 37.5], [106.8, 39.7], [110.8, 40.4], [110.5, 36.1], [110.2, 34.6], [113.6, 34.9], [115.9, 36.4], [118.5, 37.8], [119.0, 37.8]];
 
 function showMapFallback(msg) {
@@ -212,7 +218,19 @@ function initMap() {
     if (DB.river.coordinates && DB.river.coordinates.length > 1) yellowRiverCoordinates = DB.river.coordinates;
     echarts.registerMap('china-hc', geo);
     mapChart = echarts.init(mapEl);
-    mapChart.on('georoam',()=>{let g=mapChart.getOption().geo[0];state.mapZoom=g.zoom;state.mapCenter=g.center?.join(',')||'';writeHash();shiftBubbles()})
+    let roamFrame
+    mapChart.on('georoam',()=>{
+      if(roamFrame)return
+      roamFrame=requestAnimationFrame(()=>{
+        roamFrame=0
+        if(state.section!=='map')return
+        const geo=mapChart.getModel().getComponent('geo')
+        state.mapZoom=geo.get('zoom')
+        state.mapCenter=geo.get('center')?.join(',')||''
+        writeHash()
+        shiftBubbles()
+      })
+    })
     mapReady = true;
     mapChart.on('mouseover', { seriesId: 'museum-points' }, (p) => {
       const el = $(`#museum-list .museum-item[data-mid="${CSS.escape(p.data.mid)}"]`);
@@ -245,7 +263,7 @@ function initMap() {
 
 function zoomOverview(direction) {
   if (!mapReady) return;
-  if (direction === 'reset') { state.mapZoom=state.mapCenter='';updateMapOption(filteredMuseums()); return; }
+  if (direction === 'reset') { state.mapZoom=state.mapCenter='';writeHash();updateMapOption(filteredMuseums()); return; }
   mapChart.dispatchAction({ type: 'geoRoam', componentType: 'geo', geoIndex: 0, zoom: direction === 'in' ? 1.22 : 1 / 1.22, originX: mapChart.getWidth() / 2, originY: mapChart.getHeight() / 2 });
 }
 
@@ -254,10 +272,12 @@ function syncRiverFlow() {
   if (!control) return;
   control.hidden = !mapReady || reducedMotion.matches || state.section !== 'map';
   control.setAttribute('aria-pressed', String(riverFlowEnabled));
-  if(mapReady&&mapChart&&state.section!=='map')mapChart.setOption({series:[{id:'signal',data:[]}]})
-  if (mapReady && mapChart) {
-    mapChart.setOption({ series: [{ id: 'river-flow', effect: { show: riverFlowEnabled && state.section === 'map' && !reducedMotion.matches } }] });
-  }
+  if(!mapReady||!mapChart)return
+  const flowing=riverFlowEnabled&&state.section==='map'&&!reducedMotion.matches
+  const flow=mapChart.getModel().getSeries().find(s=>s.id==='river-flow')
+  if(flow && flow.get('effect.show')!==flowing)mapChart.setOption({series:[{id:'river-flow',effect:{show:flowing}}]})
+  const signal=mapChart.getModel().getSeries().find(s=>s.id==='signal')
+  if((state.section!=='map'||reducedMotion.matches)&&signal?.getData().count())mapChart.setOption({series:[{id:'signal',data:[]}]})
 }
 
 function updateMapOption(list) {
@@ -266,7 +286,7 @@ function updateMapOption(list) {
   const w = el.clientWidth, h = el.clientHeight;
   if (!w || !h) return;
   el.dataset.viewport = w + 'x' + h;
-  mapChart.resize();
+  if(mapChart.getWidth()!==w||mapChart.getHeight()!==h)mapChart.resize();
   const compact = w < 620;
   const focus = state.province;
   const points = list.filter(located).map((m) => ({
@@ -276,10 +296,11 @@ function updateMapOption(list) {
   const labels = { 青海: [95.8, 36.4], 四川: [102.8, 28.9], 甘肃: [99.9, 38.85], 宁夏: [105.45, 37.12], 内蒙古: [111, 42.45], 陕西: [108.7, 35.15], 山西: [112.25, 36.95], 河南: [113.6, 33.25], 山东: [119.2, 36.55] };
   const regions = PROVINCES.map((p) => ({
     name: PROV_FULL[p],
-    itemStyle: p === focus ? { areaColor: 'rgba(64,115,187,.76)', borderColor: '#cbe4ff', borderWidth: 1.6 } : { areaColor: focus ? 'rgba(23,50,95,.43)' : 'rgba(37,79,141,.66)', borderColor: '#81acdf', borderWidth: 1 },
-    emphasis: { itemStyle: { areaColor: p === focus ? '#426db1' : '#345c99' } }
+    itemStyle: p === focus ? { areaColor: 'rgba(47,128,167,.70)', borderColor: '#c3f3ff', borderWidth: 1.6 } : { areaColor: focus || (state.segment && partOf(p)!==state.segment) ? 'rgba(23,50,95,.43)' : 'rgba(35,83,134,.64)', borderColor: '#8ebfe1', borderWidth: 1 },
+    emphasis: { itemStyle: { areaColor: p === focus ? '#3b819d' : '#315f95',borderWidth:1.5,borderColor:'#fbd69c' } }
   }));
   const {agg,bubbles}=mapScale(list,regions,points);
+  bubbleIndices=new Map(bubbles.map((pt,i)=>[pt.mid,i]))
   const pool = focus ? DATA.museums.filter((m) => m['省区'] === focus && located(m)) : state.segment?PROVINCES.filter(p=>partOf(p)===state.segment).map(p=>({经度:labels[p][0],纬度:labels[p][1]})):[];
   const xs = pool.map((m) => +m['经度']), ys = pool.map((m) => +m['纬度']);
   const midOf = (a) => (Math.min(...a) + Math.max(...a)) / 2;
@@ -301,7 +322,7 @@ function updateMapOption(list) {
     ...chartMotion(), backgroundColor: 'transparent',
     tooltip: {
       trigger: 'item', confine: true, hideDelay: 65,
-      backgroundColor: 'rgba(10,24,50,.97)', borderColor: '#668bc1', padding: [10, 14],
+      backgroundColor: 'rgba(5,20,42,.96)', borderColor: '#719dbf',padding:[11,16],borderRadius:9,transitionDuration:.12,
       textStyle: { color: '#e3edff', fontSize: 13, lineHeight: 21 },
       extraCssText: 'max-width:250px;white-space:normal;box-shadow:0 8px 32px #030b1d66;',
       formatter: (p) => {
@@ -317,7 +338,7 @@ function updateMapOption(list) {
           const x=agg.find(a=>a.p===pv)
           return x?pv+' · 平台入选 '+x.size+' 家<br>'+ranges[state.shade]+' '+(x.lost?'资料不全，未设色':x.size?num(x.v,unit(state.shade)):'暂无数据')+'<br>有效 '+x.n+' 家 · 缺失 '+x.lost+' 家<br>'+list.filter(m=>m.省区===pv).map(m=>esc(m[N])+'　'+num(money(m),'件（套）')).join('<br>'):''
         }
-        return PROVINCES.includes(pv) ? esc(pv) + ' · ' + DATA.museums.filter((m) => m['省区'] === pv && (!state.level || m['馆级'] === state.level)).length + ' 家博物馆（点击放大）' : '';
+        return PROVINCES.includes(pv) ? esc(pv) + ' · 当前筛选 '+list.filter(m=>m.省区===pv).length+' 家馆<br><span style="color:#f6d18e">点击查看省内排名 →</span>' : '';
       }
     },
     geo: {
@@ -328,17 +349,17 @@ function updateMapOption(list) {
       selectedMode: false, label: { show: false }
     },
     series: [
-      riverLine('river-outline', compact ? 4 : 6, '#508ee6', 2, { opacity: .82, shadowBlur: 13, shadowColor: '#77baff' }),
+      riverLine('river-outline', compact ? 4 : 6, '#439be4', 2, { opacity: .85, shadowBlur: 12, shadowColor: '#6ad4ff' }),
       riverLine('river', compact ? 2 : 3.5, '#c9e8ff', 3),
       riverLine('river-light', compact ? .7 : 1.2, '#f7fcff', 4),
       { ...riverLine('river-flow', 0, 'transparent', 5), animation: false, zlevel: 1, effect: { show: riverFlowEnabled && !reducedMotion.matches, color: '#ffffff', symbol: 'circle', symbolSize: 8, trailLength: .34, period: 5.6, loop: true } },
       {id:'signal',type:'effectScatter',silent:true,coordinateSystem:'geo',zlevel:1,z:5,symbolSize:baseSize+3,
        data:state.space||reducedMotion.matches?[]:points.filter(pt=>state.mapSel?pt.mid===state.mapSel:!reason(data(pt.mid))),
-       itemStyle:{color:'#f3b45b'},rippleEffect:{period:4.3,scale:2.8,number:2,brushType:'stroke'}},
+       itemStyle:{color:'#f6c477'},rippleEffect:{period:3.7,scale:2.6,number:1,brushType:'stroke'}},
       {
         id: 'museum-points', name: '博物馆', type: 'scatter', coordinateSystem: 'geo',
         data:state.space==='shade'?[]:state.space==='bubble'?bubbles:points.map((pt) => pt.mid === state.mapSel ? { ...pt, symbolSize: baseSize + 4, itemStyle: { color: '#fff3d6', borderColor: '#ffb84c', borderWidth: 2.4, shadowBlur: 14, shadowColor: '#ffb85c' } } : pt),
-        animationDuration:750,animationDelay:i=>i*13,animationEasing:'cubicOut',symbolSize: baseSize, zlevel: 2, z: 6,
+        animationDuration:450,animationDelay:i=>i*6,animationEasing:'cubicOut',symbolSize: baseSize, zlevel: 2, z: 6,
         itemStyle: { opacity: 1, color: '#ffd083', borderColor: '#1b223e', borderWidth: 1.6, shadowBlur: 6, shadowColor: '#ffbe5cbf' },
         emphasis: { scale: 1.65, itemStyle: { color: '#ffb84c', borderColor: '#fff6df', borderWidth: 2, shadowBlur: 14, shadowColor: '#ffa844' } }
       },
@@ -536,25 +557,27 @@ function riverSky(){
   W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio,1.5)
   canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0)
  }
+ const centerY=new Float64Array(111),spread=new Float64Array(111)
  function draw(ts){
-  if(document.hidden)return
+  if(document.hidden||document.body.classList.contains('overlay-open'))return
   if(!reducedMotion.matches)raf=requestAnimationFrame(draw)
   if(ts-prev<28&&ts>0)return
   prev=ts
-  const t=ts*.001,cover=state.section==='home',mobile=W<740
+  const t=ts*.001,cover=state.section==='home',mobile=W<740,book=state.section==='book'
   px+=(u-px)*.05;py+=(v-py)*.05
   ctx.clearRect(0,0,W,H)
   ctx.globalCompositeOperation='lighter'
   for(const [x,y,k,p]of stars){
    let sx=x*W+(px-.5)*k*24,sy=((y-t*.004*k+10000)%1)*H
    let a=(.46+.32*Math.cos(t*1.9+p))*k
-   ctx.fillStyle=`rgba(161,207,255,${a})`
+   ctx.fillStyle=book?`rgba(255,215,138,${a})`:`rgba(161,207,255,${a})`
    ctx.beginPath();ctx.arc(sx,sy,.35+k*.8,0,Math.PI*2);ctx.fill()
    if(k>.95){ctx.fillRect(sx-3,sy-.4,6,.8);ctx.fillRect(sx-.4,sy-3,.8,6)}
   }
   const offset=cover?0:Math.min(270,scrollY)
   const base=cover?H*.82:(mobile?113:140)-offset
   const center=cover?.69:.63
+  if(book)return
   if(base>-90){
    const grad=ctx.createLinearGradient(0,0,W,0)
    grad.addColorStop(0,'#195bff00');grad.addColorStop(cover?.22:.27,'#2c6bce16')
@@ -567,9 +590,14 @@ function riverSky(){
    }
    ctx.lineWidth=.78;ctx.strokeStyle=grad
    const strands=mobile?13:26
+   // 每条光带共享同一条中心线和偏移量。
+   for(let i=0;i<=110;i++){
+    centerY[i]=point(i/110,0)
+    spread[i]=point(i/110,1)-centerY[i]
+   }
    for(let j=0;j<strands;j++){
     ctx.beginPath()
-    for(let i=0;i<=110;i++)ctx.lineTo(W*i/110,point(i/110,j/strands*2-1))
+    for(let i=0;i<=110;i++)ctx.lineTo(W*i/110,centerY[i]+spread[i]*(j/strands*2-1))
     ctx.globalAlpha=(j%7===0?.62:.25)*(cover?.72:1);ctx.stroke()
    }
    ctx.globalAlpha=1
@@ -618,6 +646,7 @@ function riverSky(){
  },{passive:true})
  systemMotion.addEventListener('change',()=>{reset();reducedMotion.dispatchEvent(new Event('change'));syncRiverFlow()});addEventListener('resize',()=>{resize();reset()})
  document.addEventListener('visibilitychange',reset)
+ document.addEventListener('overlaychange',reset)
  resize();reset()
 }
 const money=(m,g=T)=>value(data(m[M]),g)
@@ -821,6 +850,7 @@ function fig(i,t,s,opt,click,rows,h=318,min=490,controls=''){
  if(opt)jobs.push(()=>{
   const el=$('#fig'+i),chart=echarts.init(el)
   const option=window.porcelain(i,{grid,...opt},true)
+  window.polishChart?.(i,option)
   if([10,12,15,16,17].includes(i)){
    el.classList.add('wideChart')
    el.style.minWidth=Math.max(520,option.xAxis.data.length*(i===15||i===17?39:40)+(i===15?224:115))+'px'
@@ -834,7 +864,7 @@ function fig(i,t,s,opt,click,rows,h=318,min=490,controls=''){
   const play=()=>{
    chart.clear()
    const moving=!reducedMotion.matches
-   chart.setOption({...option,animation:moving})
+   chart.setOption({...option,animation:moving,series:option.series.map(s=>({...s,animation:moving}))})
    if(moving&&el.animate&&[10,15,17,18].includes(i))el.animate([{opacity:.15,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:560,easing:'ease-out'})
   }
   let started=false
@@ -847,8 +877,10 @@ function fig(i,t,s,opt,click,rows,h=318,min=490,controls=''){
   const ro=new ResizeObserver(()=>{if(el.clientWidth&&chart.getWidth()!==el.clientWidth)chart.resize()})
   ro.observe(el)
   const card=$('#card'+i),cap=$('.cap .flow',card)
+  window.polishPan?.(card,el,live)
   const zoom=document.createElement('button')
-  zoom.type='button';zoom.className='op';zoom.textContent='放大'
+  zoom.type='button';zoom.className='op zoomPlot';zoom.textContent='放大'
+  zoom.setAttribute('aria-expanded','false')
   cap.prepend(zoom)
   for(const b of $$('button',cap))if(['CSV','PNG'].includes(b.textContent))b.classList.add('download')
   const originalHeight=el.style.height
@@ -860,7 +892,7 @@ function fig(i,t,s,opt,click,rows,h=318,min=490,controls=''){
    chart.resize()
   }
   zoom.onclick=toggle
-  const escape=e=>{if(e.key==='Escape'&&card.classList.contains('zoomed'))toggle()}
+  const escape=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&card.classList.contains('zoomed'))toggle()}
   window.addEventListener('keydown',escape)
   live.push(()=>window.removeEventListener('keydown',escape))
   $('#card'+i+' .replay').onclick=play
@@ -997,7 +1029,7 @@ function timemuse(){
 }
 // 正式名录、单件档案与单馆查询。
 const featuredRows=window.FEATURED||[]
-const featured=new Map(featuredRows.map(([id, , , image='local',batch=0])=>[id,{image,batch:Number(batch)}]))
+const featured=new Map(featuredRows.map(([id, , , image='local',batch=0,kind])=>[id,{image,batch:Number(batch),kind}]))
 const dialogueBatches=[...new Set([...featured.values()].map(x=>x.batch))].filter(Boolean).sort((a,b)=>b-a)
 const newestDialogueBatch=dialogueBatches[0]||0
 const chatEra=c=>normalizeEra(c.统一年代分组||c.馆方标注的年代)
@@ -1089,11 +1121,8 @@ function single(){
 }
 function sources(){
  const a=PROVINCES.map(p=>{let b=museums.filter(m=>m.省区===p);return {省区:p,年报有效:b.filter(m=>money(m)!=null).length,一级备案覆盖:distinct(filed.filter(r=>r.province===p).map(r=>r.mid)).length,入选馆:b.length}})
- const archiveCount=featured.size, pictured=featuredRows.filter(([, , ,image='local'])=>image==='local').length
- const linked=featuredRows.filter(([, , ,image])=>image==='link').length
- const pending=window.DIALOGUE_CANDIDATES_PENDING||0
  return fig(19,'数据覆盖进度','每省入选 5 家。覆盖馆数仅表示有记录的馆数。点条形展开对应年报与名录来源。',{legend:{textStyle:{color:'#cee2f6'}},xAxis:numberAxis({max:5,interval:1}),yAxis:category(PROVINCES,{inverse:true}),series:['年报有效','一级备案覆盖'].map(k=>bar(a.map(x=>x[k]),{name:k,showBackground:true,label:{show:true,position:'right',color:'#d4edff'}}))},p=>change({province:p.name||p.value},'sourceTable'),a,430)+
- `<article class="sheet"><h2>统计口径</h2><p>全国博物馆年度报告信息系统 · 2024 年。45 家入选，42 家有同期数量，41 家可计算一级占比。缺项不补零。珍贵占比为珍贵文物数 ÷ 全馆总量，一级占比为一级数量 ÷ 珍贵文物总数。省区和河段比例先汇总后相除。</p><p>正式名录 ${fmt(records.length)} 条，含 ${fmt(filed.length)} 条省级备案一级文物。二、三级名录主要覆盖青海，名录条数不等于年报件数。类别分析要求每馆至少 20 条有类别的备案记录。各地收录范围不同。</p><p>年代按名录原文分组，西汉与东汉并入汉，南北宋并入宋。跨期、待核另列，原始年代可在单件档案中查看。17 条零散报道已列为补充线索，不计入正式名录。</p><p>对话覆盖 ${new Set(featuredRows.map(row=>row[1])).size} 家馆、${archiveCount} 件一级文物，其中 ${pictured} 件站内配图、${linked} 件可前往来源页看图、${archiveCount-pictured-linked} 件图片待补。项目候选库还有 ${pending} 件已标注一级的档案待加入对话。正式名录中尚未匹配对话档案的文物，仍可查阅登记名称、年代、类别及出处。对话档案按件呈现，名录按条、年报按件（套）统计，三者分别计数。荣誉称号不作为定级依据。图片仅在能对上单件身份时接入，来源和授权状态见图注。</p></article>
+ `<article class="sheet"><h2>统计口径</h2><p>全国博物馆年度报告信息系统 · 2024 年。45 家入选，42 家有同期数量，41 家可计算一级占比。缺项不补零。珍贵占比为珍贵文物数 ÷ 全馆总量，一级占比为一级数量 ÷ 珍贵文物总数。省区和河段比例先汇总后相除。</p><p>正式名录 ${fmt(records.length)} 条，含 ${fmt(filed.length)} 条省级备案一级文物。二、三级名录主要覆盖青海，名录条数不等于年报件数。类别分析要求每馆至少 20 条有类别的备案记录。各地收录范围不同。</p><p>年代按名录原文分组，西汉与东汉并入汉，南北宋并入宋。跨期、待核另列，原始年代可在单件档案中查看。17 条零散报道已列为补充线索，不计入正式名录。</p><p>对话档案覆盖 39 家馆，共 460 条一级文物档案，全部有站内图片。档案按项目编号计数，部分编号可能对应同件或同组文物。图像包含实物照片、展览合照、图录及拓片。署名、出处及核对说明见各件图注，图片授权尚未核实。正式名录与年报单独统计。</p><p><a href="全配图核对.html" target="_blank" rel="noopener">核对全部配图 ↗</a>　<a href="替换清单.csv" download>下载替换清单 ↓</a></p></article>
  <article class="sheet" id="sourceTable">${row(select('省区',[['','全部'],...PROVINCES],state.province,province=>change({province},'sourceTable')))}${museums.filter(m=>!state.province||m.省区===state.province).map(m=>{let x=data(m[M]);return `<div class="sourceLine"><b>${esc(m[N])}</b><span>${esc(x.备注||'')}　${num(money(m),' 件（套）')}</span>${extLink(x.来源链接,'2024 年报 ↗')||'年报缺项'}${button('名录 '+records.filter(r=>r.mid===m[M]).length+' 条',()=>museum(m[M]))}</div>`}).join('')}</article>`
 }
 function levels(){
@@ -1112,10 +1141,13 @@ function render(){
  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+S()))
  $$('#nav button').forEach(b=>{b.classList.toggle('active',b.dataset.section===S());b.setAttribute('aria-current',b.dataset.section===S()?'page':'false')})
  $$('.desk').forEach(x=>{x.innerHTML='';x.classList.add('dual')})
- if(S()==='home'){
+ if(S()==='book'){
+   live.push(folio.open(state.page,page=>{state.page=String(page);writeHash()}))
+ }else if(S()==='home'){
  $('#pv-total').textContent=9;$('#mus-total').textContent=museums.length;$('#rec-total').textContent=fmt(records.length)
  }else if(S()==='map'){
- $('#mapRoute').innerHTML=row('01　总览地图',...['','bubble','shade'].map((k,i)=>button(['博物馆分布','珍贵文物规模','省区中位数'][i],()=>change({space:k}),k===state.space)),button('河段汇总 →',()=>visit('atlas',1,{},'card20')),exportsFor(1,'博物馆分布',filteredMuseums().map(m=>({省区:m.省区,馆名:m[N],珍贵文物数:money(m),经度:m.经度,纬度:m.纬度}))))
+ const modes=['博物馆分布','珍贵文物规模','省区中位数'],modeKeys=['','bubble','shade']
+ $('#mapRoute').innerHTML=row('<h1>总览地图</h1>','<div class="map-modes" role="group" aria-label="地图图层">',...modeKeys.map((k,i)=>button(modes[i],()=>change({space:k}),k===state.space)),'</div>',button('河段汇总 →',()=>visit('atlas',1,{},'card20')),exportsFor(1,modes[modeKeys.indexOf(state.space)]||modes[0],filteredMuseums().map(m=>({省区:m.省区,馆名:m[N],珍贵文物数:money(m),经度:m.经度,纬度:m.纬度}))))
  $('#riverChoice').innerHTML=['',...parts].map(p=>button(p||'全部',()=>change({segment:p,province:'',mapCenter:'',mapZoom:''}),state.segment===p)).join('')
  renderChips();renderMap();$('#upper-entry').hidden=false
  }else{
@@ -1130,6 +1162,7 @@ function render(){
  cards[0].before(shortcuts)
  }
  $$('.cap .op',el).filter(b=>['PNG','CSV'].includes(b.textContent)).forEach(b=>b.classList.add('download'))
+ window.polishAnalysis?.({el,state,museums,geo:DB.geo,money,share,ratio,pct2,num,esc,filed,live})
  jobs.forEach(f=>f())
  fillHighlights($('#ledgerPhotos'),state.q.trim().toLowerCase())
  const shelf=$('#museumChats .chatShelf'),mid=state.mid
@@ -1155,7 +1188,7 @@ function loadTalk(){
  loadingTalk=(async()=>{
   if(location.protocol==='file:')await new Promise((ok,no)=>{let s=document.createElement('script');s.src='data/dialogue.js';s.onload=ok;s.onerror=no;document.head.append(s)})
   else window.DIALOGUE=Object.fromEntries(await Promise.all(['collections','photos'].map(async k=>{
-   const res=await fetch('data/'+k+'.json?v=archives360');if(!res.ok)throw Error(k);return [k,await res.json()]
+   const res=await fetch('data/'+k+'.json?v=photo460-1');if(!res.ok)throw Error(k);return [k,await res.json()]
   })))
   for(const c of DIALOGUE.photos)if(featured.has(c[B]))pics.set(c[B],c)
   for(const c of DIALOGUE.collections)if(featured.has(c[B])&&valid(c)&&c[G]===GRADES[0])byCid.set(c[B],c)
@@ -1170,7 +1203,7 @@ async function dialogue(mode='all',mid=''){
  d.innerHTML=`<div class="cap"><h2 id="treasuryTitle">一级文物 · 与文物对话</h2><button class="op" data-close-choose>关闭 ×</button></div>
  <div class="flow groups"></div>
  <div class="flow browseFilters"><input type="search" aria-label="查找一级文物" placeholder="文物名称、编号、博物馆或年代">
- <select aria-label="筛选对话档案"><option value="">全部对话档案</option>${dialogueBatches.map(n=>`<option value="batch-${n}">${n===newestDialogueBatch?'本批新增（第 '+n+' 批）':'第 '+n+' 批新增'}</option>`).join('')}<option value="local">站内配图</option><option value="link">来源页有图</option><option value="none">待补配图</option></select>
+ <select aria-label="筛选对话档案"><option value="">全部对话档案</option>${dialogueBatches.map(n=>`<option value="batch-${n}">${n===newestDialogueBatch?'本次替换（108）':'第 '+n+' 批新增'}</option>`).join('')}<option value="added">原件补图（155）</option><option value="kept">原有配图（197）</option></select>
 </div>
  <p aria-live="polite">加载中…</p><div class="pick"></div>`
  d.setAttribute('aria-labelledby','treasuryTitle')
@@ -1184,7 +1217,7 @@ async function dialogue(mode='all',mid=''){
   const list=[...byCid.values()].filter(c=>{
    const {image,batch}=featured.get(c[B])
    if(filter.value.startsWith('batch-')&&batch!==Number(filter.value.slice(6)))return false
-   if(['local','link','none'].includes(filter.value)&&image!==filter.value)return false
+   if(filter.value==='added'&&featured.get(c[B]).kind!=='原件补图'||filter.value==='kept'&&featured.get(c[B]).kind!=='原有配图')return false
    if(mode==='same'&&c[M]!== (mid||current?.[M]))return false
    if(mode==='age'&&(!current||chatEra(c)!==chatEra(current)))return false
    if((mode==='type'||mode==='age')&&c[C]!==current?.[C])return false
@@ -1253,5 +1286,7 @@ $('#upper-enter').addEventListener('click',async function(){
  }catch(e){console.error(e);this.textContent='加载失败，点此重试'}
  finally{this.disabled=false;if(upperExplore)this.textContent='登船探索 →'}
 })
-tools();riverSky();route();
+const folio=setupFolio({loadTalk,byCid,byMid,pics,B,M,K,talk,museum,esc,reducedMotion})
+tools();riverSky();route();setupHunt({loadTalk,byCid,byMid,pics,B,M,K,PROVINCES,talk,esc});
 }).catch(e=>{console.error(e);document.querySelector('main').textContent='平台加载失败：'+e.message})
+
